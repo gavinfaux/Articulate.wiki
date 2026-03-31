@@ -43,6 +43,13 @@ Current options:
 - Lets you import from localhost or private-network image hosts during development.
 - Ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
 
+### `MigrateRichTextDataTypeToTiptapOnUpgrade`
+
+- Type: `bool`
+- Default: `true`
+- Controls whether Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade.
+- Set this to `false` before upgrading if you want to preserve an existing TinyMCE-compatible setup.
+
 ## Markdown editor authentication
 
 The standalone markdown editor in Articulate 6 uses Umbraco's built-in backoffice OpenIddict endpoints with authorization code flow and PKCE.
@@ -100,6 +107,7 @@ Notes:
       "cdn.example.com"
     ],
     "AllowUnsafeLocalExternalImageHostsInDevelopment": false,
+    "MigrateRichTextDataTypeToTiptapOnUpgrade": true,
     "ManagementApi": {
       "OpenIddict": {
         "Client": {
@@ -118,6 +126,22 @@ Notes:
   }
 }
 ```
+
+## Rich text editor upgrade behaviour
+
+On Umbraco 16/17 upgrades, Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` by default.
+
+If you want to keep TinyMCE compatibility for an existing Articulate rich text data type, set:
+
+```json
+{
+  "Articulate": {
+    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
+  }
+}
+```
+
+Set this before the upgrade runs, because Umbraco records the Articulate migration step once it has executed.
 
 ## Required Umbraco settings
 

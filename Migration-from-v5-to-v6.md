@@ -57,6 +57,22 @@ Built-in themes can still be copied, but the destination name cannot be the same
 
 The standalone markdown editor now requires OpenIddict client configuration and uses auth code flow with PKCE.
 
+### Rich text editor migration
+
+On Umbraco 16/17, Articulate 6 migrates the built-in `Articulate Rich Text` data type to `TipTap` by default during package upgrade.
+
+If you need to preserve an existing TinyMCE-compatible setup during upgrade, set the following in `appsettings.json` before starting the upgrade:
+
+```json
+{
+  "Articulate": {
+    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
+  }
+}
+```
+
+This is intended for upgrade scenarios where the site wants to keep TinyMCE compatibility via an optional Umbraco 16+ TinyMCE package instead of switching the existing Articulate rich text data type to TipTap.
+
 ### Media and imports
 
 BlogML migration remains a practical path, but remember:
@@ -73,8 +89,9 @@ BlogML migration remains a practical path, but remember:
 4. Set `UmbracoApplicationUrl`.
 5. Configure markdown editor auth if you use `/a-new/`.
 6. Review custom themes for path and helper changes.
-7. Decide whether to upgrade in place or use BlogML export/import.
-8. Plan a separate migration for `media/articulate` and any inline images not handled by BlogML import.
+7. Decide whether to keep TinyMCE compatibility for existing Articulate rich text data types or allow migration to `TipTap`.
+8. Decide whether to upgrade in place or use BlogML export/import.
+9. Plan a separate migration for `media/articulate` and any inline images not handled by BlogML import.
 
 ## Related pages
 

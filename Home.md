@@ -15,7 +15,7 @@ Install Articulate 6, find the Articulate dashboard in the Umbraco Settings sect
 
 ### [Configuration](Configuration)
 
-Configure Articulate with `appsettings.json`, including excerpt generation, import limits, and markdown editor authentication settings.
+Configure Articulate with `appsettings.json`, including excerpt generation, import limits, rich text upgrade behaviour, and markdown editor authentication settings.
 
 ### [Settings Reference](Settings-Reference)
 

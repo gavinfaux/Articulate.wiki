@@ -74,8 +74,19 @@ Use [Migration from v5 to v6](Migration-from-v5-to-v6) for the full checklist. T
 
 - upgrade the hosting platform first
 - move Articulate configuration into `appsettings.json`
+- decide whether existing Articulate rich text data types should remain TinyMCE-compatible or migrate to `TipTap`
 - review custom themes for helper and folder-structure changes
 - plan media migration separately if you used `media/articulate`
+
+If you need to preserve an existing TinyMCE-compatible setup during upgrade, set this before starting the upgrade:
+
+```json
+{
+  "Articulate": {
+    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
+  }
+}
+```
 
 ## Legacy v5 notes
 
