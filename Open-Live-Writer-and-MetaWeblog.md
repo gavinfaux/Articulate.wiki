@@ -32,7 +32,7 @@ https://example.com/blog/metaweblog/1234
 
 If discovery succeeds, Open Live Writer should find the MetaWeblog endpoint automatically through the Articulate RSD and WLW manifest documents.
 
-![Open Live Writer blog options connected to Articulate](Images/openlivewriter.png)
+<img src="Images/openlivewriter.png" alt="Open Live Writer blog options connected to Articulate" width="420" />
 
 ## If automatic discovery does not work
 

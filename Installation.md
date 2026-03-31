@@ -35,11 +35,11 @@ Use the Settings dashboard to:
 - run import and export workflows
 - work with current backoffice tooling
 
-![Settings section showing the Articulate dashboard](Images/installation-settings-articulate-dashboard.png)
+<img src="Images/installation-settings-articulate-dashboard.png" alt="Settings section showing the Articulate dashboard" width="800" />
 
-![Installed Articulate package or backoffice extension visible in Umbraco](Images/installation-articulate-package-installed.png)
+<img src="Images/installation-articulate-package-installed.png" alt="Installed Articulate package or backoffice extension visible in Umbraco" width="800" />
 
-![Articulate installation and settings extension details in Umbraco](Images/installation-articulate-settings-extension-insights.png)
+<img src="Images/installation-articulate-settings-extension-insights.png" alt="Articulate installation and settings extension details in Umbraco" width="800" />
 
 ## Building from source
 

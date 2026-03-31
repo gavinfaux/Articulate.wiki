@@ -9,7 +9,7 @@ For Articulate 6, this is better than treating the built-in theme folders as you
 3. Edit the copied views in `Views/ArticulateThemes/{Theme}/Views/`.
 4. Edit the copied assets in `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`.
 
-![Articulate theme copy workflow in the backoffice](Images/theme-copy.png)
+<img src="Images/theme-copy.png" alt="Articulate theme copy workflow in the backoffice" width="800" />
 
 Important:
 

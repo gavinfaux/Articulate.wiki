@@ -146,8 +146,144 @@ When `AutoGenerateExcerpt` is enabled, Articulate generates the excerpt from the
 
 - rich text posts are stripped, decoded, normalized, then truncated
 - markdown posts are converted to HTML first, then excerpted
+- the default truncation length is 200 characters
 
 If the post already has an excerpt, Articulate leaves it alone.
+
+### Custom excerpt generation
+
+The `GenerateExcerpt` property on `ArticulateOptions` accepts a `Func<string, string>` that replaces the default excerpt logic. This is configured in code, not through `appsettings.json`:
+
+```csharp
+builder.Services.Configure<ArticulateOptions>(options =>
+{
+    options.GenerateExcerpt = body => body.Substring(0, Math.Min(body.Length, 300));
+});
+```
+
+Most installations can rely on the built-in default.
+
+## BlogML external image import detail
+
+Articulate treats external BlogML image import as an opt-in convenience feature for trusted hosts. This means you must explicitly allowlist any hosts you want to download images from during import.
+
+### Host allowlisting
+
+Current behaviour:
+
+- if `AllowedMediaHosts` is empty, external image downloads are disabled
+- BlogML posts still import normally; this only affects fetching image attachments when `Import First Image from Post Attachments` is enabled
+- host allowlisting is checked during the verify step and again during actual download
+- redirects are limited and revalidated on every hop
+- redirect targets must also be explicitly allowlisted in `Articulate:AllowedMediaHosts`
+- redirects cannot downgrade from HTTPS to HTTP
+- downloads are validated against Umbraco upload rules, image file types, and are capped by `MaxExternalImageBytes`
+- downloads are pinned to the validated IP address for the actual connection
+
+### Example: production-oriented allowlist
+
+```json
+{
+  "Articulate": {
+    "MaxExternalImageBytes": 10485760,
+    "AllowedMediaHosts": [
+      "images.example.com",
+      "cdn.example.com"
+    ],
+    "AllowUnsafeLocalExternalImageHostsInDevelopment": false
+  },
+  "Umbraco": {
+    "CMS": {
+      "Runtime": {
+        "Mode": "Production"
+      }
+    }
+  }
+}
+```
+
+### CDN redirects
+
+This supports common CDN-style redirects such as `images.example.com` redirecting to `cdn.example.com`, **as long as both hosts are explicitly allowlisted**.
+
+### Local development imports
+
+If you need to import from localhost or private-network hosts during development:
+
+- add the host to `Articulate:AllowedMediaHosts`
+- set `Articulate:AllowUnsafeLocalExternalImageHostsInDevelopment` to `true`
+- use a non-production runtime mode such as `BackofficeDevelopment`
+
+That override is ignored in production mode.
+
+### Importing without external images
+
+BlogML posts import successfully even if external images cannot be downloaded. The import proceeds; only the external image attachment download is skipped if the host is not allowlisted.
+
+## Upload and request limits
+
+Large BlogML files can hit hosting request-size limits before Articulate receives the upload. Keep these aligned:
+
+- `Umbraco:CMS:Runtime:MaxRequestLength`
+- ASP.NET Core `FormOptions.MultipartBodyLengthLimit`
+- Kestrel `Limits.MaxRequestBodySize`
+- IIS `MaxRequestBodySize` when applicable
+
+### ASP.NET Core configuration example
+
+The checked-in test site uses:
+
+```csharp
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 104857600; // 100MB
+});
+
+builder.Services.Configure<KestrelServerOptions>(options =>
+{
+    options.Limits.MaxRequestBodySize = 104857600; // 100MB
+});
+
+builder.Services.Configure<IISServerOptions>(options =>
+{
+    options.MaxRequestBodySize = 104857600; // 100MB
+});
+```
+
+### Appsettings example
+
+```json
+{
+  "Umbraco": {
+    "CMS": {
+      "Runtime": {
+        "MaxRequestLength": 102400
+      }
+    }
+  }
+}
+```
+
+### IIS configuration
+
+If you still rely on IIS `web.config` request settings, update those too:
+
+```xml
+<configuration>
+  <system.web>
+    <httpRuntime maxRequestLength="102400" />
+  </system.web>
+  <system.webServer>
+    <security>
+      <requestFiltering>
+        <requestLimits maxAllowedContentLength="104857600" />
+      </requestFiltering>
+    </security>
+  </system.webServer>
+</configuration>
+```
+
+If one layer remains lower than the others, uploads can still fail with `413 Payload Too Large`.
 
 ## Related pages
 

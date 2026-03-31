@@ -4,11 +4,11 @@ Articulate imports and exports BlogML from the **Articulate dashboard in the Umb
 
 This page documents the current Articulate 6 workflow.
 
-![Articulate BlogML importer dashboard in the Umbraco Settings section](Images/blogml-importer-dashboard.png)
+<img src="Images/blogml-importer-dashboard.png" alt="Articulate BlogML importer dashboard in the Umbraco Settings section" width="800" />
 
-![Verify file analysis showing allowed and blocked external image hosts](Images/blogml-verify-file-analysis.png)
+<img src="Images/blogml-verify-file-analysis.png" alt="Verify file analysis showing allowed and blocked external image hosts" width="800" />
 
-![Successful BlogML import with Disqus export or download state](Images/blogml-disqus-export-success.png)
+<img src="Images/blogml-disqus-export-success.png" alt="Successful BlogML import with Disqus export or download state" width="800" />
 
 ## Current import workflow
 
@@ -81,6 +81,28 @@ Typical use cases include:
 - mapping external image URLs to local media paths
 - rewriting attachment or CDN URLs
 - cleaning up older HTML before content lands in Articulate
+
+### Example: BlogEngine.NET migration
+
+If you are importing from BlogEngine.NET, image paths in posts typically need rewriting. Upload your exported media files to a folder in Umbraco, for example:
+
+```
+~/media/articulate-import/
+```
+
+Then use a regex match expression to find the old image paths:
+
+```
+http://example\.com/image\.axd\?picture=(.*?)("|')
+```
+
+And the regex replace expression to rewrite them:
+
+```
+/media/articulate-import/$1$2
+```
+
+This rewrites embedded image references to point at the new local media path.
 
 ## Disqus XML export
 

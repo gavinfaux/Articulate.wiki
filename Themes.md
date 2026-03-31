@@ -24,7 +24,7 @@ For Articulate 6, prefer this workflow:
 2. Copy it to a new theme name.
 3. Customize the copied views and assets.
 
-![Articulate theme overview and current built-in theme presentation](Images/blog-theme.png)
+<img src="Images/blog-theme.png" alt="Articulate theme overview and current built-in theme presentation" width="800" />
 
 Important current notes:
 

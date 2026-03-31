@@ -50,15 +50,15 @@ The current editor behaviour in Articulate 6:
 
 Use [Markdown Editor Authentication](Markdown-Editor-Authentication) for the setup details.
 
-![Articulate markdown editor signed-out view](Images/markdown-editor-signed-out.png)
+<img src="Images/markdown-editor-signed-out.png" alt="Articulate markdown editor signed-out view" width="420" />
 
-![Articulate markdown editor create post form](Images/markdown-editor-create-post-form.png)
+<img src="Images/markdown-editor-create-post-form.png" alt="Articulate markdown editor create post form" width="480" />
 
-![Articulate markdown editor populated and ready to submit](Images/markdown-editor-create-post-submit-form.png)
+<img src="Images/markdown-editor-create-post-submit-form.png" alt="Articulate markdown editor populated and ready to submit" width="480" />
 
-![Articulate markdown editor image upload flow](Images/markdown-editor-image-upload-flow.png)
+<img src="Images/markdown-editor-image-upload-flow.png" alt="Articulate markdown editor image upload flow" width="480" />
 
-![Articulate markdown editor success state after creating a post](Images/markdown-editor-create-post-success.png)
+<img src="Images/markdown-editor-create-post-success.png" alt="Articulate markdown editor success state after creating a post" width="480" />
 
 ### Live Writer / MetaWeblog
 

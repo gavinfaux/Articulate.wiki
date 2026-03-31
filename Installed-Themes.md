@@ -33,7 +33,7 @@ Default theme and the safest starting point when you want broad feature coverage
 
 Historically this has been the “everything included” starter theme.
 
-![VAPOR built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png)
+<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png" alt="VAPOR built-in theme preview" width="800" />
 
 ## Material
 
@@ -41,19 +41,19 @@ More visual and image-forward than VAPOR, with a richer card-based presentation.
 
 Good choice when you want a built-in theme with more visual structure before customisation.
 
-![Material built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png)
+<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png" alt="Material built-in theme preview" width="800" />
 
 ## Phantom
 
 Simpler and lighter than the top two starter themes. Good when you want a leaner base and are comfortable adding any missing views yourself.
 
-![Phantom built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png)
+<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png" alt="Phantom built-in theme preview" width="800" />
 
 ## Mini
 
 The smallest built-in option. Useful when you want a minimal layout or a stripped-down starting point for customisation.
 
-![Mini built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png)
+<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png" alt="Mini built-in theme preview" width="800" />
 
 ## Recommendation
 
