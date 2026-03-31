@@ -1,41 +1,90 @@
 # Installation
 
-## Umbraco 15/16/17 (v6) via NuGet
+Articulate has two supported tracks:
 
-Install the package from NuGet:
+- **Articulate 6.x**: Umbraco `16.5.1+` on .NET 9, or Umbraco `17.2.2+` on .NET 10
+- **Articulate 5.x**: Umbraco 13 LTS, now in maintenance mode
 
-```powershell
-PM> Install-Package Articulate
-```
+The current guidance on this page is for Articulate 6. Legacy v5 notes are included at the end.
 
-Or with the .NET CLI:
+## Articulate 6.x installation
+
+Install the main package:
 
 ```bash
 dotnet add package Articulate
 ```
 
-After installation, use the Articulate dashboard to create the default document types, data types, and content structure.
+Articulate 6 ships as a single package that includes:
 
-[Image: install-dashboard.png]
+- the Articulate runtime
+- the backoffice extension
+- static assets used by the backoffice and built-in themes
 
-### Verify it worked
+You do not need to manually copy package files into your site for a standard Articulate 6 installation.
 
-1. In the backoffice, confirm an Articulate blog root with Authors and Archive nodes exists.
-1. Browse to your site and check the blog home renders.
+## After installation
 
-### Next steps
+Start the site and sign in to the Umbraco backoffice.
 
-1. Create your first post (see Creating a blog post).
-1. Copy a built‑in theme to customise (see Backoffice Management → Themes).
-1. Optional: import content using BlogML.
+The Articulate dashboard now appears in the **Settings** section. This replaces older guidance that referred to the **Developer** section in previous Umbraco and Articulate versions.
 
-## Umbraco 13 (v5) via the back office
+Use the Settings dashboard to:
 
-You can install Articulate as an Umbraco package by downloading it from [our.umbraco.com](http://our.umbraco.org/projects/starter-kits/articulate) or by finding Articulate in the Umbraco back office package repository. Once installed, Articulate creates the required documents and a sample post.
+- verify Articulate is installed correctly
+- run import and export workflows
+- work with current backoffice tooling
 
-If the Authors or Archive nodes are not set to "List View", set this in the document type settings for both "Articulate Authors" and "Articulate Archive" types.
+![Settings section showing the Articulate dashboard](Images/installation-settings-articulate-dashboard.png)
 
-### Supported versions (overview)
+![Installed Articulate package or backoffice extension visible in Umbraco](Images/installation-articulate-package-installed.png)
 
-- v5 supports Umbraco 13 LTS.
-- v6 supports Umbraco 15, 16, and 17.
+![Articulate installation and settings extension details in Umbraco](Images/installation-articulate-settings-extension-insights.png)
+
+## Building from source
+
+When working from source, the repository README currently uses the test website:
+
+```bash
+dotnet run -f net9.0 --project src/Articulate.Tests.Website/Articulate.Tests.Website.csproj
+```
+
+Use `-f net10.0` when validating against Umbraco 17 / .NET 10.
+
+## Creating the first blog
+
+Once Articulate is installed, create an `Articulate` root node in the content tree if your environment does not already include one.
+
+When a new Articulate root node is saved, Articulate ensures the required child nodes exist:
+
+- `Articles` (`ArticulateArchive`)
+- `Authors` (`ArticulateAuthors`)
+
+Articulate also applies defaults such as:
+
+- theme `VAPOR`
+- page size `10`
+- default URL names for categories, tags, and search
+
+## Upgrading from Articulate 5
+
+For long-term projects, prefer upgrading to Articulate 6 on Umbraco 16+ or 17+.
+
+Use [Migration from v5 to v6](Migration-from-v5-to-v6) for the full checklist. The short version is:
+
+- upgrade the hosting platform first
+- move Articulate configuration into `appsettings.json`
+- review custom themes for helper and folder-structure changes
+- plan media migration separately if you used `media/articulate`
+
+## Legacy v5 notes
+
+Articulate 5.x remains available for Umbraco 13 LTS, but the current package and configuration story is different from v6.
+
+Older installation guidance often referred to:
+
+- installing from the Umbraco package repository or marketplace
+- working from the Umbraco Developer section
+- using older package migration flows
+
+That guidance should be treated as historical context only when maintaining an existing Umbraco 13 site.

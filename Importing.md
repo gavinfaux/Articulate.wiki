@@ -1,40 +1,114 @@
-# Importing and exporting (BlogML)
+# Importing
 
-Use the Articulate backoffice dashboard to import BlogML XML and export your current content.
+Articulate imports and exports BlogML from the **Articulate dashboard in the Umbraco Settings section**.
 
-![BlogMl Dashboard](https://raw.githubusercontent.com/wiki/Shazwazza/Articulate/Images/BlogMlImportDashboard.png)
+This page documents the current Articulate 6 workflow.
 
-## Options
+![Articulate BlogML importer dashboard in the Umbraco Settings section](Images/blogml-importer-dashboard.png)
 
-- File type: BlogML XML only.
-- Size: imports up to 50 MB.
-- Regex match/replace: useful when migrating image paths (for example, from BlogEngine.NET) to your Umbraco site.
-- Export Disqus XML: after import you can download a Disqus XML file to import comments into Disqus.
+![Verify file analysis showing allowed and blocked external image hosts](Images/blogml-verify-file-analysis.png)
 
-Note: If your import is rejected due to file size limits, see [Configuration > Advanced: request size limits](Configuration#advanced-request-size-limits-optional).
+![Successful BlogML import with Disqus export or download state](Images/blogml-disqus-export-success.png)
 
-### Example: rewrite image URLs
+## Current import workflow
 
-Upload your images to a folder such as:
+1. Open the Articulate dashboard in Settings.
+2. Select the target blog node.
+3. Upload the BlogML `.xml` file.
+4. Choose **Verify file** before importing.
+5. Review the summary and adjust options.
+6. Run the import.
 
-> ~/media/articulate-import/
+The verify step is important in Articulate 6 because it analyses the file before import and reports:
 
-If the source site uses URLs like `http://shazwazza.com/image.axd?picture=...`, use:
+- post count
+- external image count
+- unique external hosts found in the BlogML file
+- which hosts are currently blocked by `Articulate:AllowedMediaHosts`
 
-Match:
+The verify step reports the hosts declared in the BlogML file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts`.
 
-> `http://shazwazza\.com/image\.axd\?picture=(.*?)("|')`
+## Available import options
 
-Replace:
+The current dashboard supports options including:
 
-> `/media/articulate-import/$1$2`
+- `Overwrite`
+- `Publish`
+- `RegexMatch`
+- `RegexReplace`
+- `Export Disqus Xml`
+- `Import First Image from Post Attachments`
 
-## Sample BlogML files
+## External image import and trusted hosts
 
-For reference:
+Articulate treats external BlogML image import as an opt-in convenience feature for trusted hosts.
 
- 
-- [Sample1](BlogMLSample1.xml)
-- [Sample2](BlogMLSample2.xml)
+Current behaviour:
 
- 
+- if `AllowedMediaHosts` is empty, external image downloads are disabled
+- BlogML posts can still import successfully without downloading those external images
+- host allowlisting is checked during the verify step and again during download
+- redirects are limited and revalidated on every hop
+- redirect targets must still be explicitly allowlisted
+
+Configure trusted hosts in:
+
+```json
+"Articulate": {
+  "AllowedMediaHosts": [
+    "images.example.com",
+    "cdn.example.com"
+  ]
+}
+```
+
+## Local development imports
+
+If you need to import from localhost or private-network hosts during development:
+
+- add the host to `Articulate:AllowedMediaHosts`
+- set `Articulate:AllowUnsafeLocalExternalImageHostsInDevelopment` to `true`
+- use a non-production runtime mode such as `BackofficeDevelopment`
+
+That override is ignored in production mode.
+
+## Regex replacement
+
+The regex options are still useful when migrating from another blogging platform whose image or media URLs must be rewritten.
+
+Typical use cases include:
+
+- mapping external image URLs to local media paths
+- rewriting attachment or CDN URLs
+- cleaning up older HTML before content lands in Articulate
+
+## Disqus XML export
+
+When **Export Disqus Xml** is enabled and comments exist in the BlogML file, Articulate can generate a Disqus-compatible XML export after the import completes.
+
+Use that file to continue managing comments in Disqus after moving posts into Articulate.
+
+## Importing the first image
+
+When **Import First Image from Post Attachments** is enabled, Articulate can import the first image attachment and use it as the post image when the target setup supports that behaviour.
+
+This is especially helpful when migrating older posts into themes that use `postImage`.
+
+## Migrating from Articulate 5
+
+When moving from Articulate 5 to Articulate 6:
+
+- BlogML export/import is a valid migration path
+- media in `media/articulate` is **not** auto-migrated
+- `postImage` can often be mapped from base64 or an attachment during import
+- inline images outside that workflow still need to be moved separately
+
+Use [Migration from v5 to v6](Migration-from-v5-to-v6) for the broader upgrade checklist.
+
+## Reference sample BlogML files
+
+If you want a quick format reference or a safe file to test the importer with, the wiki still includes sample BlogML files:
+
+- [Sample BlogML file 1](BlogMLSample1.xml)
+- [Sample BlogML file 2](BlogMLSample2.xml)
+- [Sample BlogML file 3](BlogMLSample3.xml)

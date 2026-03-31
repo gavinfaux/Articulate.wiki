@@ -1,7 +1,36 @@
 # Themes
 
-Start with a built‑in theme, copy it, then customise your copy so upgrades don’t overwrite your changes.
+Articulate 6 keeps the built-in themes, but the theme story is more structured than older wiki pages suggest.
 
-- [Installed themes](Installed-Themes)
-- [File & folder structure](Theme-File-Structure)
-- [Creating a theme](Creating-a-theme)
+Use these pages together:
+
+## [Installed themes](Installed-Themes)
+
+Overview of the built-in themes that ship with Articulate and the feature-level caveats that still matter in current versions.
+
+## [Theme file structure](Theme-File-Structure)
+
+Current v6+ layout for built-in themes, copied themes, views, partials, and static assets.
+
+## [Creating a theme](Creating-a-theme)
+
+Model types, helper migration guidance, copied-theme workflow, and the current partial/view patterns for Articulate 6.
+
+## Current guidance
+
+For Articulate 6, prefer this workflow:
+
+1. Start from a built-in theme.
+2. Copy it to a new theme name.
+3. Customize the copied views and assets.
+
+![Articulate theme overview and current built-in theme presentation](Images/blog-theme.png)
+
+Important current notes:
+
+- built-in themes can be copied
+- copied themes cannot use a built-in theme name as the destination
+- copied theme views and assets live in different roots
+- some features depend on whether the theme includes the required views, such as `Tags.cshtml` or `Authors.cshtml`
+
+If you are upgrading a custom theme from Articulate 5, also review [Migration from v5 to v6](Migration-from-v5-to-v6).

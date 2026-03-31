@@ -1,37 +1,64 @@
-# Installed themes
+# Installed Themes
 
-Articulate ships with a few responsive themes. Most originated from MIT‑licensed Ghost themes and can be customised easily.
+Articulate ships with four built-in themes:
 
-## How to choose
+- `VAPOR`
+- `Material`
+- `Phantom`
+- `Mini`
 
-- VAPOR and Material: full features (archive, tag cloud, search).
-- Phantom: simpler layout with search.
-- Mini: minimal layout.
+All four provide a good starting point for copied/custom themes, but they do not all expose the same view set or feature surface.
 
-If you use Disqus, set your shortname to enable comments. To switch providers (for example Facebook), edit the theme partial used for comments in `Post.cshtml`.
+## Current feature notes
 
-## Themes
+- Built-in themes can be copied to create a user-customisable theme.
+- Copied themes cannot use a built-in theme name as the destination.
+- Some features depend on whether the theme provides the relevant views.
+- No built-in theme currently ships with `Authors.cshtml`. If you want `/authors/` to render a listing page instead of redirecting, add that view to your copied or custom theme.
 
-### VAPOR
+## Feature comparison
 
-Clean and simple default theme. Originally by [Seth Lilly](http://www.sethlilly.com/open-source/vapor/).
+This table reflects the current built-in view and partial files in the checked-in codebase.
 
-![VAPOR theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png)
+| Theme | `List.cshtml` | `Author.cshtml` | `Tags.cshtml` | `CommentsDisqus` partial | `SearchBox` partial | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `VAPOR` | Yes | Yes | Yes | Yes | Yes | Default theme and the most complete starter option |
+| `Material` | Yes | Yes | Yes | Yes | Yes | Strong starter for image-led blog layouts |
+| `Phantom` | Yes | Yes | No | Yes | Yes | Leaner starter with fewer built-in extras |
+| `Mini` | Yes | Yes | No | Yes | No | Minimal option with the smallest built-in view surface |
 
-### Material
+## VAPOR
 
-Based on Google’s [Material Design Lite](https://getmdl.io/) blog template.
+Default theme and the safest starting point when you want broad feature coverage.
 
-![Material theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png)
+Historically this has been the “everything included” starter theme.
 
-### Phantom
+![VAPOR built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png)
 
-Original Ghost theme: [https://github.com/Bartinger/phantom/](https://github.com/Bartinger/phantom/). Simple and responsive.
+## Material
 
-![Phantom theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png)
+More visual and image-forward than VAPOR, with a richer card-based presentation.
 
-### Mini
+Good choice when you want a built-in theme with more visual structure before customisation.
 
-Repository: [https://github.com/thyu/minighost](https://github.com/thyu/minighost).
+![Material built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png)
 
-![Mini theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png)
+## Phantom
+
+Simpler and lighter than the top two starter themes. Good when you want a leaner base and are comfortable adding any missing views yourself.
+
+![Phantom built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png)
+
+## Mini
+
+The smallest built-in option. Useful when you want a minimal layout or a stripped-down starting point for customisation.
+
+![Mini built-in theme preview](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png)
+
+## Recommendation
+
+For most Articulate 6 custom theme work:
+
+- start with `VAPOR` or `Material`
+- copy the built-in theme
+- add or restore missing views such as `Tags.cshtml` or `Authors.cshtml` only if your project needs them

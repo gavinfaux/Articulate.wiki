@@ -1,132 +1,124 @@
-# Creating a theme
+The easiest way to create a current Articulate theme is to start from a built-in theme and copy it to a new name.
 
-The easiest way to create a theme is to copy an existing theme with the features you need, then rename the folder to your new theme name. In v6, keep custom themes under:
+For Articulate 6, this is better than treating the built-in theme folders as your final customisation location.
 
-```text
-~/Views/ArticulateThemes/<YourTheme>
-```
+## Recommended workflow
 
-After copying, adjust the views and partials to suit your design. Keep images/CSS/JS alongside your views if needed so the theme stays portable.
+1. Choose a built-in theme that is close to the feature set you need.
+2. Copy the theme to a new name.
+3. Edit the copied views in `Views/ArticulateThemes/{Theme}/Views/`.
+4. Edit the copied assets in `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`.
 
-The easiest way to create a theme is to choose an existing theme with the feature set that you require and copy/paste its folder. Then to name your theme, just name the copied folder with the theme name of your choice.
+![Articulate theme copy workflow in the backoffice](Images/theme-copy.png)
+
+Important:
+
+- copied themes cannot use a built-in theme name as the destination
+- copied themes are the primary customisation path in current Articulate docs
+- manual folder copying is no longer the best default guidance
+- copied themes do not include a production asset build pipeline by default, so plan your own asset build if you need one
+- legacy themes with `.cshtml` files directly under `Views/ArticulateThemes/{Theme}/` still resolve, but that is now a compatibility path rather than the preferred structure
 
 ## Working with models
 
-All of Articulate theme parts are strongly typed. The underlying model that controls all of the main views is:
+The core model surface still matters when building Razor themes.
 
-`Articulate.Models.IMasterModel`
+### `IMasterModel`
 
-which inherits from `IPublishedContent` so you still get all of those features as well.
+Main shared model contract for Articulate pages. It includes properties such as:
 
-There are quite a few Articulate helper methods that rely on `Articulate.Models.IMasterModel` so it's very easy to just pass the current model for pages into these helper methods.
+- current theme
+- root blog node
+- archive node
+- blog title and description
+- blog logo and banner
+- Disqus short name
 
-Here are the models for each main view, each of which implements `Articulate.Models.IMasterModel` and also inherits from `IPublishedContent`
+### Common model types
 
-* Post.cshtml = `Articulate.Models.PostModel`
-* List.cshtml = `Articulate.Models.ListModel`
-* Tags.cshtml = `Articulate.Models.TagListModel`
+- `PostModel`
+- `ListModel`
+- `TagListModel`
+- author-related models such as `AuthorModel` and `AuthorListModel`
 
-### IMasterModel
+## Current theme migration guidance
 
-These are the properties of IMasterModel:
+Articulate 6 moved a lot of theme usage away from older `Html` and `Url` helper calls and toward model extension methods.
 
-```csharp
-string Theme { get; }
-IPublishedContent RootBlogNode { get; }
-IPublishedContent BlogArchiveNode { get; }
-string Name { get; }
-string BlogTitle { get; }
-string BlogDescription { get; }
-string BlogLogo { get; }
-string BlogBanner { get; }
-int PageSize { get; }
-string DisqusShortName { get; }
-string CustomRssFeed { get; }
-```
+### Helper migration examples
 
-### PostModel
+| Older pattern | Current Articulate 6 pattern |
+| --- | --- |
+| `@Html.AuthorCitation(Model)` | `@Model.AuthorCitation()` |
+| `@Html.RenderOpenSearch(Model)` | `@Model.RenderOpenSearch()` |
+| `@Html.RssFeed(Model)` | `@Model.RssFeed()` |
+| `@Html.MetaTags(Model)` | `@Model.MetaTags()` |
+| `@Html.GoogleAnalyticsTracking(Model)` | `@Model.GoogleAnalyticsTracking()` |
+| `@Html.TagCloud(...)` | `@Model.Tags.TagCloud(...)` |
+| `@Html.ThemedPartialAsync("Name")` | `@await Html.PartialAsync("Name")` |
+| `@Url.ArticulateSearchUrl(Model)` | `@Model.ArticulateSearchUrl()` |
+| `@Url.ArticulateRssUrl(Model)` | `@Model.ArticulateRssUrl()` |
 
-These are the properties of PostModel:
+## Partials
 
-```csharp
-IEnumerable<string> Tags { get; }
-IEnumerable<string> Categories { get; }
-bool EnableComments { get; }
-AuthorModel Author { get; }
-string Excerpt { get; }
-DateTime PublishedDate { get; }
-IHtmlString Body { get; }
-```
-
-### ListModel
-
-These are the properties of ListModel:
+Prefer the normal async Razor partial pattern:
 
 ```csharp
-PagerModel Pages { get; }
+@await Html.PartialAsync("CommentsDisqus", Model)
 ```
 
-### TagListModel
+This replaces the older wiki guidance that recommended `Html.ThemedPartial(...)` as the standard partial rendering approach.
 
-These are the properties of TagListModel:
+## Still useful helpers
 
-```csharp
-PostTagCollection Tags { get; }
-```
+Articulate 6 moved theme code toward model extension methods, but a few helper-style capabilities are still useful to know when building or upgrading a theme:
 
-## Working with partials
+- `@Model.AdvertiseWeblogApi()` to advertise the MetaWeblog endpoint in page markup
+- `@Model.ArticulateRootUrl()` for a reliable blog-home link
+- `@Model.ArticulateCategoriesUrl()` and `@Model.ArticulateTagsUrl()` for category and tag index links
+- `@Model.ArticulateTagUrl(tag)` and `@Model.ArticulateCategoryUrl(category)` for post metadata links
+- `@tagModel.ArticulateTagRssUrl()` for tag RSS links on tag-focused pages
+- `@Model.ListTags(...)` and `@Model.ListCategories(...)` for rendering linked post metadata without rebuilding the logic yourself
 
-Themes generally use partial views quite a lot and when rendering a partial view from a theme you need to use a special helper method to do this so that MVC knows where to look for the view:
+You can see current examples of these patterns in the built-in themes, especially VAPOR and Material.
 
-```cshtml
-@Html.ThemedPartial(Model, "CommentsDisqus")
-```
+## View expectations
 
-And like the normal HtmlHelper.Partial method, this method will accept all of the other overloads too.
+Most themes centre on:
 
-## Helper methods
+- `Master.cshtml`
+- `List.cshtml`
+- `Post.cshtml`
+- `Author.cshtml`
 
-Articulate comes bundled with all sorts of handy helper methods.
+Optional views include:
 
-### Html Helpers
+- `Tags.cshtml`
+- `Authors.cshtml`
 
-```csharp
-// Handy methods to manage loading assets
-HtmlHelper RequiresThemedCss(this HtmlHelper html, IMasterModel model, string filePath)
-HtmlHelper RequiresThemedJs(this HtmlHelper html, IMasterModel model, string filePath)
-HtmlHelper RequiresThemedCssFolder(this HtmlHelper html, IMasterModel model)
-HtmlHelper RequiresThemedJsFolder(this HtmlHelper html, IMasterModel model)
+### `Authors.cshtml`
 
-// Misc Articulate helpers
-IHtmlString RssFeed(this HtmlHelper html, IMasterModel model)
-IHtmlString AdvertiseWeblogApi(this HtmlHelper html, IMasterModel model)
-IHtmlString GoogleAnalyticsTracking(this HtmlHelper html, IMasterModel model)
+This matters more in Articulate 6 than the old wiki suggested.
 
-// Render partial views from theme folders
-IHtmlString ThemedPartial(this HtmlHelper html, IMasterModel model, string partialName, object viewModel, ViewDataDictionary viewData = null)
-IHtmlString ThemedPartial(this HtmlHelper html, IMasterModel model, string partialName, ViewDataDictionary viewData = null)
+If your theme should render an `/authors/` listing page instead of redirecting, provide `Authors.cshtml`. Otherwise you should expect redirect behaviour or explicitly configure for that outcome.
 
-// Tag helpers
-IHtmlString TagCloud(this HtmlHelper html, PostTagCollection model, decimal maxWeight, int maxResults)
-HelperResult ListTags(this HtmlHelper html, PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
-HelperResult ListCategories(this HtmlHelper html, PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
+## `ListModel` change
 
-// Misc markup
-HelperResult Table<T>(this HtmlHelper html, IEnumerable<T> collection, string[] headers, string[] cssClasses, params Func<T, HelperResult>[] cellTemplates) where T : class
-```
+When upgrading older themes, note that `ListModel` now requires an explicit list-items collection. The older fallback behaviour that discovered posts through Umbraco services is no longer available in Articulate 6.
 
-### URL Helpers
+## Suggested customisation order
 
-These methods can be used to generate URLs for use in your views:
+For most projects, start here:
 
-```csharp
-string ThemedAsset(this UrlHelper url, IMasterModel model, string relativeAssetPath)
-string ArticulateRssUrl(this UrlHelper url, IMasterModel model)
-string ArticulateTagRssUrl(this UrlHelper url, PostsByTagModel model)
-string ArticulateSearchUrl(this UrlHelper url, IMasterModel model)
-string ArticulateRootUrl(this UrlHelper url, IMasterModel model)
-string ArticulateCategoriesUrl(this UrlHelper url, IMasterModel model)
-string ArticulateTagsUrl(this UrlHelper url, IMasterModel model)
-string ArticulateTagUrl(this UrlHelper url, IMasterModel model, string tag)
-string ArticulateCategoryUrl(this UrlHelper url, IMasterModel model, string category)
-```
+1. `Master.cshtml`
+2. `Post.cshtml`
+3. navigation/search partials
+4. comments partial
+5. tags or author listing views if your site needs them
+
+## Related pages
+
+- [Themes](Themes)
+- [Installed themes](Installed-Themes)
+- [Theme file structure](Theme-File-Structure)
+- [Migration from v5 to v6](Migration-from-v5-to-v6)

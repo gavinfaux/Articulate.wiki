@@ -1,41 +1,74 @@
-# Welcome to the Articulate wiki
+## Welcome to the Articulate wiki
 
-## [Features](https://github.com/Shazwazza/Articulate)
+Articulate now has two documentation tracks:
 
-Lists the features of Articulate
+- **Articulate 6.x** for Umbraco `16.5.1+` on .NET 9 and Umbraco `17.2.2+` on .NET 10
+- **Articulate 5.x** for Umbraco 13 LTS in maintenance mode
 
-## [Installation](Installation)
+This wiki now treats v6+ as the current track and keeps legacy v5 notes where they still help with upgrades or long-lived Umbraco 13 sites.
 
-Describes how to install Articulate in Umbraco, either as an Umbraco package or a Nuget package in Visual Studio.
+## Current v6+ docs
 
-## [Themes](Themes)
+### [Installation](Installation)
 
-Describes how to use, modify and create Articulate themes
+Install Articulate 6, find the Articulate dashboard in the Umbraco Settings section, and understand the supported platform matrix.
 
-## [Creating a blog post](Creating-a-blog-post)
+### [Configuration](Configuration)
 
-Describes the various ways of creating a blog post
+Configure Articulate with `appsettings.json`, including excerpt generation, import limits, and markdown editor authentication settings.
 
-## [Comments](Comments)
+### [Settings Reference](Settings-Reference)
 
-Describes how to enable and setup comments for your blog posts
+Quick reference for appsettings keys and the important settings stored on each Articulate blog root node.
 
-## [Importing](Importing)
+### [Creating a blog post](Creating-a-blog-post)
 
-Describes how to import blog posts from another BlogML source
+Create posts directly in Umbraco or with the standalone markdown editor at `/a-new/`.
 
-## [Configuration](Configuration)
+### [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog)
 
-Describes how to configure various Articulate options during application startup
+Connect Open Live Writer to Articulate, understand the current discovery routes, and find the MetaWeblog endpoint when manual setup is needed.
 
-## [Backoffice Management](Backoffice-Management)
+### [Markdown Editor Authentication](Markdown-Editor-Authentication)
 
-Shows where to find the Articulate dashboard and management tooling in Umbraco.
+Set up the OpenIddict client configuration required for the standalone markdown editor in Articulate 6.
 
-## [Upgrading from v5 to v6](Upgrading-from-v5-to-v6)
+### [Importing](Importing)
 
-Highlights key differences and tips when moving from Articulate 5 (Umbraco 13) to Articulate 6 (Umbraco 15/16/17).
+Import BlogML through the Settings dashboard, verify files before import, and configure trusted external image hosts.
 
-## [Troubleshooting](Troubleshooting)
+### [Comments](Comments)
 
-Common issues and quick fixes for installation, /a-new, BlogML, comments, and themes.
+Use the built-in Disqus partials, understand the current `DisqusShortName` behaviour, and export Disqus XML during BlogML migration.
+
+### [Themes](Themes)
+
+Start with the current theme docs, built-in themes, copied theme workflow, and the v6 view and asset layout.
+
+### [Migration from v5 to v6](Migration-from-v5-to-v6)
+
+Upgrade planning guide for moving from Articulate 5 on Umbraco 13 to Articulate 6 on Umbraco 16/17.
+
+## Legacy v5 notes
+
+- Articulate 5.x remains relevant only for Umbraco 13 LTS maintenance.
+- Older pages in this wiki may still include short v5 appendices, especially for startup configuration and package installation.
+- If you are upgrading, prefer the v6+ guidance on this wiki and use [Migration from v5 to v6](Migration-from-v5-to-v6) for the differences that matter.
+
+## Preserved page map
+
+- [Installation](Installation)
+- [Themes](Themes)
+- [Installed themes](Installed-Themes)
+- [Theme file structure](Theme-File-Structure)
+- [Creating a theme](Creating-a-theme)
+- [Creating a blog post](Creating-a-blog-post)
+- [Comments](Comments)
+- [Importing](Importing)
+- [Configuration](Configuration)
+
+## Related links
+
+- [GitHub repository](https://github.com/Shazwazza/Articulate)
+- [Releases](https://github.com/Shazwazza/Articulate/releases)
+- [Issues](https://github.com/Shazwazza/Articulate/issues)

@@ -1,36 +1,164 @@
-# Theme file structure
+# Theme File Structure
 
-In v6, built‑in themes are shipped with the package. For customisation, copy a theme to your site so you can edit it safely.
+Articulate 6 uses a different theme layout from the older one-folder guidance used by earlier wiki pages.
 
-- Built‑in themes: provided by the package (read‑only for most users).
-- User themes: copy a theme to `~/Views/ArticulateThemes/<ThemeName>` and edit your copy.
+## Current v6+ theme structure
 
-## User theme layout (recommended)
+There are two different theme roots to know about:
+
+- Razor views
+- static assets
+
+## Built-in themes
+
+Built-in theme Razor views are embedded and resolved from paths like:
 
 ```text
-~/Views/ArticulateThemes/<ThemeName>/
-  Views/
-    Master.cshtml
-    List.cshtml
-    Post.cshtml
-    Tags.cshtml
-    Partials/
-      ExamplePartialView.cshtml
+/App_Plugins/Articulate/Themes/{Theme}/Views/
 ```
 
-Optionally keep images/CSS/JS alongside your views in a simple `Assets/` folder if you need custom styling. Keep paths consistent inside your views.
+Built-in theme assets are served from:
 
-## Standard views
+```text
+/wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/
+```
 
-There are four standard views under `Views/`:
+## Copied or custom user themes
 
-1. Master.cshtml
-   - The master layout for the theme.
-1. List.cshtml
-   - Paged blog post list (root, tag/category lists, search results).
-1. Post.cshtml
-   - Single post view.
-1. Tags.cshtml
-   - Lists posts by categories or tags.
+Preferred view layout for copied or custom themes:
 
-Some themes may omit views they do not support (for example, the Mini theme may omit the Tags view).
+```text
+/Views/ArticulateThemes/{Theme}/Views/
+```
+
+Copied theme assets live under:
+
+```text
+/wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/
+```
+
+Articulate 6 also still probes a legacy compatibility layout for user themes that kept views at the theme root:
+
+```text
+/Views/ArticulateThemes/{Theme}/
+```
+
+That flat-root compatibility path is helpful when upgrading older custom themes, but it is not the preferred new structure.
+
+## Expected and observed view names
+
+Common view names in the current codebase:
+
+- `Master.cshtml`
+- `List.cshtml`
+- `Post.cshtml`
+- `Author.cshtml`
+- optional `Tags.cshtml`
+- optional `Authors.cshtml`
+- `Partials/...`
+
+Not every built-in theme contains every optional view.
+
+## Before and after
+
+### Before: older one-folder mental model
+
+```text
+App_Plugins/
+  Articulate/
+    Themes/
+      MyTheme/
+        Views/
+          Master.cshtml
+          Post.cshtml
+          List.cshtml
+          Partials/
+        assets/
+          css/
+          js/
+          img/
+```
+
+### After: Articulate 6 recommended structure
+
+```text
+Views/
+  ArticulateThemes/
+    MyTheme/
+      Views/
+        Master.cshtml
+        List.cshtml
+        Post.cshtml
+        Author.cshtml
+        Tags.cshtml
+        Authors.cshtml
+        Partials/
+          CommentsDisqus.cshtml
+          Menu.cshtml
+          Pager.cshtml
+
+wwwroot/
+  App_Plugins/
+    Articulate/
+      Themes/
+        MyTheme/
+          assets/
+            css/
+            js/
+            img/
+```
+
+### Backward compatibility
+
+Articulate 6 still probes the legacy flat user-theme view layout:
+
+```text
+Views/
+  ArticulateThemes/
+    MyTheme/
+      Master.cshtml
+      Post.cshtml
+      List.cshtml
+      Partials/
+```
+
+That helps older custom themes keep working during migration, but it is not the preferred new structure.
+
+## Important differences from older docs
+
+- copied themes no longer live as a single folder under `~/App_Plugins/Articulate/Themes`
+- views and assets are split across different roots
+- `web.config` is not part of the standard modern theme structure documented here
+
+## Theme copy output
+
+When Articulate copies a built-in theme, it also creates a README in the copied theme folder explaining:
+
+- where the copied views were placed
+- where the assets were placed
+- which files are the best starting points for customisation
+
+Typical copied-theme output looks like this:
+
+```text
+Views/
+  ArticulateThemes/
+    MyTheme/
+      README.md
+      Views/
+        Master.cshtml
+        Post.cshtml
+        List.cshtml
+        Author.cshtml
+        Partials/
+
+wwwroot/
+  App_Plugins/
+    Articulate/
+      Themes/
+        MyTheme/
+          assets/
+            css/
+            js/
+            img/
+```

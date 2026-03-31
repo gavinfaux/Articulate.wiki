@@ -1,64 +1,94 @@
 # Creating a blog post
 
-You can create posts in three ways:
+Articulate 6 supports multiple ways to create posts. The current paths are:
 
-## From the Umbraco backoffice
+- create posts directly in Umbraco under the `Articles` archive node
+- use the standalone markdown editor at `/a-new/`
+- continue using Live Writer / MetaWeblog integrations where they are already part of your workflow
 
-1. Expand the content tree to the Archive node under your Articulate blog.
-1. Click Create and choose either Rich Text or Markdown.
-1. Enter content and Publish.
+## Current v6+ methods
 
-[Image: backoffice-editor-choice.png]
+### Directly inside Umbraco
 
-### Which should I choose?
+Expand the content tree to the `Articles` node below the Articulate blog root and create a new post there.
 
-- **Rich Text**
-  - Familiar WYSIWYG editing (headings, links, images).
-  - Best when editors prefer formatting tools over plain text.
-- **Markdown**
-  - Write in plain text with Markdown syntax; clean, portable output.
-  - Great for technical or text‑focused blogs.
+Depending on your setup, Articulate can work with:
 
-[Image: create-post.png]
+- rich text posts
+- markdown posts
 
-### Fields you will typically see
+Defaults are applied when saving a new post, including:
 
-- **Title**: the post title shown on lists and the post page.
-- **Body**: Rich Text or Markdown editor depending on your choice.
-- **Tags and Categories**: help readers filter and discover related posts.
-- **Excerpt/Summary**: optional teaser used by some themes and feed summaries.
-- **Publish date**: defaults to now; set a future time to schedule.
-- **URL/Slug**: generated from the title; adjust if you need a custom URL.
-- **Images/Media**: insert images via the media picker; themes place images appropriately.
+- `publishedDate`
+- `author`
+- `enableComments`
 
-## Using the Markdown editor (/a-new)
+If automatic excerpt generation is enabled, Articulate also generates an excerpt when the field is blank.
 
-1. Navigate to your blog root with "/a-new" appended (for example: "/blog/a-new").
-1. Compose your post, add images, tags, and categories.
-1. Publish when ready.
+## Standalone markdown editor at `/a-new/`
 
-[Image: markdown-editor.png]
+Articulate exposes a standalone markdown editor route at:
 
-### Sign‑in and permissions
+```text
+/a-new/
+```
 
-- Sign in with your Umbraco backoffice account when prompted (a small window may open).
-- You need permission to **Create** and **Publish** under the blog's Archive node.
-- If you do not have access, contact your administrator to grant the permissions.
+The route is appended to the blog root URL. If your blog root is `/blog/`, the editor URL is:
 
-### What the editor supports
+```text
+/blog/a-new/
+```
 
-- **Markdown** writing with a streamlined UI on desktop and mobile.
-- **Images**: attach or upload images while composing.
-- **Tags and Categories**: pick existing values for consistency.
+The current editor behaviour in Articulate 6:
 
-### Tips and troubleshooting
+- requires OpenIddict client configuration in `appsettings.json`
+- uses the authorization code flow with PKCE
+- keeps its access token in memory
+- requires the user to sign in again after a page refresh
+- can upload images
+- can promote the first image to `postImage` when the blog root has `extractFirstImage` enabled
 
-- If sign‑in does not appear, allow pop‑ups for your site and retry.
-- If sign‑in loops, ask an administrator to verify the blog has an editor client configured and your account has Create/Publish permissions.
-- If images do not upload, check your login session and try again.
+Use [Markdown Editor Authentication](Markdown-Editor-Authentication) for the setup details.
 
-## Using Live Writer (MetaWeblog)
+![Articulate markdown editor signed-out view](Images/markdown-editor-signed-out.png)
 
-1. In Live Writer, set the blog URL to your Articulate blog root.
-1. Sign in with your Umbraco backoffice credentials when prompted.
-1. Write your post and publish from Live Writer.
+![Articulate markdown editor create post form](Images/markdown-editor-create-post-form.png)
+
+![Articulate markdown editor populated and ready to submit](Images/markdown-editor-create-post-submit-form.png)
+
+![Articulate markdown editor image upload flow](Images/markdown-editor-image-upload-flow.png)
+
+![Articulate markdown editor success state after creating a post](Images/markdown-editor-create-post-success.png)
+
+### Live Writer / MetaWeblog
+
+Articulate still includes MetaWeblog support, so older desktop publishing flows can remain useful in long-lived installations.
+
+Treat this as an integration-oriented or legacy-friendly path rather than the primary v6 workflow.
+
+When documenting or supporting this path internally, verify:
+
+- the blog root URL is correct
+- the site is reachable from the client tool
+- the target environment still allows the chosen auth/publishing workflow
+
+Use [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for the current connection summary and endpoint guidance.
+
+## Notes for images and excerpts
+
+In the standalone markdown editor:
+
+- uploaded files are validated before use
+- the first image can be stored as the dedicated `postImage` property when enabled
+- non-feature images remain in markdown content as image links
+
+In both direct and integrated workflows:
+
+- excerpts can be generated automatically
+- comments are controlled per post with `enableComments`
+
+## Legacy v5 notes
+
+Older Articulate docs focused heavily on browser-based markdown posting from mobile devices and Live Writer setup.
+
+Those paths are still helpful context, but Articulate 6 adds the current OpenIddict-backed authentication requirements for `/a-new/`, so older “just browse to `/a-new` and post” instructions are incomplete on their own.

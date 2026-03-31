@@ -1,94 +1,162 @@
 # Configuration
 
-## v6 (Umbraco 15/16/17)
+Articulate 6 is configured through `appsettings.json`, not through an `ApplicationEventHandler` or `ArticulateOptions.Setup(...)`.
 
-Most sites do not need manual configuration beyond installing the package and using the backoffice dashboard. Advanced configuration lives in the repository documentation. If you believe you need to change defaults, consult the repo docs or open an issue for guidance.
+This page documents the current configuration surface in the checked-in Articulate 6 codebase and the bundled test-site examples.
 
-## Legacy example (older Umbraco versions)
+## `Articulate` appsettings section
 
-During application startup you can configure various options for Articulate. This is done by creating your own instance of `Umbraco.Core.ApplicationEventHandler` and then overriding the `ApplicationStarted` method. In that method you can set your own `Articulate.Options.ArticulateOptions` class which will be used to initialize the Articulate engine. Example:
+Articulate binds the `Articulate` configuration section into `ArticulateOptions`.
 
-```csharp
-public class MyEventHandler : ApplicationEventHandler
-{
-    protected override void ApplicationStarted(UmbracoApplicationBase umbracoApplication, ApplicationContext applicationContext)
-    {
-        ArticulateOptions.Setup(
-            new ArticulateOptions(
-                autoGenerateExcerpt: true,
-                generateExcerpt: s => s.TruncateAtWord(150)));
+Current options:
+
+### `AutoGenerateExcerpt`
+
+- Type: `bool`
+- Default: `true`
+- When enabled, Articulate generates an excerpt automatically if the excerpt is blank.
+
+### `AutoPublishOnStartup`
+
+- Type: `bool`
+- Default: `false`
+- When enabled, Articulate content created during installer/startup workflows is published automatically.
+
+### `MaxExternalImageBytes`
+
+- Type: `long`
+- Default: `10485760` (`10 MB`)
+- Maximum allowed size for external image downloads during BlogML import.
+
+### `AllowedMediaHosts`
+
+- Type: `string[]`
+- Default: empty
+- Explicit host allowlist used when Articulate downloads external images during BlogML import.
+- If this list is empty, external image downloads are disabled.
+
+### `AllowUnsafeLocalExternalImageHostsInDevelopment`
+
+- Type: `bool`
+- Default: `false`
+- Only relevant for non-production runtime modes.
+- Lets you import from localhost or private-network image hosts during development.
+- Ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
+
+## Markdown editor authentication
+
+The standalone markdown editor in Articulate 6 uses Umbraco's built-in backoffice OpenIddict endpoints with authorization code flow and PKCE.
+
+Configuration lives under:
+
+```json
+"Articulate": {
+  "ManagementApi": {
+    "OpenIddict": {
+      "Client": {
+      }
     }
+  }
 }
 ```
 
-### Available options
+Current keys under `Articulate:ManagementApi:OpenIddict:Client`:
 
-All options are specified in the constructor of the `ArticulateOptions` instance passed to the `Setup` method. The options are:
+### Required or commonly used keys
 
-#### autoGenerateExcerpt
+- `Enabled`
+- `ClientId`
+- `DisplayName`
+- `ClientType`
+- `ClientSecret`
+- `RedirectUris`
+- `PostLogoutRedirectUris`
 
-True/false (default is true). If the Excerpt field is empty, this will be auto generated based on the content of the blog post. When this is true it will use the generateExcerpt option to create the value.
+Notes:
 
-#### generateExcerpt
+- `Enabled` turns the standalone editor client registration on.
+- `ClientType` defaults to `public`.
+- `ClientSecret` is only required for confidential clients.
 
-This is the method that creates the excerpt if autoGenerateExcerpt is true and the excerpt field is empty. The default method will: strip the html, decode any html markup, strip blank/new lines, truncate at words with a length of 200 chars.
+### Optional override URLs
 
-#### RssFeedGenerator
+- `AuthorizeUrl`
+- `TokenUrl`
+- `EndSessionUrl`
+- `RevocationUrl`
+- `CurrentUserUrl`
+- `LoginLogoUrl`
 
-Controls how the RSS feeds are generated. This allows you to customize the RSS feed output.
+## Minimal example
 
-This option cannot be set via constructor parameters. Instead you can create your own Rss feed generator class that inherits from the `Articulate.Syndication.RssFeedGenerator` class and override any methods you need in order to customize the feed output. Alternatively you can implement the entire RSS feed generation manually by creating a class that implements `Articulate.Syndication.IRssFeedGenerator`.
-
-Then you can create your own options class that inherits from `Articulate.Options.ArticulateOptions`, override the `GetRssFeedGenerator` method and return your custom implementation.
-
-### Reading options
-
-The options specified can be accessed by:
-
-```csharp
-UmbracoConfig.For.ArticulateOptions()
-```
-
-## Advanced: request size limits (optional)
-
-Large imports (for example, BlogML or multiple attachments) may require higher request-size limits. The following sets 50 MB limits across IIS, Kestrel, and form parsing:
-
-```csharp
-using Microsoft.AspNetCore.Http.Features;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-
-const int FiftyMB = 50 * 1024 * 1024;
-
-builder.Services.Configure<IISServerOptions>(o => o.MaxRequestBodySize = FiftyMB);
-builder.Services.Configure<KestrelServerOptions>(o => o.Limits.MaxRequestBodySize = FiftyMB);
-builder.Services.Configure<FormOptions>(o =>
+```json
 {
-    o.ValueLengthLimit = FiftyMB;
-    o.MultipartBodyLengthLimit = FiftyMB;
-    o.MultipartHeadersLengthLimit = 64 * 1024; // optional
-});
-```
-
-IIS requestFiltering (optional):
-
-```xml
-<system.webServer>
-  <security>
-    <requestFiltering>
-      <!-- 50 MB -->
-      <requestLimits maxAllowedContentLength="52428800" />
-    </requestFiltering>
-  </security>
-</system.webServer>
-```
-
-### Static web assets (IDE "hybrid" Production only)
-
-When running from an IDE in a special Production-like mode, static assets may require this toggle. Do not enable for normal Development or published deployments.
-
-```csharp
-if (builder.Environment.IsProduction())
-{
-    builder.WebHost.UseStaticWebAssets();
+  "Articulate": {
+    "AutoGenerateExcerpt": true,
+    "AutoPublishOnStartup": false,
+    "MaxExternalImageBytes": 10485760,
+    "AllowedMediaHosts": [
+      "images.example.com",
+      "cdn.example.com"
+    ],
+    "AllowUnsafeLocalExternalImageHostsInDevelopment": false,
+    "ManagementApi": {
+      "OpenIddict": {
+        "Client": {
+          "Enabled": true,
+          "ClientId": "umbraco-articulate",
+          "DisplayName": "Articulate Markdown Editor",
+          "RedirectUris": [
+            "https://localhost:44366/a-new/"
+          ],
+          "PostLogoutRedirectUris": [
+            "https://localhost:44366/"
+          ]
+        }
+      }
+    }
+  }
 }
 ```
+
+## Required Umbraco settings
+
+Articulate also relies on a few Umbraco settings that are configured outside the `Articulate` section.
+
+### `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`
+
+Set the application's absolute public base URL.
+
+This matters for:
+
+- markdown editor endpoint generation
+- safe absolute redirect and callback URLs
+- avoiding request-header-derived fallback behaviour
+
+### Runtime mode
+
+`Umbraco:CMS:Runtime:Mode` affects import behaviour for local/private hosts:
+
+- `Production`: local/private host override is ignored
+- non-production modes such as `BackofficeDevelopment`: local/private host override can be enabled if you explicitly set `AllowUnsafeLocalExternalImageHostsInDevelopment`
+
+## How excerpt generation works
+
+When `AutoGenerateExcerpt` is enabled, Articulate generates the excerpt from the post body:
+
+- rich text posts are stripped, decoded, normalized, then truncated
+- markdown posts are converted to HTML first, then excerpted
+
+If the post already has an excerpt, Articulate leaves it alone.
+
+## Related pages
+
+- [Settings Reference](Settings-Reference)
+- [Markdown Editor Authentication](Markdown-Editor-Authentication)
+- [Importing](Importing)
+
+## Legacy v5 appendix
+
+In Articulate 5, configuration was commonly documented through an `ApplicationEventHandler` and `ArticulateOptions.Setup(...)`.
+
+That startup pattern is no longer the recommended configuration model for Articulate 6. Keep it only when maintaining a v5 codebase on Umbraco 13.
