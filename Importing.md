@@ -72,6 +72,10 @@ If you need to import from localhost or private-network hosts during development
 
 That override is ignored in production mode.
 
+For BlogML export/import round-trip tests, use an importer-reachable media hostname end-to-end. `localhost` only works when the importer resolves it to the exporting site. If not, rewrite the BlogML media URLs before import or configure the exporting site to emit a reachable hostname instead.
+
+The repository `docker-compose.yml` includes commented example environment variables for the common `host.docker.internal` Docker test setup.
+
 ## Regex replacement
 
 The regex options are still useful when migrating from another blogging platform whose image or media URLs must be rewritten.
