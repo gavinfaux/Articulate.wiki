@@ -31,6 +31,7 @@ Important current notes:
 - built-in themes can be copied
 - copied themes cannot use a built-in theme name as the destination
 - copied theme views and assets live in different roots
+- reusable RCL/NuGet theme packages can register theme keys with `IArticulateThemeDescriptorProvider`
 - some features depend on whether the theme includes the required views, such as `Tags.cshtml` or `Authors.cshtml`
 
 If you are upgrading a custom theme from Articulate 5, also review [Migration from v5 to v6](Migration-from-v5-to-v6).

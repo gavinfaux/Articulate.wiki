@@ -95,7 +95,7 @@ Use content settings on the Articulate root node for:
 
 - selected theme
 - paging and URL naming
-- archive redirect behaviour
+- archive redirect behaviour (`redirectArchive` affects archive/list duplicate pages, not the optional authors directory)
 - first-image extraction behaviour
 - Disqus short name
 

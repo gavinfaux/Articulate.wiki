@@ -8,6 +8,7 @@ There are two different theme roots to know about:
 
 - Razor views
 - static assets
+- optional RCL/NuGet package themes
 
 ## Built-in themes
 
@@ -45,19 +46,65 @@ Articulate 6 also still probes a legacy compatibility layout for user themes tha
 
 That flat-root compatibility path is helpful when upgrading older custom themes, but it is not the preferred new structure.
 
-## Expected and observed view names
+## RCL package themes
 
-Common view names in the current codebase:
+Reusable theme packages can contribute themes from a Razor Class Library. The package registers `IArticulateThemeDescriptorProvider` and returns one or more theme keys.
 
-- `Master.cshtml`
+The theme key must match the package folder name and the value saved by the theme picker:
+
+```text
+App_Plugins/
+  Articulate/
+    Themes/
+      MyTheme/
+        Views/
+          _Layout.cshtml
+          _ViewStart.cshtml
+          List.cshtml
+          Post.cshtml
+          Author.cshtml
+          Authors.cshtml
+          Partials/
+
+wwwroot/
+  App_Plugins/
+    Articulate/
+      Themes/
+        MyTheme/
+          assets/
+            css/
+            js/
+```
+
+Built-in theme keys are reserved. Duplicate package theme keys are ignored.
+
+## Controller-rendered view names
+
+Articulate controllers render these theme views directly:
+
 - `List.cshtml`
 - `Post.cshtml`
 - `Author.cshtml`
-- optional `Tags.cshtml`
-- optional `Authors.cshtml`
+
+Optional controller-rendered views:
+
+- `Tags.cshtml`
+- `Authors.cshtml`
+
+Special non-theme view:
+
+- `MarkdownEditor.cshtml`, resolved from the MarkdownEditor view root
+
+Theme-owned files:
+
+- `_Layout.cshtml`
+- `_ViewStart.cshtml`
+- `_ViewImports.cshtml`
 - `Partials/...`
 
-Not every built-in theme contains every optional view.
+`Master.cshtml` is a legacy theme convention used by some older/built-in themes. New themes can use normal Razor layout files instead. Articulate controllers do not call `Master.cshtml` directly.
+
+Optional partials seen in themes include `CommentsDisqus.cshtml`, `Menu.cshtml`, `Pager.cshtml`, `PostTags.cshtml`, and `SearchBox.cshtml`. Not every theme contains every optional partial.
 
 ## Before and after
 
@@ -69,7 +116,6 @@ App_Plugins/
     Themes/
       MyTheme/
         Views/
-          Master.cshtml
           Post.cshtml
           List.cshtml
           Partials/
@@ -86,7 +132,8 @@ Views/
   ArticulateThemes/
     MyTheme/
       Views/
-        Master.cshtml
+        _Layout.cshtml
+        _ViewStart.cshtml
         List.cshtml
         Post.cshtml
         Author.cshtml
@@ -119,6 +166,7 @@ Views/
       Master.cshtml
       Post.cshtml
       List.cshtml
+      Author.cshtml
       Partials/
 ```
 
@@ -146,7 +194,8 @@ Views/
     MyTheme/
       README.md
       Views/
-        Master.cshtml
+        _Layout.cshtml
+        _ViewStart.cshtml
         Post.cshtml
         List.cshtml
         Author.cshtml

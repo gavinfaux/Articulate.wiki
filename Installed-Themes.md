@@ -14,7 +14,7 @@ All four provide a good starting point for copied/custom themes, but they do not
 - Built-in themes can be copied to create a user-customisable theme.
 - Copied themes cannot use a built-in theme name as the destination.
 - Some features depend on whether the theme provides the relevant views.
-- No built-in theme currently ships with `Authors.cshtml`. If you want `/authors/` to render a listing page instead of redirecting, add that view to your copied or custom theme.
+- No built-in theme currently ships with `Authors.cshtml`. If you want `/authors/` to render a listing page instead of redirecting to the blog root, add that view to your copied or custom theme.
 
 ## Feature comparison
 

@@ -53,6 +53,10 @@ Also replace old themed partial guidance with:
 
 Built-in themes can still be copied, but the destination name cannot be the same as a built-in theme name.
 
+### Authors directory
+
+In older Articulate versions, `redirectArchive` also redirected the `/authors/` path. In Articulate 6, `redirectArchive` only controls archive/list duplicate pages. If the active theme provides `Authors.cshtml`, `/authors/` renders the authors directory; otherwise `/authors/` redirects to the blog root.
+
 ### Markdown editor
 
 The standalone markdown editor now requires OpenIddict client configuration and uses auth code flow with PKCE.

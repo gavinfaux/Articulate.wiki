@@ -19,6 +19,70 @@ Important:
 - copied themes do not include a production asset build pipeline by default, so plan your own asset build if you need one
 - legacy themes with `.cshtml` files directly under `Views/ArticulateThemes/{Theme}/` still resolve, but that is now a compatibility path rather than the preferred structure
 
+## Package themes
+
+If you want to ship a reusable theme as a NuGet package, create a Razor Class Library (RCL) package and register `IArticulateThemeDescriptorProvider` from that package.
+
+A package theme key is the stable value saved by the theme picker. Use the same key for:
+
+- the value selected in the Articulate theme picker
+- the package theme folder name
+- the theme path Articulate resolves at runtime
+
+Keep the key short and stable. Built-in theme names are reserved, and duplicate package keys are ignored. For public packages, prefer a distinctive key such as `AcmeEditorial` rather than a generic key such as `Editorial`.
+
+Package theme folders should follow the same Articulate theme path:
+
+```text
+App_Plugins/
+  Articulate/
+    Themes/
+      MyTheme/
+        Views/
+          _Layout.cshtml
+          _ViewStart.cshtml
+          List.cshtml
+          Post.cshtml
+          Author.cshtml
+          Authors.cshtml
+          Partials/
+
+wwwroot/
+  App_Plugins/
+    Articulate/
+      Themes/
+        MyTheme/
+          assets/
+            css/
+            js/
+```
+
+The package key returned by `GetThemeKeys()` must match `MyTheme` in the folder path above.
+
+Example:
+
+```csharp
+using Articulate.Services;
+using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.DependencyInjection;
+
+public sealed class MyThemeDescriptorProvider : IArticulateThemeDescriptorProvider
+{
+    public IEnumerable<string> GetThemeKeys()
+    {
+        yield return "MyTheme";
+    }
+}
+
+public sealed class MyThemeComposer : IComposer
+{
+    public void Compose(IUmbracoBuilder builder)
+    {
+        builder.Services.AddSingleton<IArticulateThemeDescriptorProvider, MyThemeDescriptorProvider>();
+    }
+}
+```
+
 ## Working with models
 
 The core model surface still matters when building Razor themes.
@@ -39,7 +103,7 @@ Main shared model contract for Articulate pages. It includes properties such as:
 - `PostModel`
 - `ListModel`
 - `TagListModel`
-- author-related models such as `AuthorModel` and `AuthorListModel`
+- author-related models such as `AuthorModel`, `AuthorDirectoryModel`, and `AuthorDirectoryItemModel`
 
 ## Current theme migration guidance
 
@@ -84,23 +148,32 @@ You can see current examples of these patterns in the built-in themes, especiall
 
 ## View expectations
 
-Most themes centre on:
+Articulate controllers render these theme views directly:
 
-- `Master.cshtml`
 - `List.cshtml`
 - `Post.cshtml`
 - `Author.cshtml`
 
-Optional views include:
+Optional controller-rendered views:
 
 - `Tags.cshtml`
 - `Authors.cshtml`
+
+`Master.cshtml` is a legacy theme convention used by some older/built-in themes. New themes can use normal Razor layout files such as `_Layout.cshtml` and `_ViewStart.cshtml`; Articulate controllers do not call `Master.cshtml` directly.
+
+Theme-owned partials are optional. Add only the ones your theme needs, for example:
+
+- `CommentsDisqus.cshtml`
+- `Menu.cshtml`
+- `Pager.cshtml`
+- `PostTags.cshtml`
+- `SearchBox.cshtml`
 
 ### `Authors.cshtml`
 
 This matters more in Articulate 6 than the old wiki suggested.
 
-If your theme should render an `/authors/` listing page instead of redirecting, provide `Authors.cshtml`. Otherwise you should expect redirect behaviour or explicitly configure for that outcome.
+If your theme should render an `/authors/` listing page instead of redirecting to the blog root, provide `Authors.cshtml`.
 
 ## `ListModel` change
 
@@ -110,11 +183,12 @@ When upgrading older themes, note that `ListModel` now requires an explicit list
 
 For most projects, start here:
 
-1. `Master.cshtml`
+1. `List.cshtml`
 2. `Post.cshtml`
-3. navigation/search partials
-4. comments partial
-5. tags or author listing views if your site needs them
+3. `Author.cshtml`
+4. `_Layout.cshtml` and `_ViewStart.cshtml` if your theme uses standard Razor layouts
+5. navigation/search/comments partials as needed
+6. `Tags.cshtml` or `Authors.cshtml` if your site needs those pages
 
 ## Related pages
 
