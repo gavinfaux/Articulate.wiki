@@ -83,6 +83,14 @@ public sealed class MyThemeComposer : IComposer
 }
 ```
 
+### Sample reference theme
+
+The Articulate repository includes a `Sample` theme (`src/Articulate.Theme.Sample`) which showcases how to build a complete, modern Articulate theme using a Razor Class Library (RCL). Although it is purely a developer reference and is not bundled into the main Articulate release by default, you can explore its source code to see live examples of:
+
+- `IArticulateThemeDescriptorProvider` registration.
+- Implementing an optional `/authors/` physical listing view (`Authors.cshtml`).
+- Integrating responsive layouts, CSS styling, and custom Javascript cleanly within an RCL's `wwwroot/` folder.
+
 ## Working with models
 
 The core model surface still matters when building Razor themes.

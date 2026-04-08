@@ -48,7 +48,7 @@ That flat-root compatibility path is helpful when upgrading older custom themes,
 
 ## RCL package themes
 
-Reusable theme packages can contribute themes from a Razor Class Library. The package registers `IArticulateThemeDescriptorProvider` and returns one or more theme keys.
+Reusable theme packages can contribute themes from a Razor Class Library. The package registers `IArticulateThemeDescriptorProvider` and returns one or more theme keys. (The `Articulate.Theme.Sample` project in the repository is a live developer reference for this exact structure).
 
 The theme key must match the package folder name and the value saved by the theme picker:
 

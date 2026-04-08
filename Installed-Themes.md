@@ -7,6 +7,8 @@ Articulate ships with four built-in themes:
 - `Phantom`
 - `Mini`
 
+> **Note:** Looking for an example of a Razor Class Library (RCL) theme? The Articulate repository includes a developer-focused `Sample` reference theme. See [Creating a theme](Creating-a-theme) for more details.
+
 All four provide a good starting point for copied/custom themes, but they do not all expose the same view set or feature surface.
 
 ## Current feature notes
