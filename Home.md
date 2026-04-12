@@ -21,6 +21,10 @@ Configure Articulate with `appsettings.json`, including excerpt generation, impo
 
 Quick reference for appsettings keys and the important settings stored on each Articulate blog root node.
 
+### [Multi-blog and Routing](Multi-blog-and-routing)
+
+How multiple Articulate roots coexist, how domains and path segments are validated, and which route names are optional.
+
 ### [Creating a blog post](Creating-a-blog-post)
 
 Create posts directly in Umbraco or with the standalone markdown editor at `/a-new/`.
@@ -66,6 +70,8 @@ Upgrade planning guide for moving from Articulate 5 on Umbraco 13 to Articulate 
 - [Comments](Comments)
 - [Importing](Importing)
 - [Configuration](Configuration)
+- [Settings Reference](Settings-Reference)
+- [Multi-blog and Routing](Multi-blog-and-routing)
 
 ## Related links
 

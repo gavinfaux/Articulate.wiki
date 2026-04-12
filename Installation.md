@@ -60,11 +60,13 @@ When a new Articulate root node is saved, Articulate ensures the required child 
 - `Articles` (`ArticulateArchive`)
 - `Authors` (`ArticulateAuthors`)
 
-Articulate also applies defaults such as:
+In current Umbraco backoffice flows, new Articulate roots also start with preset defaults such as:
 
 - theme `VAPOR`
 - page size `10`
 - default URL names for categories, tags, and search
+
+If you create more than one Articulate root, also review [Multi-blog and Routing](Multi-blog-and-routing).
 
 ## Upgrading from Articulate 5
 

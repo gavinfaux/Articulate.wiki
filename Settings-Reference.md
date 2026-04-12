@@ -41,9 +41,14 @@ Current appsettings keys documented in the checked-in Articulate 6 codebase:
 
 ## Blog root defaults and important content settings
 
-When an Articulate root node is saved, Articulate applies defaults for several content settings.
+Articulate no longer applies root-node defaults in a generic save handler.
 
-### Defaults applied by current code
+Instead, current defaults come from:
+
+- the bundled starter content imported with the package
+- backoffice property-value presets used when creating a new Articulate root in current Umbraco backoffice flows
+
+### Default values used by starter content and backoffice presets
 
 - `theme` = `VAPOR`
 - `pageSize` = `10`
@@ -67,6 +72,11 @@ When an Articulate root node is saved, Articulate applies defaults for several c
 - `redirectArchive`
 - `extractFirstImage`
 - `DisqusShortName`
+
+Notes:
+
+- clearing `categoriesUrlName`, `tagsUrlName`, or `searchUrlName` disables the corresponding route surface
+- clearing `theme` bypasses Articulate's custom theme probing and falls back to normal MVC / Umbraco view resolution
 
 ## What belongs where
 
@@ -102,6 +112,7 @@ Use content settings on the Articulate root node for:
 ## Related pages
 
 - [Configuration](Configuration)
+- [Multi-blog and Routing](Multi-blog-and-routing)
 - [Markdown Editor Authentication](Markdown-Editor-Authentication)
 - [Creating a blog post](Creating-a-blog-post)
 - [Comments](Comments)

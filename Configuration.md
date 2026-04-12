@@ -20,7 +20,9 @@ Current options:
 
 - Type: `bool`
 - Default: `false`
-- When enabled, Articulate content created during installer/startup workflows is published automatically.
+- When enabled, Articulate republishes already-published Articulate roots after relevant migration execution.
+- During package import, it can also publish newly installed Articulate roots from that package import.
+- It does not auto-publish unrelated existing Articulate roots that are currently unpublished.
 
 ### `MaxExternalImageBytes`
 
@@ -312,6 +314,7 @@ If one layer remains lower than the others, uploads can still fail with `413 Pay
 ## Related pages
 
 - [Settings Reference](Settings-Reference)
+- [Multi-blog and Routing](Multi-blog-and-routing)
 - [Markdown Editor Authentication](Markdown-Editor-Authentication)
 - [Importing](Importing)
 
