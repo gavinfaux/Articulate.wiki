@@ -55,7 +55,7 @@ To do that, clear the Articulate root node's `Theme` property so it is completel
 When the `Theme` property is empty:
 
 - Articulate does not inject its custom theme directories into the Razor view engine.
-- Standard MVC / Umbraco view lookup applies, for example `~/Views/ArticulateRichText.cshtml` or `~/Views/ArticulateMarkdown.cshtml`.
+- Standard MVC / Umbraco view lookup applies, for example `~/Views/Post.cshtml` or `~/Views/List.cshtml`.
 - Articulate logs that the theme engine is being bypassed.
 - You are responsible for making sure the required views exist in the normal application view locations.
 
