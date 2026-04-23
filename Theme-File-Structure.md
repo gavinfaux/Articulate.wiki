@@ -46,21 +46,6 @@ Articulate 6 also still probes a legacy compatibility layout for user themes tha
 
 That flat-root compatibility path is helpful when upgrading older custom themes, but it is not the preferred new structure.
 
-## Bypassing the Articulate theme engine
-
-Advanced theme developers can bypass Articulate's theme-specific Razor probing entirely and fall back to standard ASP.NET Core MVC / Umbraco view resolution.
-
-To do that, clear the Articulate root node's `Theme` property so it is completely empty.
-
-When the `Theme` property is empty:
-
-- Articulate does not inject its custom theme directories into the Razor view engine.
-- Standard MVC / Umbraco view lookup applies, for example `~/Views/Post.cshtml` or `~/Views/List.cshtml`.
-- Articulate logs that the theme engine is being bypassed.
-- You are responsible for making sure the required views exist in the normal application view locations.
-
-This is an advanced fallback path. For most projects, the recommended approach is still to copy a built-in theme and customize the copied views and assets or refer to the Sample theme.
-
 ## RCL package themes
 
 Reusable theme packages can contribute themes from a Razor Class Library. The package registers `IArticulateThemeDescriptorProvider` and returns one or more theme keys. (The `Articulate.Theme.Sample` project in the repository is a live developer reference for this exact structure).
