@@ -44,6 +44,7 @@ Current options:
 - Only relevant for non-production runtime modes.
 - Lets you import from localhost or private-network image hosts during development.
 - Ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
+- Cloud metadata endpoints remain blocked even when this setting is enabled.
 
 ### `MigrateRichTextDataTypeToTiptapOnUpgrade`
 
@@ -200,11 +201,13 @@ Current behaviour:
 - if `AllowedMediaHosts` is empty, external image downloads are disabled
 - BlogML posts still import normally; this only affects fetching image attachments when `Import First Image from Post Attachments` is enabled
 - host allowlisting is checked during the verify step and again during actual download
+- known cloud metadata hosts and wildcard DNS helper domains are blocked even if they appear in the allowlist
 - redirects are limited and revalidated on every hop
 - redirect targets must also be explicitly allowlisted in `Articulate:AllowedMediaHosts`
 - redirects cannot downgrade from HTTPS to HTTP
 - downloads are validated against Umbraco upload rules, image file types, and are capped by `MaxExternalImageBytes`
 - downloads are pinned to the validated IP address for the actual connection
+- downloads do not inherit ambient proxy or authentication headers from application `HttpClient` configuration
 
 ### Example: production-oriented allowlist
 
@@ -240,7 +243,13 @@ If you need to import from localhost or private-network hosts during development
 - set `Articulate:AllowUnsafeLocalExternalImageHostsInDevelopment` to `true`
 - use a non-production runtime mode such as `BackofficeDevelopment`
 
-That override is ignored in production mode.
+That override is ignored in production mode. Cloud metadata endpoints remain blocked even when this development override is enabled.
+
+### Proxy and authenticated image hosts
+
+External image import is intended for public image URLs on explicitly trusted hosts. It does not use ambient outbound proxy settings or default authentication headers from application `HttpClient` configuration.
+
+If your environment requires a corporate proxy, or the source image host requires authorization headers or cookies, download those images separately or expose a temporary trusted public migration endpoint instead of relying on implicit application-level HTTP settings.
 
 ### Importing without external images
 

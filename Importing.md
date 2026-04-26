@@ -24,9 +24,9 @@ The verify step is important in Articulate 6 because it analyses the file before
 - post count
 - external image count
 - unique external hosts found in the BlogML file
-- which hosts are currently blocked by `Articulate:AllowedMediaHosts`
+- which hosts are currently blocked by Articulate's external image safety rules
 
-The verify step reports the hosts declared in the BlogML file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts`.
+The verify step reports the hosts declared in the BlogML file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts` and pass Articulate's metadata, local/private address, and wildcard DNS protections.
 
 ## Available import options
 
@@ -48,8 +48,10 @@ Current behaviour:
 - if `AllowedMediaHosts` is empty, external image downloads are disabled
 - BlogML posts can still import successfully without downloading those external images
 - host allowlisting is checked during the verify step and again during download
+- known cloud metadata hosts and wildcard DNS helper domains are blocked even if they appear in the allowlist
 - redirects are limited and revalidated on every hop
 - redirect targets must still be explicitly allowlisted
+- external image downloads use direct validated connections and do not inherit ambient proxy or authentication headers from application `HttpClient` configuration
 
 Configure trusted hosts in:
 
@@ -70,7 +72,7 @@ If you need to import from localhost or private-network hosts during development
 - set `Articulate:AllowUnsafeLocalExternalImageHostsInDevelopment` to `true`
 - use a non-production runtime mode such as `BackofficeDevelopment`
 
-That override is ignored in production mode.
+That override is ignored in production mode. Cloud metadata endpoints remain blocked even when this development override is enabled.
 
 For BlogML export/import round-trip tests, use an importer-reachable media hostname end-to-end. `localhost` only works when the importer resolves it to the exporting site. If not, rewrite the BlogML media URLs before import or configure the exporting site to emit a reachable hostname instead.
 
