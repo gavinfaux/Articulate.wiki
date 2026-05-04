@@ -71,6 +71,14 @@ That means:
 - use the corresponding password
 - the account must have permission to create or edit the target blog content
 
+## Content safety and request limits
+
+MetaWeblog rich text is sanitized with Umbraco's HTML sanitizer before it is persisted.
+
+MetaWeblog media object images are validated and capped by `Articulate:MaxImportImageBytes`.
+
+MetaWeblog XML-RPC request body size is controlled by the host's ASP.NET Core, Kestrel, IIS, and Umbraco request-size limits.
+
 ## Things to verify when troubleshooting
 
 - the blog root URL is correct

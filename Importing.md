@@ -1,6 +1,6 @@
 # Importing
 
-Articulate imports and exports BlogML from the **Articulate dashboard in the Umbraco Settings section**.
+Articulate imports BlogML and WordPress WXR from the **Articulate dashboard in the Umbraco Settings section**. BlogML export remains available from the same dashboard.
 
 This page documents the current Articulate 6 workflow.
 
@@ -14,19 +14,39 @@ This page documents the current Articulate 6 workflow.
 
 1. Open the Articulate dashboard in Settings.
 2. Select the target blog node.
-3. Upload the BlogML `.xml` file.
+3. Upload a BlogML or WordPress WXR `.xml` file.
 4. Choose **Verify file** before importing.
 5. Review the summary and adjust options.
 6. Run the import.
 
-The verify step is important in Articulate 6 because it analyses the file before import and reports:
+The verify step is important in Articulate 6 because it auto-detects the XML format, analyses the file before import, and reports:
 
+- detected format (`BlogML` or `WordPress WXR`)
 - post count
+- source site title and URL when available
+- WordPress page, attachment, category, tag, custom post type, and internal post type counts when importing WXR
+- warnings for unsupported WordPress pages, custom post types, and custom meta
 - external image count
-- unique external hosts found in the BlogML file
+- unique external hosts found in the import file
 - which hosts are currently blocked by Articulate's external image safety rules
 
-The verify step reports the hosts declared in the BlogML file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts` and pass Articulate's metadata, local/private address, and wildcard DNS protections.
+The verify step reports the hosts declared in the import file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts` and pass Articulate's metadata, local/private address, and wildcard DNS protections.
+
+## WordPress WXR import scope
+
+WordPress WXR import currently imports WordPress `post` items only. This keeps the migration path focused on Articulate's blog content model.
+
+The following WordPress concepts are detected and shown during verification, but are not imported in this first pass:
+
+- pages
+- custom post types
+- menus and navigation items
+- widgets and reusable blocks
+- comments
+- arbitrary custom meta
+- full media-library attachment migration
+
+WXR attachments are counted during verification. If **Import First Image from Post Attachments** is enabled, Articulate can use a WXR featured-image attachment reference or the first image in post content as the candidate post image, but the download still goes through the same trusted-host and SSRF protections as BlogML image import.
 
 ## Available import options
 
@@ -52,6 +72,7 @@ Current behaviour:
 - redirects are limited and revalidated on every hop
 - redirect targets must still be explicitly allowlisted
 - external image downloads use direct validated connections and do not inherit ambient proxy or authentication headers from application `HttpClient` configuration
+- external, embedded base64, MetaWeblog media-object, and Markdown editor images are capped by `Articulate:MaxImportImageBytes`
 
 Configure trusted hosts in:
 

@@ -63,19 +63,9 @@ The standalone markdown editor now requires OpenIddict client configuration and 
 
 ### Rich text editor migration
 
-On Umbraco 16/17, Articulate 6 migrates the built-in `Articulate Rich Text` data type to `TipTap` by default during package upgrade.
+On Umbraco 16/17, Articulate 6 migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade, but only if the TinyMCE editor UI is not registered at startup.
 
-If you need to preserve an existing TinyMCE-compatible setup during upgrade, set the following in `appsettings.json` before starting the upgrade:
-
-```json
-{
-  "Articulate": {
-    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
-  }
-}
-```
-
-This is intended for upgrade scenarios where the site wants to keep TinyMCE compatibility via an optional Umbraco 16+ TinyMCE package instead of switching the existing Articulate rich text data type to TipTap.
+If you need to preserve TinyMCE compatibility, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. When TinyMCE is registered, Articulate detects it and skips the migration automatically. Once Umbraco records the migration step as complete it will not re-run, so the package must be present before the first upgrade run.
 
 ### Media and imports
 
@@ -93,7 +83,7 @@ BlogML migration remains a practical path, but remember:
 4. Set `UmbracoApplicationUrl`.
 5. Configure markdown editor auth if you use `/a-new/`.
 6. Review custom themes for path and helper changes.
-7. Decide whether to keep TinyMCE compatibility for existing Articulate rich text data types or allow migration to `TipTap`.
+7. If you need to keep TinyMCE compatibility, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before starting. Articulate skips the TipTap migration automatically when TinyMCE is registered.
 8. Decide whether to upgrade in place or use BlogML export/import.
 9. Plan a separate migration for `media/articulate` and any inline images not handled by BlogML import.
 

@@ -13,10 +13,9 @@ Current appsettings keys documented in the checked-in Articulate 6 codebase:
 
 - `AutoGenerateExcerpt`
 - `AutoPublishOnStartup`
-- `MaxExternalImageBytes`
+- `MaxImportImageBytes`
 - `AllowedMediaHosts`
 - `AllowUnsafeLocalExternalImageHostsInDevelopment`
-- `MigrateRichTextDataTypeToTiptapOnUpgrade`
 
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
@@ -87,17 +86,8 @@ Use appsettings for:
 - excerpt generation behaviour
 - import size limits
 - external image safety overrides
-- rich text upgrade behaviour for existing Articulate data types
 - markdown editor authentication settings
 - absolute application URL and trusted media hosts
-
-### `Articulate:MigrateRichTextDataTypeToTiptapOnUpgrade`
-
-- Type: `bool`
-- Default: `true`
-- Purpose: controls whether the built-in `Articulate Rich Text` data type is migrated to `TipTap` during package upgrade
-
-Set this to `false` before upgrading if you want to preserve an existing TinyMCE-compatible setup.
 
 ### Configure on the blog root node
 

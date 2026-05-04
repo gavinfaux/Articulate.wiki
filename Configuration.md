@@ -24,17 +24,17 @@ Current options:
 - During package import, it can also publish newly installed Articulate roots from that package import.
 - It does not auto-publish unrelated existing Articulate roots that are currently unpublished.
 
-### `MaxExternalImageBytes`
+### `MaxImportImageBytes`
 
 - Type: `long`
 - Default: `10485760` (`10 MB`)
-- Maximum allowed size for external image downloads during BlogML import.
+- Maximum allowed size for images entering Articulate import/editor flows, including external image downloads, embedded base64 BlogML images, MetaWeblog media objects, and Markdown editor image uploads.
 
 ### `AllowedMediaHosts`
 
 - Type: `string[]`
 - Default: empty
-- Explicit host allowlist used when Articulate downloads external images during BlogML import.
+- Explicit host allowlist used when Articulate downloads external images during BlogML or WordPress WXR import.
 - If this list is empty, external image downloads are disabled.
 
 ### `AllowUnsafeLocalExternalImageHostsInDevelopment`
@@ -45,13 +45,6 @@ Current options:
 - Lets you import from localhost or private-network image hosts during development.
 - Ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
 - Cloud metadata endpoints remain blocked even when this setting is enabled.
-
-### `MigrateRichTextDataTypeToTiptapOnUpgrade`
-
-- Type: `bool`
-- Default: `true`
-- Controls whether Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade.
-- Set this to `false` before upgrading if you want to preserve an existing TinyMCE-compatible setup.
 
 ## Markdown editor authentication
 
@@ -104,13 +97,12 @@ Notes:
   "Articulate": {
     "AutoGenerateExcerpt": true,
     "AutoPublishOnStartup": false,
-    "MaxExternalImageBytes": 10485760,
+    "MaxImportImageBytes": 10485760,
     "AllowedMediaHosts": [
       "images.example.com",
       "cdn.example.com"
     ],
     "AllowUnsafeLocalExternalImageHostsInDevelopment": false,
-    "MigrateRichTextDataTypeToTiptapOnUpgrade": true,
     "ManagementApi": {
       "OpenIddict": {
         "Client": {
@@ -132,19 +124,9 @@ Notes:
 
 ## Rich text editor upgrade behaviour
 
-On Umbraco 16/17 upgrades, Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` by default.
+On Umbraco 16/17 upgrades, Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` only if the TinyMCE editor UI is not registered at startup.
 
-If you want to keep TinyMCE compatibility for an existing Articulate rich text data type, set:
-
-```json
-{
-  "Articulate": {
-    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
-  }
-}
-```
-
-Set this before the upgrade runs, because Umbraco records the Articulate migration step once it has executed.
+If you want to keep TinyMCE compatibility, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. When TinyMCE is registered, Articulate detects it and skips the migration automatically. Once Umbraco records the migration step as complete it will not re-run, so this package must be present before the first upgrade run.
 
 ## Required Umbraco settings
 
@@ -190,22 +172,22 @@ builder.Services.Configure<ArticulateOptions>(options =>
 
 Most installations can rely on the built-in default.
 
-## BlogML external image import detail
+## Blog import external image detail
 
-Articulate treats external BlogML image import as an opt-in convenience feature for trusted hosts. This means you must explicitly allowlist any hosts you want to download images from during import.
+Articulate treats external image import from BlogML and WordPress WXR files as an opt-in convenience feature for trusted hosts. This means you must explicitly allowlist any hosts you want to download images from during import.
 
 ### Host allowlisting
 
 Current behaviour:
 
 - if `AllowedMediaHosts` is empty, external image downloads are disabled
-- BlogML posts still import normally; this only affects fetching image attachments when `Import First Image from Post Attachments` is enabled
+- BlogML and WXR posts still import normally; this only affects fetching image attachments when `Import First Image from Post Attachments` is enabled
 - host allowlisting is checked during the verify step and again during actual download
 - known cloud metadata hosts and wildcard DNS helper domains are blocked even if they appear in the allowlist
 - redirects are limited and revalidated on every hop
 - redirect targets must also be explicitly allowlisted in `Articulate:AllowedMediaHosts`
 - redirects cannot downgrade from HTTPS to HTTP
-- downloads are validated against Umbraco upload rules, image file types, and are capped by `MaxExternalImageBytes`
+- images are validated against Umbraco upload rules, image file types, and are capped by `MaxImportImageBytes`
 - downloads are pinned to the validated IP address for the actual connection
 - downloads do not inherit ambient proxy or authentication headers from application `HttpClient` configuration
 
@@ -214,7 +196,7 @@ Current behaviour:
 ```json
 {
   "Articulate": {
-    "MaxExternalImageBytes": 10485760,
+    "MaxImportImageBytes": 10485760,
     "AllowedMediaHosts": [
       "images.example.com",
       "cdn.example.com"
@@ -253,11 +235,15 @@ If your environment requires a corporate proxy, or the source image host require
 
 ### Importing without external images
 
-BlogML posts import successfully even if external images cannot be downloaded. The import proceeds; only the external image attachment download is skipped if the host is not allowlisted.
+BlogML and WXR posts import successfully even if external images cannot be downloaded. The import proceeds; only the external image attachment download is skipped if the host is not allowlisted.
 
 ## Upload and request limits
 
-Large BlogML files can hit hosting request-size limits before Articulate receives the upload. Keep these aligned:
+Large BlogML or WXR files and MetaWeblog XML-RPC requests can hit hosting request-size limits before Articulate receives them.
+
+These limits are related but separate: `MaxImportImageBytes` caps each image Articulate accepts after a request is being processed; the startup/server request limits below cap the total HTTP request size before import or MetaWeblog processing can run.
+
+Keep these aligned for dashboard import uploads:
 
 - `Umbraco:CMS:Runtime:MaxRequestLength`
 - ASP.NET Core `FormOptions.MultipartBodyLengthLimit`

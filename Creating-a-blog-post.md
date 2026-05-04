@@ -45,7 +45,7 @@ The current editor behaviour in Articulate 6:
 - uses the authorization code flow with PKCE
 - keeps its access token in memory
 - requires the user to sign in again after a page refresh
-- can upload images
+- can upload images capped by `Articulate:MaxImportImageBytes`
 - can promote the first image to `postImage` when the blog root has `extractFirstImage` enabled
 
 Use [Markdown Editor Authentication](Markdown-Editor-Authentication) for the setup details.
@@ -78,7 +78,7 @@ Use [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for the c
 
 In the standalone markdown editor:
 
-- uploaded files are validated before use
+- uploaded files are validated before use and capped by `Articulate:MaxImportImageBytes`
 - the first image can be stored as the dedicated `postImage` property when enabled
 - non-feature images remain in markdown content as image links
 

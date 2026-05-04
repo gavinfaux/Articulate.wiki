@@ -80,15 +80,7 @@ Use [Migration from v5 to v6](Migration-from-v5-to-v6) for the full checklist. T
 - review custom themes for helper and folder-structure changes
 - plan media migration separately if you used `media/articulate`
 
-If you need to preserve an existing TinyMCE-compatible setup during upgrade, set this before starting the upgrade:
-
-```json
-{
-  "Articulate": {
-    "MigrateRichTextDataTypeToTiptapOnUpgrade": false
-  }
-}
-```
+If you need to preserve an existing TinyMCE-compatible setup, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. Articulate only migrates the built-in rich text data type to TipTap when TinyMCE is not registered; if TinyMCE is present, the migration is skipped automatically.
 
 ## Legacy v5 notes
 
