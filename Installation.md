@@ -2,7 +2,7 @@
 
 Articulate has two supported tracks:
 
-- **Articulate 6.x**: Umbraco `16.5.1+` on .NET 9, or Umbraco `17.2.2+` on .NET 10
+- **Articulate 6.x**: Umbraco `16.5.1+` on .NET 9, or Umbraco `17.4.0+` on .NET 10
 - **Articulate 5.x**: Umbraco 13 LTS, now in maintenance mode
 
 The current guidance on this page is for Articulate 6. Legacy v5 notes are included at the end.
@@ -43,13 +43,13 @@ Use the Settings dashboard to:
 
 ## Building from source
 
-When working from source, the repository README currently uses the test website:
+When working from source, run the test website for the target you want to validate:
 
 ```bash
 dotnet run -f net9.0 --project src/Articulate.Tests.Website/Articulate.Tests.Website.csproj
 ```
 
-Use `-f net10.0` when validating against Umbraco 17 / .NET 10.
+Use `-f net9.0` for Umbraco 16 / .NET 9, or `-f net10.0` for Umbraco 17 / .NET 10.
 
 ## Creating the first blog
 

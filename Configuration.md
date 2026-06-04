@@ -22,6 +22,7 @@ Current options:
 - Default: `false`
 - When enabled, Articulate republishes already-published Articulate roots after relevant migration execution.
 - During package import, it can also publish newly installed Articulate roots from that package import.
+- On Umbraco 17, unattended startup upgrades can run this path while the runtime level is `Upgrading`.
 - It does not auto-publish unrelated existing Articulate roots that are currently unpublished.
 
 ### `MaxImportImageBytes`

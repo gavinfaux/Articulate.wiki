@@ -8,7 +8,7 @@ This page summarizes the user-facing changes that matter when moving from Articu
 | --- | --- | --- |
 | `5.x` | Umbraco 13 LTS | legacy / maintenance |
 | `6.x` | Umbraco `16.5.1+` | .NET 9 |
-| `6.x` | Umbraco `17.2.2+` | .NET 10 |
+| `6.x` | Umbraco `17.4.0+` | .NET 10 |
 
 Articulate 6 does not support Umbraco 15 or earlier.
 

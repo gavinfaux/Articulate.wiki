@@ -2,7 +2,7 @@
 
 Articulate now has two documentation tracks:
 
-- **Articulate 6.x** for Umbraco `16.5.1+` on .NET 9 and Umbraco `17.2.2+` on .NET 10
+- **Articulate 6.x** for Umbraco `16.5.1+` on .NET 9 and Umbraco `17.4.0+` on .NET 10
 - **Articulate 5.x** for Umbraco 13 LTS in maintenance mode
 
 This wiki now treats v6+ as the current track and keeps legacy v5 notes where they still help with upgrades or long-lived Umbraco 13 sites.

@@ -131,6 +131,8 @@ Articulate 6 moved a lot of theme usage away from older `Html` and `Url` helper 
 | `@Url.ArticulateSearchUrl(Model)` | `@Model.ArticulateSearchUrl()` |
 | `@Url.ArticulateRssUrl(Model)` | `@Model.ArticulateRssUrl()` |
 
+For URL-bearing background images, assign a CSS custom property with `ToCssBackgroundImageVariableValue(...)` and consume it from the theme stylesheet. Legacy helpers such as `BlogLogoCss` and `BlogBannerCss` are compatibility shims and should not be used in new theme code.
+
 ## Partials
 
 Prefer the normal async Razor partial pattern:
