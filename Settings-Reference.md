@@ -12,7 +12,6 @@ Current appsettings keys documented in the checked-in Articulate 6 codebase:
 ### `Articulate`
 
 - `AutoGenerateExcerpt`
-- `AutoPublishOnStartup`
 - `MaxImportImageBytes`
 - `AllowedMediaHosts`
 - `AllowUnsafeLocalExternalImageHostsInDevelopment`
@@ -49,7 +48,7 @@ Instead, current defaults come from:
 
 ### Default values used by starter content and backoffice presets
 
-- `theme` = `VAPOR`
+- `theme` = `Material`
 - `pageSize` = `10`
 - `categoriesUrlName` = `categories`
 - `tagsUrlName` = `tags`
@@ -70,7 +69,7 @@ Instead, current defaults come from:
 - `searchPageName`
 - `redirectArchive`
 - `extractFirstImage`
-- `DisqusShortName`
+- `disqusShortname`
 
 Notes:
 
@@ -97,7 +96,7 @@ Use content settings on the Articulate root node for:
 - paging and URL naming
 - archive redirect behaviour (`redirectArchive` affects archive/list duplicate pages, not the optional authors directory)
 - first-image extraction behaviour
-- Disqus short name
+- Disqus short name (`disqusShortname`)
 
 ## Related pages
 

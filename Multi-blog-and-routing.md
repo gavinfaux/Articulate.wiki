@@ -66,15 +66,6 @@ Each Articulate root expects these child nodes:
 
 Articulate ensures those nodes exist when a root is created, and publishes them with the root when needed.
 
-## Startup auto-publish behavior
-
-`Articulate:AutoPublishOnStartup` is conservative in current Articulate 6 code:
-
-- after relevant migration execution, already-published Articulate roots can be republished
-- during package import, newly installed Articulate roots from that import can be published
-- on Umbraco 17, unattended startup upgrades can run this path while the runtime level is `Upgrading`
-- unrelated existing unpublished Articulate roots are not auto-published
-
 ## Related pages
 
 - [Configuration](Configuration)

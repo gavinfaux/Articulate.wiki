@@ -160,4 +160,3 @@ If you want a quick format reference or a safe file to test the importer with, t
 
 - [Sample BlogML file 1](BlogMLSample1.xml)
 - [Sample BlogML file 2](BlogMLSample2.xml)
-- [Sample BlogML file 3](BlogMLSample3.xml)

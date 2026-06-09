@@ -43,7 +43,7 @@ Import BlogML through the Settings dashboard, verify files before import, and co
 
 ### [Comments](Comments)
 
-Use the built-in Disqus partials, understand the current `DisqusShortName` behaviour, and export Disqus XML during BlogML migration.
+Use the built-in Disqus partials, understand the current `disqusShortname` behaviour, and export Disqus XML during BlogML migration.
 
 ### [Themes](Themes)
 

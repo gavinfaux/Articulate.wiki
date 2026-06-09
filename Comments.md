@@ -6,14 +6,14 @@ Articulate does not implement its own first-party comment system. Instead, it pr
 
 Articulate's built-in themes currently ship with **Disqus** partials out of the box.
 
-The built-in themes validate and use the blog root's `DisqusShortName` value. When that setting is missing or invalid, the current themes render guidance instead of trying to initialize Disqus.
+The built-in themes validate and use the blog root's `disqusShortname` value. When that setting is missing or invalid, the current themes render guidance instead of trying to initialize Disqus.
 
 ## Enabling Disqus
 
 To enable Disqus for a blog:
 
 1. Configure your Disqus site and obtain the short name.
-2. Set `DisqusShortName` on the Articulate blog root node.
+2. Set `disqusShortname` on the Articulate blog root node.
 3. Use a theme that includes the built-in `CommentsDisqus` partial, or render that partial from your custom theme.
 
 Current built-in themes include Disqus partials such as:

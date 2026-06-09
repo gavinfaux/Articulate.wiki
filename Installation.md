@@ -62,7 +62,7 @@ When a new Articulate root node is saved, Articulate ensures the required child 
 
 In current Umbraco backoffice flows, new Articulate roots also start with preset defaults such as:
 
-- theme `VAPOR`
+- theme `Material`
 - page size `10`
 - default URL names for categories, tags, and search
 
