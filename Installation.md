@@ -49,7 +49,7 @@ Until Articulate 7 reaches a stable release, include the release-candidate
 version explicitly:
 
 ```bash
-dotnet add package Articulate --version 7.0.0-rc.1
+dotnet add package Articulate --version 7.0.0-rc1
 ```
 
 NuGet may show a newer release candidate; use the latest version compatible
