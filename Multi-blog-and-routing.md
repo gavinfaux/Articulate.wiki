@@ -1,6 +1,6 @@
 # Multi-blog and Routing
 
-Articulate 6 supports multiple `Articulate` root nodes in the same installation.
+Articulate supports multiple `Articulate` root nodes in the same installation.
 
 This page summarizes the routing rules that matter when you run more than one blog.
 

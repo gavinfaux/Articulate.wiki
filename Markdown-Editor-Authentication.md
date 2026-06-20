@@ -1,12 +1,14 @@
 # Markdown Editor Authentication
 
-Articulate 6's standalone markdown editor at `/a-new/` now relies on Umbraco's built-in backoffice OpenIddict endpoints.
+The standalone markdown editor at `/a-new/` relies on Umbraco's built-in
+Backoffice OpenIddict endpoints in current Articulate releases.
 
 This is the main reason older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
 
 ## Why this is required
 
-The standalone editor creates posts through the Articulate management API. In Articulate 6, that workflow uses:
+The standalone editor creates posts through the Articulate management API
+using:
 
 - authorization code flow
 - PKCE
@@ -77,7 +79,7 @@ This gives Articulate a reliable absolute base URL for generating the editor and
 
 ## Sign-in and sign-out behaviour
 
-Current Articulate 6 behaviour:
+Current behaviour:
 
 - the editor keeps its access token in memory
 - refreshing the page clears that token

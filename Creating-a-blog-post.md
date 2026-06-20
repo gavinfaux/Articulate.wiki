@@ -1,12 +1,12 @@
 # Creating a blog post
 
-Articulate 6 supports multiple ways to create posts. The current paths are:
+Articulate supports multiple ways to create posts. The current paths are:
 
 - create posts directly in Umbraco under the `Articles` archive node
 - use the standalone markdown editor at `/a-new/`
 - continue using Live Writer / MetaWeblog integrations where they are already part of your workflow
 
-## Current v6+ methods
+## Current methods
 
 ### Directly inside Umbraco
 
@@ -39,7 +39,7 @@ The route is appended to the blog root URL. If your blog root is `/blog/`, the e
 /blog/a-new/
 ```
 
-The current editor behaviour in Articulate 6:
+The current editor behaviour:
 
 - requires OpenIddict client configuration in `appsettings.json`
 - uses the authorization code flow with PKCE
@@ -50,15 +50,15 @@ The current editor behaviour in Articulate 6:
 
 Use [Markdown Editor Authentication](Markdown-Editor-Authentication) for the setup details.
 
-<img src="Images/markdown-editor-signed-out.png" alt="Articulate markdown editor signed-out view" width="420" />
+![Articulate markdown editor signed-out view](Images/markdown-editor-signed-out.png)
 
-<img src="Images/markdown-editor-create-post-form.png" alt="Articulate markdown editor create post form" width="480" />
+![Articulate markdown editor create post form](Images/markdown-editor-create-post-form.png)
 
-<img src="Images/markdown-editor-create-post-submit-form.png" alt="Articulate markdown editor populated and ready to submit" width="480" />
+![Articulate markdown editor populated and ready to submit](Images/markdown-editor-create-post-submit-form.png)
 
-<img src="Images/markdown-editor-image-upload-flow.png" alt="Articulate markdown editor image upload flow" width="480" />
+![Articulate markdown editor image upload flow](Images/markdown-editor-image-upload-flow.png)
 
-<img src="Images/markdown-editor-create-post-success.png" alt="Articulate markdown editor success state after creating a post" width="480" />
+![Articulate markdown editor success state after creating a post](Images/markdown-editor-create-post-success.png)
 
 ### Live Writer / MetaWeblog
 
@@ -91,4 +91,4 @@ In both direct and integrated workflows:
 
 Older Articulate docs focused heavily on browser-based markdown posting from mobile devices and Live Writer setup.
 
-Those paths are still helpful context, but Articulate 6 adds the current OpenIddict-backed authentication requirements for `/a-new/`, so older “just browse to `/a-new` and post” instructions are incomplete on their own.
+Those paths are still helpful context, but current Articulate releases add the OpenIddict-backed authentication requirements for `/a-new/`, so older “just browse to `/a-new` and post” instructions are incomplete on their own.

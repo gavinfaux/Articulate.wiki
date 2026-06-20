@@ -6,7 +6,9 @@ Articulate does not implement its own first-party comment system. Instead, it pr
 
 Articulate's built-in themes currently ship with **Disqus** partials out of the box.
 
-The built-in themes validate and use the blog root's `disqusShortname` value. When that setting is missing or invalid, the current themes render guidance instead of trying to initialize Disqus.
+The built-in themes use the blog root's `disqusShortname` value only when post
+comments are enabled. When the value is empty or invalid, they do not render a
+comment panel or load the Disqus script.
 
 ## Enabling Disqus
 
@@ -39,7 +41,8 @@ The old wiki referenced:
 - Google+
 - Facebook as a built-in documented swap-in option
 
-That guidance is now obsolete for current Articulate docs and should not be treated as supported out-of-the-box behaviour in Articulate 6.
+That guidance is obsolete and should not be treated as supported
+out-of-the-box behaviour in current Articulate releases.
 
 ## Importing Disqus comments during BlogML migration
 

@@ -1,8 +1,17 @@
 # Open Live Writer and MetaWeblog
 
-Articulate still includes the legacy MetaWeblog publishing surface used by desktop clients such as **Open Live Writer**.
+Articulate still includes the legacy MetaWeblog publishing surface used by desktop clients such as [Open Live Writer](https://openlivewriter.com/).
 
-This is not the primary Articulate 6 authoring workflow, but it is still useful when you already have an established desktop publishing setup.
+This is not the primary authoring workflow, but it is still useful when you already have an established desktop publishing setup.
+
+## Project status
+
+The [Open Live Writer](https://openlivewriter.com/) desktop client is in maintenance mode:
+
+- Last official release: **0.6.2** on **23 May 2017** (Windows .NET Framework 4.6.1).
+- The [`dev` branch](https://github.com/OpenLiveWriter/OpenLiveWriter/tree/dev) is an in-progress **.NET 10** port. No release is available; if you need it you must build from source.
+
+The 2017 release still works against Articulate's MetaWeblog endpoint for most authoring flows.
 
 ## Summary
 
@@ -32,7 +41,7 @@ https://example.com/blog/metaweblog/1234
 
 If discovery succeeds, Open Live Writer should find the MetaWeblog endpoint automatically through the Articulate RSD and WLW manifest documents.
 
-<img src="Images/openlivewriter.png" alt="Open Live Writer blog options connected to Articulate" width="420" />
+![Open Live Writer blog options connected to Articulate](Images/openlivewriter.png)
 
 ## If automatic discovery does not work
 
@@ -87,7 +96,7 @@ MetaWeblog XML-RPC request body size is controlled by the host's ASP.NET Core, K
 - the Articulate root node id is correct if you are entering the endpoint manually
 - the Umbraco user credentials are valid
 
-## Notes for current Articulate 6 sites
+## Notes for current Articulate sites
 
 - this is a legacy-friendly integration path, not the preferred new-editor workflow
 - the standalone markdown editor at `/a-new/` remains the more modern browser-based option

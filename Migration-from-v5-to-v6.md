@@ -1,14 +1,16 @@
 # Migration from v5 to v6
 
-This page summarizes the user-facing changes that matter when moving from Articulate 5 on Umbraco 13 to Articulate 6 on Umbraco 16 or 17.
+This page summarizes the user-facing changes that matter when moving from
+Articulate 5 on Umbraco 13 to Articulate 6.0 or 6.1.
 
 ## Supported platform matrix
 
-| Articulate | Umbraco | Runtime |
-| --- | --- | --- |
-| `5.x` | Umbraco 13 LTS | legacy / maintenance |
-| `6.x` | Umbraco `16.5.1+` | .NET 9 |
-| `6.x` | Umbraco `17.4.0+` | .NET 10 |
+| Articulate | Umbraco           | Runtime              |
+|------------|-------------------|----------------------|
+| `5.x`      | Umbraco 13 LTS    | legacy / maintenance |
+| `6.0.x`    | Umbraco `16.5.1+` | .NET 9               |
+| `6.0.x`    | Umbraco `17.4.0+` | .NET 10              |
+| `6.1.x`    | Umbraco `17.4.0+` | .NET 10              |
 
 Articulate 6 does not support Umbraco 15 or earlier.
 
@@ -49,6 +51,18 @@ Also replace old themed partial guidance with:
 @await Html.PartialAsync("PartialName", Model)
 ```
 
+### Theme layout migration
+
+Older Articulate themes (and the current built-in themes) use a `Master.cshtml` layout convention: every page view sets `Layout = "Master.cshtml"` explicitly, and there is no `_ViewStart.cshtml`.
+
+New and copied themes should move to the standard ASP.NET Core Razor layout pattern:
+
+- add `_ViewStart.cshtml` containing `Layout = "_Layout.cshtml";`
+- rename/replace `Master.cshtml` with `_Layout.cshtml`
+- remove the per-page `Layout = "Master.cshtml"` lines (Razor applies `_Layout.cshtml` automatically via `_ViewStart.cshtml`)
+
+The bundled **Sample** RCL theme demonstrates the recommended setup. Articulate controllers never call either layout file directly — they render the page view and let Razor resolve the layout.
+
 ### Theme copying
 
 Built-in themes can still be copied, but the destination name cannot be the same as a built-in theme name.
@@ -63,7 +77,9 @@ The standalone markdown editor now requires OpenIddict client configuration and 
 
 ### Rich text editor migration
 
-On Umbraco 16/17, Articulate 6 migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade, but only if the TinyMCE editor UI is not registered at startup.
+Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap`
+during package upgrade, but only if the TinyMCE editor UI is not registered at
+startup.
 
 If you need to preserve TinyMCE compatibility, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. When TinyMCE is registered, Articulate detects it and skips the migration automatically. Once Umbraco records the migration step as complete it will not re-run, so the package must be present before the first upgrade run.
 
@@ -82,7 +98,7 @@ BlogML migration remains a practical path, but remember:
 3. Move Articulate configuration into `appsettings.json`.
 4. Set `UmbracoApplicationUrl`.
 5. Configure markdown editor auth if you use `/a-new/`.
-6. Review custom themes for path and helper changes.
+6. Review custom themes for path, helper, and layout changes. If a theme still uses the legacy `Master.cshtml` convention, migrate it to `_Layout.cshtml` + `_ViewStart.cshtml`.
 7. If you need to keep TinyMCE compatibility, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before starting. Articulate skips the TipTap migration automatically when TinyMCE is registered.
 8. Decide whether to upgrade in place or use BlogML export/import.
 9. Plan a separate migration for `media/articulate` and any inline images not handled by BlogML import.

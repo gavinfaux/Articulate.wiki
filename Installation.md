@@ -1,13 +1,15 @@
 # Installation
 
-Articulate has two supported tracks:
+Choose the package line that matches your Umbraco installation:
 
-- **Articulate 6.x**: Umbraco `16.5.1+` on .NET 9, or Umbraco `17.4.0+` on .NET 10
-- **Articulate 5.x**: Umbraco 13 LTS, now in maintenance mode
+- **Articulate 7.x**: Umbraco 18+ on .NET 10 (release candidate)
+- **Articulate 6.1.x**: Umbraco `17.4.0+` on .NET 10 (current)
+- **Articulate 6.0.x**: Umbraco `16.5.1+` on .NET 9, or Umbraco `17.4.0+` on .NET 10 (previous release)
+- **Articulate 5.x**: Umbraco 13 LTS, in maintenance mode
 
-The current guidance on this page is for Articulate 6. Legacy v5 notes are included at the end.
+The installation flow is the same for Articulate 6.1 and 7.
 
-## Articulate 6.x installation
+## Install from NuGet
 
 Install the main package:
 
@@ -15,13 +17,13 @@ Install the main package:
 dotnet add package Articulate
 ```
 
-Articulate 6 ships as a single package that includes:
+The package includes:
 
 - the Articulate runtime
 - the backoffice extension
 - static assets used by the backoffice and built-in themes
 
-You do not need to manually copy package files into your site for a standard Articulate 6 installation.
+You do not need to copy Backoffice or theme assets manually.
 
 ## After installation
 
@@ -35,21 +37,23 @@ Use the Settings dashboard to:
 - run import and export workflows
 - work with current backoffice tooling
 
-<img src="Images/installation-settings-articulate-dashboard.png" alt="Settings section showing the Articulate dashboard" width="800" />
+![Settings section showing the Articulate dashboard](Images/installation-settings-articulate-dashboard.png)
 
-<img src="Images/installation-articulate-package-installed.png" alt="Installed Articulate package or backoffice extension visible in Umbraco" width="800" />
+![Installed Articulate package or backoffice extension visible in Umbraco](Images/installation-articulate-package-installed.png)
 
-<img src="Images/installation-articulate-settings-extension-insights.png" alt="Articulate installation and settings extension details in Umbraco" width="800" />
+![Articulate installation and settings extension details in Umbraco](Images/installation-articulate-settings-extension-insights.png)
 
-## Building from source
+## Articulate 7 release candidates
 
-When working from source, run the test website for the target you want to validate:
+Until Articulate 7 reaches a stable release, include the release-candidate
+version explicitly:
 
 ```bash
-dotnet run -f net9.0 --project src/Articulate.Tests.Website/Articulate.Tests.Website.csproj
+dotnet add package Articulate --version 7.0.0-rc.1
 ```
 
-Use `-f net9.0` for Umbraco 16 / .NET 9, or `-f net10.0` for Umbraco 17 / .NET 10.
+NuGet may show a newer release candidate; use the latest version compatible
+with your Umbraco 18 installation.
 
 ## Creating the first blog
 
@@ -70,7 +74,8 @@ If you create more than one Articulate root, also review [Multi-blog and Routing
 
 ## Upgrading from Articulate 5
 
-For long-term projects, prefer upgrading to Articulate 6 on Umbraco 16+ or 17+.
+For long-term projects, prefer upgrading to Articulate 6.1 on Umbraco 17 or
+Articulate 7 on Umbraco 18.
 
 Use [Migration from v5 to v6](Migration-from-v5-to-v6) for the full checklist. The short version is:
 

@@ -1,52 +1,34 @@
 # Importing
 
-Articulate imports BlogML and WordPress WXR from the **Articulate dashboard in the Umbraco Settings section**. BlogML export remains available from the same dashboard.
+Articulate imports BlogML from the **Articulate dashboard in the Umbraco Settings section**. BlogML export remains available from the same dashboard.
 
-This page documents the current Articulate 6 workflow.
+This workflow applies to Articulate 6.1 and 7.
 
-<img src="Images/blogml-importer-dashboard.png" alt="Articulate BlogML importer dashboard in the Umbraco Settings section" width="800" />
+![Articulate BlogML importer dashboard in the Umbraco Settings section](Images/blogml-importer-dashboard.png)
 
-<img src="Images/blogml-verify-file-analysis.png" alt="Verify file analysis showing allowed and blocked external image hosts" width="800" />
+![Verify file analysis showing allowed and blocked external image hosts](Images/blogml-verify-file-analysis.png)
 
-<img src="Images/blogml-disqus-export-success.png" alt="Successful BlogML import with Disqus export or download state" width="800" />
+![Successful BlogML import with Disqus export or download state](Images/blogml-disqus-export-success.png)
 
 ## Current import workflow
 
 1. Open the Articulate dashboard in Settings.
 2. Select the target blog node.
-3. Upload a BlogML or WordPress WXR `.xml` file.
+3. Upload a BlogML `.xml` file.
 4. Choose **Verify file** before importing.
 5. Review the summary and adjust options.
 6. Run the import.
 
-The verify step is important in Articulate 6 because it auto-detects the XML format, analyses the file before import, and reports:
+The verify step analyses the file before import and reports:
 
-- detected format (`BlogML` or `WordPress WXR`)
+- detected format
 - post count
 - source site title and URL when available
-- WordPress page, attachment, category, tag, custom post type, and internal post type counts when importing WXR
-- warnings for unsupported WordPress pages, custom post types, and custom meta
 - external image count
 - unique external hosts found in the import file
 - which hosts are currently blocked by Articulate's external image safety rules
 
-The verify step reports the hosts declared in the import file. During the actual import, Articulate also validates any redirect targets before downloading external images, so every fetched host still needs to be explicitly allowlisted in `Articulate:AllowedMediaHosts` and pass Articulate's metadata, local/private address, and wildcard DNS protections.
-
-## WordPress WXR import scope
-
-WordPress WXR import currently imports WordPress `post` items only. This keeps the migration path focused on Articulate's blog content model.
-
-The following WordPress concepts are detected and shown during verification, but are not imported in this first pass:
-
-- pages
-- custom post types
-- menus and navigation items
-- widgets and reusable blocks
-- comments
-- arbitrary custom meta
-- full media-library attachment migration
-
-WXR attachments are counted during verification. If **Import First Image from Post Attachments** is enabled, Articulate can use a WXR featured-image attachment reference or the first image in post content as the candidate post image, but the download still goes through the same trusted-host and SSRF protections as BlogML image import.
+The verify step reports the hosts declared in the import file. At import time, redirect targets are re-validated. Every fetched host must be in `Articulate:AllowedMediaHosts` and pass metadata, local/private address, and wildcard DNS blocks.
 
 ## Available import options
 
@@ -61,7 +43,7 @@ The current dashboard supports options including:
 
 ## External image import and trusted hosts
 
-Articulate treats external BlogML image import as an opt-in convenience feature for trusted hosts.
+Articulate treats external BlogML image import as an opt-in convenience feature for trusted hosts. You must explicitly allowlist any hosts you want to download images from.
 
 Current behaviour:
 
@@ -70,9 +52,24 @@ Current behaviour:
 - host allowlisting is checked during the verify step and again during download
 - known cloud metadata hosts and wildcard DNS helper domains are blocked even if they appear in the allowlist
 - redirects are limited and revalidated on every hop
-- redirect targets must still be explicitly allowlisted
+- redirects cannot downgrade from HTTPS to HTTP
+- redirect targets must also be explicitly allowlisted
+- images are validated against Umbraco upload rules and image file types
+- downloads are pinned to the validated IP address for the actual connection
 - external image downloads use direct validated connections and do not inherit ambient proxy or authentication headers from application `HttpClient` configuration
 - external, embedded base64, MetaWeblog media-object, and Markdown editor images are capped by `Articulate:MaxImportImageBytes`
+
+### CDN redirects
+
+Common CDN-style redirects (e.g. `images.example.com` → `cdn.example.com`) work **as long as both hosts are explicitly allowlisted**.
+
+### Importing without external images
+
+BlogML posts import successfully even if external images cannot be downloaded. The import proceeds; only the external image attachment download is skipped when the host is not allowlisted.
+
+### Proxy and authenticated image hosts
+
+External image import uses its own connection — no ambient proxy or auth headers from app `HttpClient` config. If your environment needs a corporate proxy or the source host requires auth headers, download images separately or expose a temporary trusted migration endpoint instead.
 
 Configure trusted hosts in:
 
@@ -113,19 +110,19 @@ Typical use cases include:
 
 If you are importing from BlogEngine.NET, image paths in posts typically need rewriting. Upload your exported media files to a folder in Umbraco, for example:
 
-```
+```bash
 ~/media/articulate-import/
 ```
 
 Then use a regex match expression to find the old image paths:
 
-```
+```regex
 http://example\.com/image\.axd\?picture=(.*?)("|')
 ```
 
 And the regex replace expression to rewrite them:
 
-```
+```regex
 /media/articulate-import/$1$2
 ```
 
@@ -145,7 +142,7 @@ This is especially helpful when migrating older posts into themes that use `post
 
 ## Migrating from Articulate 5
 
-When moving from Articulate 5 to Articulate 6:
+When moving from Articulate 5 to a current Articulate release:
 
 - BlogML export/import is a valid migration path
 - media in `media/articulate` is **not** auto-migrated

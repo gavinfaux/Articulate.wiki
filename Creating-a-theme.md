@@ -1,6 +1,9 @@
+# Creating themes
+
 The easiest way to create a current Articulate theme is to start from a built-in theme and copy it to a new name.
 
-For Articulate 6, this is better than treating the built-in theme folders as your final customisation location.
+For Articulate 6.1 and 7, this is better than treating the built-in theme
+folders as your final customisation location.
 
 ## Recommended workflow
 
@@ -9,7 +12,7 @@ For Articulate 6, this is better than treating the built-in theme folders as you
 3. Edit the copied views in `Views/ArticulateThemes/{Theme}/Views/`.
 4. Edit the copied assets in `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`.
 
-<img src="Images/theme-copy.png" alt="Articulate theme copy workflow in the backoffice" width="800" />
+![Articulate theme copy workflow in the backoffice](Images/theme-copy.png)
 
 Important:
 
@@ -119,17 +122,17 @@ Articulate 6 moved a lot of theme usage away from older `Html` and `Url` helper 
 
 ### Helper migration examples
 
-| Older pattern | Current Articulate 6 pattern |
-| --- | --- |
-| `@Html.AuthorCitation(Model)` | `@Model.AuthorCitation()` |
-| `@Html.RenderOpenSearch(Model)` | `@Model.RenderOpenSearch()` |
-| `@Html.RssFeed(Model)` | `@Model.RssFeed()` |
-| `@Html.MetaTags(Model)` | `@Model.MetaTags()` |
+| Older pattern                          | Current pattern                    |
+|----------------------------------------|------------------------------------|
+| `@Html.AuthorCitation(Model)`          | `@Model.AuthorCitation()`          |
+| `@Html.RenderOpenSearch(Model)`        | `@Model.RenderOpenSearch()`        |
+| `@Html.RssFeed(Model)`                 | `@Model.RssFeed()`                 |
+| `@Html.MetaTags(Model)`                | `@Model.MetaTags()`                |
 | `@Html.GoogleAnalyticsTracking(Model)` | `@Model.GoogleAnalyticsTracking()` |
-| `@Html.TagCloud(...)` | `@Model.Tags.TagCloud(...)` |
-| `@Html.ThemedPartialAsync("Name")` | `@await Html.PartialAsync("Name")` |
-| `@Url.ArticulateSearchUrl(Model)` | `@Model.ArticulateSearchUrl()` |
-| `@Url.ArticulateRssUrl(Model)` | `@Model.ArticulateRssUrl()` |
+| `@Html.TagCloud(...)`                  | `@Model.Tags.TagCloud(...)`        |
+| `@Html.ThemedPartialAsync("Name")`     | `@await Html.PartialAsync("Name")` |
+| `@Url.ArticulateSearchUrl(Model)`      | `@Model.ArticulateSearchUrl()`     |
+| `@Url.ArticulateRssUrl(Model)`         | `@Model.ArticulateRssUrl()`        |
 
 For URL-bearing background images, assign a CSS custom property with `ToCssBackgroundImageVariableValue(...)` and consume it from the theme stylesheet. Legacy helpers such as `BlogLogoCss` and `BlogBannerCss` are compatibility shims and should not be used in new theme code.
 
@@ -141,7 +144,7 @@ Prefer the normal async Razor partial pattern:
 @await Html.PartialAsync("CommentsDisqus", Model)
 ```
 
-This replaces the older wiki guidance that recommended `Html.ThemedPartial(...)` as the standard partial rendering approach.
+This replaces the older `Html.ThemedPartial` partial helper, which is no longer in the source.
 
 ## Still useful helpers
 
@@ -169,7 +172,17 @@ Optional controller-rendered views:
 - `Tags.cshtml`
 - `Authors.cshtml`
 
-`Master.cshtml` is a legacy theme convention used by some older/built-in themes. New themes can use normal Razor layout files such as `_Layout.cshtml` and `_ViewStart.cshtml`; Articulate controllers do not call `Master.cshtml` directly.
+### Layout: use `_Layout.cshtml` + `_ViewStart.cshtml`
+
+New themes should use the standard ASP.NET Core Razor layout pattern, not the legacy `Master.cshtml` convention. The recommended setup:
+
+- `_ViewStart.cshtml` contains `Layout = "_Layout.cshtml";` — set once for the whole theme.
+- `_Layout.cshtml` holds the shared `<html>` shell (head, header, footer, asset tags) and calls `@RenderBody()`.
+- Page views (`List.cshtml`, `Post.cshtml`, `Author.cshtml`, …) **omit** any `Layout` assignment; Razor applies `_Layout.cshtml` automatically via `_ViewStart.cshtml`.
+
+The bundled **Sample** RCL theme (`src/Articulate.Theme.Sample`) is a working reference for this pattern.
+
+`Master.cshtml` is a **legacy** convention where every page view explicitly sets `Layout = "Master.cshtml"` and there is no `_ViewStart.cshtml`. The four built-in themes still ship it (they began life as Ghost themes), so a theme copied from a built-in inherits `Master.cshtml`. When modernising a copied theme, replace `Master.cshtml` with `_Layout.cshtml`, add `_ViewStart.cshtml`, and drop the per-page `Layout` lines. Articulate controllers never reference either layout directly — they render the page view and let Razor resolve the layout.
 
 Theme-owned partials are optional. Add only the ones your theme needs, for example:
 
@@ -181,13 +194,15 @@ Theme-owned partials are optional. Add only the ones your theme needs, for examp
 
 ### `Authors.cshtml`
 
-This matters more in Articulate 6 than the old wiki suggested.
+This matters more in current Articulate releases than the old wiki suggested.
 
 If your theme should render an `/authors/` listing page instead of redirecting to the blog root, provide `Authors.cshtml`.
 
 ## `ListModel` change
 
-When upgrading older themes, note that `ListModel` now requires an explicit list-items collection. The older fallback behaviour that discovered posts through Umbraco services is no longer available in Articulate 6.
+When upgrading older themes, note that `ListModel` now requires an explicit
+list-items collection. The older fallback behaviour that discovered posts
+through Umbraco services is no longer available.
 
 ## Suggested customisation order
 
@@ -196,7 +211,7 @@ For most projects, start here:
 1. `List.cshtml`
 2. `Post.cshtml`
 3. `Author.cshtml`
-4. `_Layout.cshtml` and `_ViewStart.cshtml` if your theme uses standard Razor layouts
+4. `_Layout.cshtml` and `_ViewStart.cshtml` (the shared layout shell — see [Layout](#layout-use-_layoutcshtml--_viewstartcshtml))
 5. navigation/search/comments partials as needed
 6. `Tags.cshtml` or `Authors.cshtml` if your site needs those pages
 

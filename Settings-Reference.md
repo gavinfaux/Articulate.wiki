@@ -7,7 +7,7 @@ This page separates the main Articulate settings into two groups:
 
 ## Appsettings keys
 
-Current appsettings keys documented in the checked-in Articulate 6 codebase:
+Current appsettings keys for Articulate 6.1 and 7:
 
 ### `Articulate`
 

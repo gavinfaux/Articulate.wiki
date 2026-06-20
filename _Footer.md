@@ -1,4 +1,4 @@
-[Home](Home) | [Installation](Installation) | [Configuration](Configuration) | [Settings Reference](Settings-Reference) | [Themes](Themes) | [Importing](Importing) | [Migration from v5 to v6](Migration-from-v5-to-v6)
+[Home](Home) | [Installation](Installation) | [Configuration](Configuration) | [Settings Reference](Settings-Reference) | [Themes](Themes) | [Importing](Importing) | [Markdown Editor](Markdown-Editor-Authentication) | [Migration from v5 to v6](Migration-from-v5-to-v6)
 
 Current project links:
 

@@ -1,17 +1,21 @@
-## Welcome to the Articulate wiki
+# Welcome to the Articulate wiki
 
-Articulate now has two documentation tracks:
+Articulate has four release tracks:
 
-- **Articulate 6.x** for Umbraco `16.5.1+` on .NET 9 and Umbraco `17.4.0+` on .NET 10
+- **Articulate 7.x** for Umbraco 18+ on .NET 10 (release candidate)
+- **Articulate 6.1.x** for Umbraco `17.4.0+` on .NET 10 (current)
+- **Articulate 6.0.x** for Umbraco `16.5.1+` on .NET 9 or Umbraco `17.4.0+` on .NET 10 (previous release)
 - **Articulate 5.x** for Umbraco 13 LTS in maintenance mode
 
-This wiki now treats v6+ as the current track and keeps legacy v5 notes where they still help with upgrades or long-lived Umbraco 13 sites.
+This wiki documents Articulate 6.1 and 7 as the current product lines. Notes
+for 6.0 and 5.x remain where they help with upgrades or long-lived sites.
 
-## Current v6+ docs
+## Current documentation
 
 ### [Installation](Installation)
 
-Install Articulate 6, find the Articulate dashboard in the Umbraco Settings section, and understand the supported platform matrix.
+Choose the correct Articulate package for your Umbraco version, install it,
+and create your first blog.
 
 ### [Configuration](Configuration)
 
@@ -35,7 +39,8 @@ Connect Open Live Writer to Articulate, understand the current discovery routes,
 
 ### [Markdown Editor Authentication](Markdown-Editor-Authentication)
 
-Set up the OpenIddict client configuration required for the standalone markdown editor in Articulate 6.
+Set up the OpenIddict client configuration required for the standalone
+markdown editor.
 
 ### [Importing](Importing)
 
@@ -51,13 +56,16 @@ Start with the current theme docs, built-in themes, copied theme workflow, and t
 
 ### [Migration from v5 to v6](Migration-from-v5-to-v6)
 
-Upgrade planning guide for moving from Articulate 5 on Umbraco 13 to Articulate 6 on Umbraco 16/17.
+Upgrade planning guide for moving from Articulate 5 on Umbraco 13 to
+Articulate 6.0 or 6.1.
 
 ## Legacy v5 notes
 
 - Articulate 5.x remains relevant only for Umbraco 13 LTS maintenance.
 - Older pages in this wiki may still include short v5 appendices, especially for startup configuration and package installation.
-- If you are upgrading, prefer the v6+ guidance on this wiki and use [Migration from v5 to v6](Migration-from-v5-to-v6) for the differences that matter.
+- If you are upgrading, prefer the current guidance on this wiki and use
+  [Migration from v5 to v6](Migration-from-v5-to-v6) for the differences that
+  matter.
 
 ## Preserved page map
 
