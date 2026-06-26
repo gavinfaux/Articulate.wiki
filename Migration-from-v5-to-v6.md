@@ -3,6 +3,8 @@
 This page summarizes the user-facing changes that matter when moving from
 Articulate 5 on Umbraco 13 to Articulate 6.0 or 6.1.
 
+For the concise upgrade checklist, see the last section.
+
 ## Supported platform matrix
 
 | Articulate | Umbraco           | Runtime              |
@@ -20,17 +22,6 @@ Articulate 6 does not support Umbraco 15 or earlier.
 
 Articulate 6 ships as the main `Articulate` package with the backoffice extension and static assets included.
 
-### Configuration
-
-Configuration moves into `appsettings.json`.
-
-If your older setup used:
-
-- `ApplicationEventHandler`
-- `ArticulateOptions.Setup(...)`
-
-rewrite that guidance for Articulate 6.
-
 ### Theme structure
 
 Theme customisation is no longer best described as a single folder under `~/App_Plugins/Articulate/Themes`.
@@ -40,16 +31,6 @@ Current reality:
 - copied/custom theme views should live under `Views/ArticulateThemes/{Theme}/Views/`
 - copied/custom theme assets live under `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
 - older themes with views directly under `Views/ArticulateThemes/{Theme}/` still resolve as a legacy compatibility path
-
-### Theme helper migration
-
-Move from old `Html` and `Url` helper usage toward model extension methods.
-
-Also replace old themed partial guidance with:
-
-```csharp
-@await Html.PartialAsync("PartialName", Model)
-```
 
 ### Theme layout migration
 
@@ -71,25 +52,11 @@ Built-in themes can still be copied, but the destination name cannot be the same
 
 In older Articulate versions, `redirectArchive` also redirected the `/authors/` path. In Articulate 6, `redirectArchive` only controls archive/list duplicate pages. If the active theme provides `Authors.cshtml`, `/authors/` renders the authors directory; otherwise `/authors/` redirects to the blog root.
 
-### Markdown editor
-
-The standalone markdown editor now requires OpenIddict client configuration and uses auth code flow with PKCE.
-
 ### Rich text editor migration
 
-Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap`
-during package upgrade, but only if the TinyMCE editor UI is not registered at
-startup.
+Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade, but only if the TinyMCE editor UI is not registered at startup.
 
 If you need to preserve TinyMCE compatibility, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. When TinyMCE is registered, Articulate detects it and skips the migration automatically. Once Umbraco records the migration step as complete it will not re-run, so the package must be present before the first upgrade run.
-
-### Media and imports
-
-BlogML migration remains a practical path, but remember:
-
-- media in `media/articulate` is not auto-migrated
-- `postImage` can often be mapped during import
-- other inline images may still need manual migration
 
 ## Quick upgrade checklist
 

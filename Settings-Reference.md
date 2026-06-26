@@ -1,52 +1,38 @@
 # Settings Reference
 
-This page separates the main Articulate settings into two groups:
+Settings for Articulate split between two locations:
 
-- settings stored in `appsettings.json`
-- settings stored on the Articulate blog root node in Umbraco content
+- `appsettings.json` for package-wide behaviour
+- properties on the Articulate blog root node in Umbraco content
 
-## Appsettings keys
+For the full appsettings keys with defaults, see [`docs/configuration.md`](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md).
 
-Current appsettings keys for Articulate 6.1 and 7:
+## Appsettings keys (curated)
+
+The most common:
 
 ### `Articulate`
 
-- `AutoGenerateExcerpt`
-- `MaxImportImageBytes`
-- `AllowedMediaHosts`
-- `AllowUnsafeLocalExternalImageHostsInDevelopment`
+- `AutoGenerateExcerpt` — generate excerpt when post excerpt is empty (default `true`)
+- `MaxImportImageBytes` — max image size after request received (default `10485760` = 10 MB)
+- `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000`)
+- `AllowedMediaHosts` — hosts allowed for external image downloads (default empty = disabled)
+- `AllowUnsafeLocalExternalImageHostsInDevelopment` — allow local/private hosts outside Production (default `false`)
 
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
-- `Enabled`
-- `ClientId`
-- `DisplayName`
-- `ClientType`
-- `ClientSecret`
-- `RedirectUris`
-- `PostLogoutRedirectUris`
-- `AuthorizeUrl`
-- `TokenUrl`
-- `EndSessionUrl`
-- `RevocationUrl`
-- `CurrentUserUrl`
-- `LoginLogoUrl`
+Required for the standalone Markdown editor. See [Markdown Editor Authentication](Markdown-Editor-Authentication).
 
 ### Related Umbraco keys
 
 - `Umbraco:CMS:WebRouting:UmbracoApplicationUrl`
 - `Umbraco:CMS:Runtime:Mode`
 
-## Blog root defaults and important content settings
+## Blog root node settings
 
-Articulate no longer applies root-node defaults in a generic save handler.
+These live as properties on the Articulate content node in the backoffice. Defaults come from the bundled starter content and backoffice property-value presets.
 
-Instead, current defaults come from:
-
-- the bundled starter content imported with the package
-- backoffice property-value presets used when creating a new Articulate root in current Umbraco backoffice flows
-
-### Default values used by starter content and backoffice presets
+### Common defaults
 
 - `theme` = `Material`
 - `pageSize` = `10`
@@ -57,46 +43,32 @@ Instead, current defaults come from:
 - `tagsPageName` = `Tags`
 - `searchPageName` = `Search results`
 
-### Important root-node settings to know
+### Other important settings
 
-- `theme`
-- `pageSize`
-- `categoriesUrlName`
-- `tagsUrlName`
-- `searchUrlName`
-- `categoriesPageName`
-- `tagsPageName`
-- `searchPageName`
-- `redirectArchive`
-- `extractFirstImage`
-- `disqusShortname`
-
-Notes:
-
-- clearing `categoriesUrlName`, `tagsUrlName`, or `searchUrlName` disables the corresponding route surface
-- clearing `theme` bypasses Articulate's custom theme probing and falls back to normal MVC / Umbraco view resolution
+- `theme`, `pageSize` — selected theme and per-page post count
+- `categoriesUrlName`, `tagsUrlName`, `searchUrlName` — URL segments; clear to disable that route surface
+- `categoriesPageName`, `tagsPageName`, `searchPageName` — page titles for the route surfaces
+- `redirectArchive` — controls archive/list duplicate page redirect (not the authors directory)
+- `extractFirstImage` — auto-extract first image as post image
+- `disqusShortname` — Disqus short name for comment integration
 
 ## What belongs where
 
 ### Configure in `appsettings.json`
 
-Use appsettings for:
-
 - excerpt generation behaviour
 - import size limits
 - external image safety overrides
-- markdown editor authentication settings
+- markdown editor authentication
 - absolute application URL and trusted media hosts
 
 ### Configure on the blog root node
 
-Use content settings on the Articulate root node for:
-
 - selected theme
 - paging and URL naming
-- archive redirect behaviour (`redirectArchive` affects archive/list duplicate pages, not the optional authors directory)
+- archive redirect behaviour
 - first-image extraction behaviour
-- Disqus short name (`disqusShortname`)
+- Disqus short name
 
 ## Related pages
 

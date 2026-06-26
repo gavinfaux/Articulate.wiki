@@ -22,9 +22,17 @@ Customizes RSS feed output. Create a class that inherits `Articulate.Syndication
 
 Default: `10485760` (10 MB). Maximum size of each image after Articulate receives a request. Combine with the matching ASP.NET Core / Kestrel / IIS request limits when running into 413 errors on large uploads.
 
+### `BlogMlImportMaxXmlCharacters`
+
+Default: `10000000` (10 MB). Maximum characters allowed in a BlogML XML document during import. Maps to `XmlReaderSettings.MaxCharactersInDocument`.
+
 ### `AllowedMediaHosts`
 
 Default: empty. Hosts Articulate may use for external image downloads during BlogML import. If empty, posts still import but external images are not downloaded.
+
+### `AllowUnsafeLocalExternalImageHostsInDevelopment`
+
+Default: `false`. Permit explicitly allowed local/private hosts outside Production. Ignored when `Umbraco:CMS:Runtime:Mode` is `Production`.
 
 ## Reading options
 

@@ -16,7 +16,9 @@ Here are the models for each main view, each of which implements `Articulate.Mod
 
 * Post.cshtml = `Articulate.Models.PostModel`
 * List.cshtml = `Articulate.Models.ListModel`
+* Author.cshtml = `Articulate.Models.AuthorModel`
 * Tags.cshtml = `Articulate.Models.TagListModel`
+* Authors.cshtml = `Articulate.Models.AuthorDirectoryModel`
 
 ### IMasterModel
 

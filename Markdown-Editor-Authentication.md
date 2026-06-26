@@ -28,10 +28,10 @@ Configure the OpenIddict client in `appsettings.json`:
           "ClientId": "umbraco-articulate",
           "DisplayName": "Articulate Markdown Editor",
           "RedirectUris": [
-            "https://localhost:44366/a-new/"
+            "https://example.com/a-new/"
           ],
           "PostLogoutRedirectUris": [
-            "https://localhost:44366/"
+            "https://example.com/"
           ]
         }
       }
@@ -69,7 +69,7 @@ Set:
 "Umbraco": {
   "CMS": {
     "WebRouting": {
-      "UmbracoApplicationUrl": "https://localhost:44366/"
+      "UmbracoApplicationUrl": "https://example.com/"
     }
   }
 }
