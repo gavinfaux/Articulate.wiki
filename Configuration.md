@@ -1,38 +1,40 @@
-During application startup you can configure various options for Articulate. This is done by creating your own instance of `Umbraco.Core.ApplicationEventHandler` and then overriding the `ApplicationStarted` method. In that method you can set your own `Articulate.Options.ArticulateOptions` class which will be used to initialize the Articulate engine. Example:
+# Configuration
 
-    public class MyEventHandler : ApplicationEventHandler
-    {
-        protected override void ApplicationStarted(UmbracoApplicationBase umbracoApplication, ApplicationContext applicationContext)
-        {
-            ArticulateOptions.Setup(
-                new ArticulateOptions(
-                    autoGenerateExcerpt: true,
-                    generateExcerpt: s => s.TruncateAtWord(150)));
-        }
-    }
+Articulate 6+ reads configuration from the `Articulate` section in `appsettings.json`. For the full settings reference (core settings, external image allowlisting, BlogML safety, Markdown editor auth, comment providers, upload limits), see [`docs/configuration.md`](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md) in the repository.
 
-## Available options
+This page covers the options most often customised by operators.
 
-All options are specified in the constructor of the `ArticulateOptions` instance passed to the `Setup` method. The options are:
+## Core options
 
-#### autoGenerateExcerpt
+### `AutoGenerateExcerpt`
 
-True/false (default is true). If the Excerpt field is empty, this will be auto generated based on the content of the blog post. When this is true it will use the generateExcerpt option to create the value.
+Default: `true`. When true, Articulate generates an excerpt from the post body if the excerpt field is empty.
 
-#### generateExcerpt
+### `GenerateExcerpt`
 
-This is the method that creates the excerpt if autoGenerateExcerpt is true and the excerpt field is empty. The default method will: strip the html, decode any html markup, strip blank/new lines, truncate at words with a length of 200 chars.
+A function used when `AutoGenerateExcerpt` is true to build the excerpt. Default: strip HTML, decode markup, remove blank lines, truncate at ~200 chars. Override in an `ArticulateOptions` subclass if you need different behavior.
 
-#### RssFeedGenerator
+### `RssFeedGenerator`
 
-Controls how the RSS feeds are generated. This allows you to customize the RSS feed output.
+Customizes RSS feed output. Create a class that inherits `Articulate.Syndication.RssFeedGenerator` (or implement `Articulate.Syndication.IRssFeedGenerator`), then subclass `ArticulateOptions` and override `GetRssFeedGenerator()` to return your implementation.
 
-This option cannot be set via constructor parameters. Instead you can create your own Rss feed generator class that inherits from the `Articulate.Syndication.RssFeedGenerator` class and override any methods you need in order to customize the feed output. Alternatively you can implement the entire RSS feed generation manually by creating a class that implements `Articulate.Syndication.IRssFeedGenerator`. 
+### `MaxImportImageBytes`
 
-Then you can create your own options class that inherits from `Articulate.Options.ArticulateOptions`, override the `GetRssFeedGenerator` method and return your custom implementation.
+Default: `10485760` (10 MB). Maximum size of each image after Articulate receives a request. Combine with the matching ASP.NET Core / Kestrel / IIS request limits when running into 413 errors on large uploads.
+
+### `AllowedMediaHosts`
+
+Default: empty. Hosts Articulate may use for external image downloads during BlogML import. If empty, posts still import but external images are not downloaded.
 
 ## Reading options
 
-The options specified can be accessed by:
+Options are accessed via the standard ASP.NET Core pattern:
 
-     UmbracoConfig.For.ArticulateOptions()
+```csharp
+@inject IOptions<ArticulateOptions> options
+var auto = options.Value.AutoGenerateExcerpt;
+```
+
+## Themes and comments
+
+Theme partials and the comment provider (Disqus or Giscus) have their own pages — see [Themes](Themes) and [Comments](Comments).

@@ -1,0 +1,25 @@
+From b463682da89e28c63c9c4fcdd0d88cd7ad74e7b9 Mon Sep 17 00:00:00 2001
+From: Gavin Faux <gavin.faux@reddev.co.uk>
+Date: Sat, 20 Jun 2026 14:36:46 +0100
+Subject: [PATCH] chore: fix rc1 version typo
+
+---
+ Installation.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Installation.md b/Installation.md
+index de1d93f..eb31a08 100644
+--- a/Installation.md
++++ b/Installation.md
+@@ -49,7 +49,7 @@ Until Articulate 7 reaches a stable release, include the release-candidate
+ version explicitly:
+ 
+ ```bash
+-dotnet add package Articulate --version 7.0.0-rc.1
++dotnet add package Articulate --version 7.0.0-rc1
+ ```
+ 
+ NuGet may show a newer release candidate; use the latest version compatible
+-- 
+2.54.0.windows.1
+

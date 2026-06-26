@@ -1,8 +1,17 @@
 # Installation
 
+Match the Articulate package line to your Umbraco installation:
+
+| Umbraco                | Articulate |
+|------------------------|------------|
+| Umbraco 18             | 7.x (release candidate) |
+| Umbraco 17.4+          | 6.1.x |
+| Umbraco 16.5+ or 17.4+ | 6.0.x |
+| Umbraco 13 LTS         | 5.x |
+
 ## Umbraco back office
 
-You can install Articulate as an Umbraco package, either by downloading the package from [our.umbraco.com](http://our.umbraco.org/projects/starter-kits/articulate) and installing a local package, or by finding Articulate in the package repository in the Umbraco back office.
+You can install Articulate as an Umbraco package from [marketplace.umbraco.com](https://marketplace.umbraco.com) and install a local package, or by finding Articulate in the package repository in the Umbraco back office.
 
 Once installed, Articulate will create all of the required documents and also a sample blog post.
 
@@ -12,14 +21,15 @@ To manually install a new Articulate blog, you will first need to install the pa
 
 If for some reason the Authors or Archive nodes are not set to "List Views", you will need to manually set this in your document type settings for both "Articulate Authors" and "Articulate Archive" doc types - **both of these need to be list views**
 
-## Nuget 
+## NuGet
 
-You can install Articulate via [Nuget](https://www.nuget.org/packages/Articulate)
+You can install Articulate via [NuGet](https://www.nuget.org/packages/Articulate):
 
+```shell
+dotnet add package Articulate             # Umbraco 17 / Articulate 6.1
+dotnet add package Articulate --prerelease # Umbraco 18 / Articulate 7.x release candidate
 ```
-PM> Install-Package Articulate
-```
 
-Since Nuget cannot install Umbraco data, you'll need to use the Articulate dashboard to create the default Articulate document types, data types and content structure. ![](https://user-images.githubusercontent.com/1742685/30466970-c0758c22-9a24-11e7-9f31-21b9ade46ceb.png)
+NuGet cannot install Umbraco data, so you'll need to either use the Articulate dashboard to create the default Articulate document types, data types and content structure, or boot the site once and let the package migrations run. Either way, after the data types and document types are in place, publish the nodes to activate the blog.
 
-In fact this dashboard can be used to upgrade installations too and will put all the schema elements in sync like data types, document types, etc… with the latest release
+In fact the Articulate dashboard can be used to upgrade installations too and will put all the schema elements in sync like data types, document types, etc… with the latest release.

@@ -1,20 +1,56 @@
-Articulate itself does not manage comments, instead it leaves it up to the experts to manage comments for you. Out of the box Articulate will support comment integration with:
+# Comments
 
-* [Disqus](http://disqus.com) (recommended)
-* Google+
-* Facebook
+Articulate supports two comment providers:
 
-By default the Disqus comment engine is enabled but you'll need to enter your Disqus 'shortname' into your Articulate root blog node. To get a Disqus shortname, just register your blog at [http://disqus.com](http://disqus.com). Once this is all done, Disqus comments will be shown.
+* **[Disqus](https://disqus.com)** — third-party hosted comments.
+* **[Giscus](https://giscus.app)** — comments backed by GitHub Discussions.
 
-If you do not want to use Disqus and instead want to use Google+ or Facebook then you'll need to modify the current theme you are working with. In most cases this will be the the theme's Post.cshtml file and you will see some code similar to:
+A blog uses one provider at a time. The provider is chosen automatically based on configuration (see [Provider resolution](#provider-resolution)).
 
-    @if (Model.EnableComments)
-    {
-        @Html.ThemedPartial(Model, "CommentsDisqus")         
-    }
+## Disqus
 
-Depending on if you want Google+ or Facebook, just swap out the term "CommentsDisqus" with either "CommentsFacebook" or "CommentsGooglePlus"
+Set the `disqusShortname` property on the Articulate blog root node. Once set, Disqus comments render on every post where `enableComments` is true.
+
+## Giscus
+
+Giscus has two configuration surfaces:
+
+1. **App-wide defaults** in `appsettings.json` under `Articulate:Comments:Giscus` — all 12 fields (4 required, 8 optional).
+2. **Per-blog overrides** on the Articulate doc type — only the four required fields (`giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId`), live on the existing `blog` tab alongside `disqusShortname`. Added by the `AddGiscusPerBlogProperties` migration on first boot after upgrade.
+
+### Required fields
+
+| Field | Purpose |
+|---|---|
+| `DataRepo` | GitHub repo (`owner/repository`) |
+| `DataRepoId` | Repo ID from giscus.app |
+| `DataCategory` | Discussion category name |
+| `DataCategoryId` | Category ID from giscus.app |
+
+Get these values from <https://giscus.app>.
+
+### Optional fields
+
+`ScriptSrc` (self-hosted giscus URL), `DataMapping`, `DataStrict`, `DataReactionsEnabled`, `DataEmitMetadata`, `DataInputPosition`, `DataTheme`, `DataLang`, `DataLoading`. Appsettings-only — no per-blog override.
+
+## Provider resolution
+
+1. If `disqusShortname` is set on the blog, **Disqus wins** (regardless of any Giscus config).
+2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. **All-or-nothing**: any empty value discards the override and the blog uses pure appsettings.
+3. Otherwise, the appsettings are used.
+4. Otherwise, comments are off.
+
+## Caveats
+
+- **Switching from Disqus to Giscus orphans historical Disqus thread identifiers**. Giscus has no import path for Disqus thread IDs.
+- **Giscus comments live in GitHub Discussions**, not the Articulate database. There is no Giscus-side exporter.
+
+## Theme implementation
+
+Built-in themes render comments via `CommentsDisqus.cshtml` (the partial name is kept for backward compatibility). The partial dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes that override this partial can branch on the same enum.
+
+For full setup details, see [Configuration: Comment providers](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md#comment-providers).
 
 ## Importing comments
 
-If you are using Disqus and are importing to Articulate from a BlogMl source, there's an option on the Articulate BlogMl importer to allow you to Export Disqus Xml comments. If you select this option, you will be provided a link after the BlogMl has been imported. You can then download the Disqus Xml comments and use that file to import them into your Disqus account.
+When importing via BlogML, the **Export Disqus Xml** option provides a Disqus XML export of comments in the BlogML file, which can then be imported into your Disqus account. Giscus has no equivalent export — comments in BlogML files are silently dropped if Giscus is the active provider.

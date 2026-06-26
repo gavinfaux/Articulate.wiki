@@ -1,17 +1,17 @@
-Articulate is installed a few themes, each of which has a different level of functionality. It is easy to add functionality to a theme as most of the functionality is exposed by simple markup methods. Most themes were imported into Articulate from various MIT licensed [Ghost](http://ghost.org) themes (it is very easy to migrate a Ghost theme to Articulate). 
+Articulate is installed with several themes, each of which has a different level of functionality. It is easy to add functionality to a theme as most of the functionality is exposed by simple markup methods. Most themes were imported into Articulate from various MIT licensed [Ghost](http://ghost.org) themes (it is very easy to migrate a Ghost theme to Articulate). 
 
-If your Disqus short name is entered into the CMS then Disqus comments will be enabled on all themes, however if you wish to modify the comments engine, each theme's `Post.cshtml` can be edited to render the CommentsDisqus or CommentsFacebook partial views - or you can render your own comments engine.
+If your Disqus short name is entered into the CMS then Disqus comments will be enabled on all themes. The comment provider (Disqus or Giscus) is configuration-driven — see [Comments](Comments) — and the included `CommentsDisqus.cshtml` partial dispatches to either provider automatically. Custom themes can override this partial to customize the markup.
 
 All themes are responsive.
 
 ### Feature comparison (version 4.x and above)
 
-| Theme         | Archive page | Tag Cloud | Search      | Everything else |
-| ------------- |:------------:|:---------:|:-----------:|:---------------:|
-| VAPOR         | &#9745;      | &#9745;   | &#9745;     | &#9745;         |
-| Material      | &#9745;      | &#9745;   | &#9745;     | &#9745;         |
-| Phantom       | &#9744;      | &#9744;   | &#9745;     | &#9745;         |
-| Mini          | &#9744;      | &#9744;   | &#9744;     | &#9745;         |
+| Theme         | Archive page | Tag Cloud | Search      | Author pages | Everything else |
+| ------------- |:------------:|:---------:|:-----------:|:------------:|:---------------:|
+| VAPOR         | &#9745;      | &#9745;   | &#9745;     | &#9745;       | &#9745;         |
+| Material      | &#9745;      | &#9745;   | &#9745;     | &#9745;       | &#9745;         |
+| Phantom       | &#9744;      | &#9744;   | &#9745;     | &#9745;       | &#9745;         |
+| Mini          | &#9744;      | &#9744;   | &#9744;     | &#9744;       | &#9745;         |
 
 ### VAPOR
 

@@ -1,37 +1,29 @@
-All themes files are located in:
+# Theme file structure
 
-~/App_Plugins/Articulate/Themes
+Built-in themes are Razor views and static assets shipped from the Articulate.Web Razor Class Library:
 
-## File & folder structure for themes
+* Built-in Razor views: `src/Articulate.Web/App_Plugins/Articulate/Themes/{Theme}/Views/`
+* Built-in static assets: `src/Articulate.Web/wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
 
-This is the conventional file/folder structure for an Articulate theme which should always be followed. If these conventions are not followed some of the Articulate view helper methods will not work.
+Copied themes live under your site's `Views` and `wwwroot` folders:
 
-* Theme Name
-  * Assets
-    * css
-      * example.css
-    * img
-      * example.jpg
-    * js
-      * example.js
-  * Views
-    * Partials
-      * ExamplePartialView.cshtml
-    * ExampleView.cshtml
-    * web.config
+* Copied theme views: `Views/ArticulateThemes/{Theme}/Views/`
+* Copied theme static assets: `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
 
-## Standard Views
+Older themes that put views directly under `Views/ArticulateThemes/{Theme}/` still resolve for compatibility, but the nested `Views` folder is preferred for new themes.
 
-There are 4 standard views located in the /Views folder. These views are:
+If these conventions are not followed, Articulate's view helper methods will not find the theme files.
 
-* Master.cshtml
-  * This is the master layout file that all views in the current theme share
-* List.cshtml
-  * This view is used to list paged blog posts - this is used on the Articulate root node, when listing blog posts by category or tag, and also for search results
-* Post.cshtml
-  * This is the blog post view
-* Tags.cshtml
-  * This is the view that lists all posts by categories or tags
+## Standard views
 
-Some themes may not have all 4 views included in them if they don't support all features. For example, out of the box the Mini theme does not support the Tags/Categories listing and therefore it doesn't have the Tags.cshtml view.
+Common views in the `Views/` folder include:
 
+* `List.cshtml` — used to list paged blog posts (root node, category/tag listings, search results).
+* `Post.cshtml` — single blog post view.
+* `Author.cshtml` — single author archive view.
+* `Tags.cshtml` — optional view listing all posts by categories or tags.
+* `Authors.cshtml` — optional authors directory view.
+* `_Layout.cshtml`, `_ViewStart.cshtml` — normal Razor layout / startup files.
+* `Partials/` — theme-owned partial views for navigation, paging, tags, search, or comments (e.g. `CommentsDisqus.cshtml`).
+
+Some themes omit views for features they don't support — for example the Mini theme does not implement `Tags.cshtml` or `Authors.cshtml`.
