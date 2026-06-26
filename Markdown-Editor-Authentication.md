@@ -1,0 +1,107 @@
+# Markdown Editor Authentication
+
+The standalone markdown editor at `/a-new/` relies on Umbraco's built-in
+Backoffice OpenIddict endpoints in current Articulate releases.
+
+This is the main reason older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
+
+## Why this is required
+
+The standalone editor creates posts through the Articulate management API
+using:
+
+- authorization code flow
+- PKCE
+- backoffice-authenticated API access
+
+## Required configuration
+
+Configure the OpenIddict client in `appsettings.json`:
+
+```json
+{
+  "Articulate": {
+    "ManagementApi": {
+      "OpenIddict": {
+        "Client": {
+          "Enabled": true,
+          "ClientId": "umbraco-articulate",
+          "DisplayName": "Articulate Markdown Editor",
+          "RedirectUris": [
+            "https://localhost:44366/a-new/"
+          ],
+          "PostLogoutRedirectUris": [
+            "https://localhost:44366/"
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+Notes:
+
+- set `Enabled` to `true`
+- `ClientType` defaults to `public`
+- only set `ClientSecret` when you are intentionally registering a confidential client
+
+## Required redirect concepts
+
+### `RedirectUris`
+
+Allowed callback URLs after successful sign-in.
+
+### `PostLogoutRedirectUris`
+
+Allowed final destinations after sign-out completes.
+
+Important:
+
+- the sign-out endpoint itself is not the same thing as a post-logout redirect URI
+- if the editor requests a specific post-logout redirect URI, Umbraco only honors it when it appears in `PostLogoutRedirectUris`
+
+## `UmbracoApplicationUrl`
+
+Set:
+
+```json
+"Umbraco": {
+  "CMS": {
+    "WebRouting": {
+      "UmbracoApplicationUrl": "https://localhost:44366/"
+    }
+  }
+}
+```
+
+This gives Articulate a reliable absolute base URL for generating the editor and auth endpoints.
+
+## Sign-in and sign-out behaviour
+
+Current behaviour:
+
+- the editor keeps its access token in memory
+- refreshing the page clears that token
+- after refresh, the user must sign in again
+
+## Security notes
+
+- use HTTPS
+- keep redirect URIs absolute and exact
+- only configure override URLs when you have a concrete need
+- treat the editor as a backoffice-integrated tool, not a public anonymous posting surface
+
+## Common setup mistakes
+
+- missing `ClientId`
+- enabling the client without any absolute `RedirectUris`
+- omitting `ClientSecret` for a confidential client
+- forgetting to configure `UmbracoApplicationUrl`
+- adding a logout destination that is not listed in `PostLogoutRedirectUris`
+
+## Related pages
+
+- [Configuration](Configuration)
+- [Creating a blog post](Creating-a-blog-post)
+- [Settings Reference](Settings-Reference)
