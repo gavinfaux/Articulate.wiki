@@ -1,6 +1,6 @@
 # Configuration
 
-Articulate 6+ reads configuration from the `Articulate` section in `appsettings.json`. For the full settings reference (core settings, external image allowlisting, BlogML safety, Markdown editor auth, comment providers, upload limits), see [`docs/configuration.md`](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md) in the repository.
+Articulate 6+ reads configuration from the `Articulate` section in `appsettings.json`. For a curated settings reference, see [Settings Reference](Settings-Reference). For specialized setup, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
 
 This page covers the options most often customised by operators.
 

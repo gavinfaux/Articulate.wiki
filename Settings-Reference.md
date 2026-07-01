@@ -5,7 +5,7 @@ Settings for Articulate split between two locations:
 - `appsettings.json` for package-wide behaviour
 - properties on the Articulate blog root node in Umbraco content
 
-For the full appsettings keys with defaults, see [`docs/configuration.md`](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md).
+This page lists the settings most operators need when configuring a site.
 
 ## Appsettings keys (curated)
 
@@ -22,6 +22,10 @@ The most common:
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
 Required for the standalone Markdown editor. See [Markdown Editor Authentication](Markdown-Editor-Authentication).
+
+### `Articulate:Comments:Giscus`
+
+App-wide defaults for Giscus comments. Required fields are `DataRepo`, `DataRepoId`, `DataCategory`, and `DataCategoryId`; optional fields control script source, mapping, reactions, language, loading, and theme. See [Comments](Comments).
 
 ### Related Umbraco keys
 
@@ -69,6 +73,7 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - archive redirect behaviour
 - first-image extraction behaviour
 - Disqus short name
+- optional per-blog Giscus repo/category override fields
 
 ## Related pages
 

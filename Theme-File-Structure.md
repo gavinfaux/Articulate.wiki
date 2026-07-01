@@ -1,16 +1,13 @@
 # Theme file structure
 
-Built-in themes are Razor views and static assets shipped from the Articulate.Web Razor Class Library:
+Built-in themes are shipped with Articulate. When you customize a theme, copy it into your site instead of editing the package-owned files directly.
 
-* Built-in Razor views: `src/Articulate.Web/App_Plugins/Articulate/Themes/{Theme}/Views/`
-* Built-in static assets: `src/Articulate.Web/wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
+Copied themes live under your site's view and public asset folders:
 
-Copied themes live under your site's `Views` and `wwwroot` folders:
+* Copied theme views: the site's Articulate theme views folder, with one folder per theme.
+* Copied theme static assets: the site's public Articulate theme assets folder, with one folder per theme.
 
-* Copied theme views: `Views/ArticulateThemes/{Theme}/Views/`
-* Copied theme static assets: `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
-
-Older themes that put views directly under `Views/ArticulateThemes/{Theme}/` still resolve for compatibility, but the nested `Views` folder is preferred for new themes.
+Older themes that put views directly under the theme root still resolve for compatibility, but the nested views folder is preferred for new themes.
 
 If these conventions are not followed, Articulate's view helper methods will not find the theme files.
 
@@ -27,3 +24,11 @@ Common views in the `Views/` folder include:
 * `Partials/` — theme-owned partial views for navigation, paging, tags, search, or comments (e.g. `CommentsDisqus.cshtml`).
 
 Some themes omit views for features they don't support — for example the Mini theme does not implement `Tags.cshtml` or `Authors.cshtml`.
+
+## Theme assets
+
+Put CSS, JavaScript, images, and Giscus theme CSS under the theme's public assets folder.
+
+If your theme supports Giscus comments, add `assets/giscus.css` to customize the comment iframe palette. Leave `DataTheme` empty in appsettings and Articulate will serve that file through the built-in Giscus theme endpoint.
+
+Repository contributors can find the built-in theme source in the Articulate repo.

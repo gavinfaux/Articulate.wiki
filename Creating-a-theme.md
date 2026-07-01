@@ -93,6 +93,8 @@ Themes generally use partial views quite a lot. When rendering a partial from a 
 
 The `CommentsDisqus.cshtml` partial name is kept for backward compatibility, but the partial is now polymorphic — it dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes that override this partial can branch on the same enum.
 
+For Giscus colours, add `assets/giscus.css` to your theme. Leave `DataTheme` empty and Articulate will serve the active theme's file through `/articulate/giscus-theme/{theme}`. Set `DataTheme` only when you want to force a built-in Giscus theme or a separately hosted absolute CSS URL.
+
 ## Helper methods
 
 Articulate comes bundled with all sorts of handy helper methods. Most are now exposed as model extension methods (async where appropriate) rather than `HtmlHelper` extensions.
@@ -136,4 +138,4 @@ A Razor Class Library can supply a reusable theme by registering `IArticulateThe
 
 Keep the key stable and distinctive — existing blogs store it, built-in names are reserved, and duplicate package keys are ignored.
 
-See [`Articulate.Theme.Sample`](https://github.com/Shazwazza/Articulate/tree/develop/src/Articulate.Theme.Sample) in the repository for a working RCL theme.
+For a working Razor Class Library theme example, see the sample theme in the Articulate repository.

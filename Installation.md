@@ -4,7 +4,7 @@ Match the Articulate package line to your Umbraco installation:
 
 | Umbraco                | Articulate |
 |------------------------|------------|
-| Umbraco 18             | 7.x (release candidate) |
+| Umbraco 18             | 7.x |
 | Umbraco 17.4+          | 6.1.x |
 | Umbraco 16.5+ or 17.4+ | 6.0.x |
 | Umbraco 13 LTS         | 5.x |
@@ -26,8 +26,7 @@ If for some reason the Authors or Archive nodes are not set to "List Views", you
 You can install Articulate via [NuGet](https://www.nuget.org/packages/Articulate):
 
 ```shell
-dotnet add package Articulate             # Umbraco 17 / Articulate 6.1
-dotnet add package Articulate --prerelease # Umbraco 18 / Articulate 7.x release candidate
+dotnet add package Articulate             # Umbraco 17 / Articulate 6.1, or Umbraco 18 / Articulate 7.x
 ```
 
 NuGet cannot install Umbraco data, so you'll need to either use the Articulate dashboard to create the default Articulate document types, data types and content structure, or boot the site once and let the package migrations run. Either way, after the data types and document types are in place, publish the nodes to activate the blog.

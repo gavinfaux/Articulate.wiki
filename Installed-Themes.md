@@ -17,22 +17,22 @@ All themes are responsive.
 
 This is the default theme installed, it is a very clean & simple theme. Originally created by [Seth Lilly](http://www.sethlilly.com/open-source/vapor/)
 
-<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png" width="500">
+![VAPOR theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png)
 
 ### Material
 
 This is based of of Google's [material design lite](https://getmdl.io/) and is based off their their [blog template](https://getmdl.io/templates/blog/index.html). 
 
-<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png" width="500">
+![Material theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png)
 
 ### Phantom
 
 Original theme for Ghost can be found here: [https://github.com/Bartinger/phantom/](https://github.com/Bartinger/phantom/). A nice simple responsive theme.
 
-<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png" width="500">
+![Phantom theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-phantom.png)
 
 ### Mini
 
 The original author's site can be found here: [http://www.thyu.org/www/](http://www.thyu.org/www/) but unfortunately their demo site for the Ghost theme is down. The theme's repository is here [https://github.com/thyu/minighost](https://github.com/thyu/minighost). 
 
-<img src="https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png" width="500">
+![Mini theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-mini.png)

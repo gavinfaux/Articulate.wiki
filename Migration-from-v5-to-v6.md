@@ -24,13 +24,13 @@ Articulate 6 ships as the main `Articulate` package with the backoffice extensio
 
 ### Theme structure
 
-Theme customisation is no longer best described as a single folder under `~/App_Plugins/Articulate/Themes`.
+Theme customization is no longer best described as one package plugin folder.
 
 Current reality:
 
-- copied/custom theme views should live under `Views/ArticulateThemes/{Theme}/Views/`
-- copied/custom theme assets live under `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets/`
-- older themes with views directly under `Views/ArticulateThemes/{Theme}/` still resolve as a legacy compatibility path
+- copied/custom theme views should live in the site's Articulate theme views folder
+- copied/custom theme assets should live in the matching public Articulate theme assets folder
+- older themes with views directly under the theme root still resolve as a legacy compatibility path
 
 ### Theme layout migration
 

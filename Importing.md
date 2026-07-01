@@ -6,9 +6,9 @@ After installation a new dashboard will be available in the Developer section:
 
 Most of the options are self explanatory apart from the regex match expressions. These are used to replace certain text in each imported blog post. A good example of this is if you are importing from BlogEngine.Net, you'll want to replace the image paths in the posts with new valid Umbraco images paths.
 
-In this example, you'd want to upload your exported media/image files from BlogEngine.Net and add them to your Umbraco site's files. For this example, we'll upload all images to the folder:
+In this example, you'd want to upload your exported media/image files from BlogEngine.Net and add them to your Umbraco site's media library. Suppose the uploaded files are available under:
 
-> ~/media/articulate-import/
+> /media/articulate-import/
 
 This example will assume we are importing from the shazwazza.com blog which have images/media paths prefixed with http://shazwazza.com. Then in the regex match expression we would use the expression:
 
@@ -32,11 +32,11 @@ The BlogML importer can download the first external image attachment per post wh
 - Redirects are limited and revalidated on every hop. Targets must still be allowlisted, pass IP safety checks, and cannot downgrade from HTTPS to HTTP.
 - Production environments ignore the local/private-host override (`AllowUnsafeLocalExternalImageHostsInDevelopment`).
 
-For full rules, see [Configuration: External image import safety](https://github.com/Shazwazza/Articulate/blob/develop/docs/configuration.md#external-image-import-and-trusted-hosts).
+For related appsettings, see [Configuration](Configuration) and [Settings Reference](Settings-Reference).
 
 ## Giscus caveat
 
-Giscus comments live in GitHub Discussions — there is no Giscus-side export. If you import a BlogML file that contains comments and your blog is configured for Giscus, those comments are silently dropped. Choose **Export Disqus Xml** if you need to preserve comments during a BlogML import; the resulting XML can be re-imported into a Disqus account.
+Giscus comments live in GitHub Discussions — there is no Giscus-side export. If you import a BlogML file that contains comments and your blog is configured for Giscus, choose **Export Disqus Xml** if you need to preserve those comments; the resulting XML can be re-imported into a Disqus account.
 
 The BlogML importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
 
