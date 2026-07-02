@@ -3,7 +3,7 @@
 The standalone markdown editor at `/a-new/` relies on Umbraco's built-in
 Backoffice OpenIddict endpoints in current Articulate releases.
 
-This is the main reason older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
+That is why older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
 
 ## Why this is required
 
@@ -79,7 +79,7 @@ This gives Articulate a reliable absolute base URL for generating the editor and
 
 ## Sign-in and sign-out behaviour
 
-Current behaviour:
+Current behavior:
 
 - the editor keeps its access token in memory
 - refreshing the page clears that token

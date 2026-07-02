@@ -4,7 +4,7 @@ After installation a new dashboard will be available in the Developer section:
 
 ## Options
 
-Most of the options are self explanatory apart from the regex match expressions. These are used to replace certain text in each imported blog post. A good example of this is if you are importing from BlogEngine.Net, you'll want to replace the image paths in the posts with new valid Umbraco images paths.
+Most of the options are straightforward. The regex match expressions are used to replace certain text in each imported blog post. A common case is importing from BlogEngine.Net and rewriting image paths to valid Umbraco media paths.
 
 In this example, you'd want to upload your exported media/image files from BlogEngine.Net and add them to your Umbraco site's media library. Suppose the uploaded files are available under:
 
@@ -20,7 +20,7 @@ In the regex replace you'd use:
 
 And this will ensure that the image paths are now correct.
 
-The last option: Export Disqus Xml is used if you want to import the comments from the BlogMl into your Disqus account. If you select this checkbox you will be presented with a link to download the XML to use to import comments to your Disqus account with the correct (new) blog post IDs.
+The **Export Disqus Xml** option is for preserving comments when you want to import BlogML into Disqus. If you select it, Articulate shows a download link for XML with the correct new blog post IDs.
 
 ## External image import safety
 
@@ -40,9 +40,18 @@ Giscus comments live in GitHub Discussions — there is no Giscus-side export. I
 
 The BlogML importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
 
+BlogML import and export are HTML-oriented compatibility paths. If the source
+post body is rich text, Articulate normalizes stored raw HTML and JSON values
+with `markup` before they feed excerpts, exports, or legacy XML-RPC reads.
+
+BlogML does not carry Tiptap block structure. Imported content lands as
+sanitized HTML in `richText`; the editor may later display it through the
+active rich-text UI, but the import itself does not rebuild blocks or preserve
+the editor JSON envelope.
+
 ## Sample BlogMl files
 
-Some people have been asking to see some sample BlogMl files as a reference, so here are 2 different samples:
+Here are two sample BlogML files for reference:
 
 * [Sample1](BlogMLSample1.xml)
 * [Sample2](BlogMLSample2.xml)

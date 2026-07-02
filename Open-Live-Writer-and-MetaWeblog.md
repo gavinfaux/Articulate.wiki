@@ -84,6 +84,10 @@ That means:
 
 MetaWeblog rich text is sanitized with Umbraco's HTML sanitizer before it is persisted.
 
+When Articulate reads rich text back for MetaWeblog responses, it normalizes
+modern Umbraco rich-text JSON to markup first so clients never see serialized
+editor payloads.
+
 MetaWeblog media object images are validated and capped by `Articulate:MaxImportImageBytes`.
 
 MetaWeblog XML-RPC request body size is controlled by the host's ASP.NET Core, Kestrel, IIS, and Umbraco request-size limits.

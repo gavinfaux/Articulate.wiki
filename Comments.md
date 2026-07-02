@@ -5,7 +5,8 @@ Articulate supports two comment providers:
 * **[Disqus](https://disqus.com)** — third-party hosted comments.
 * **[Giscus](https://giscus.app)** — comments backed by GitHub Discussions.
 
-A blog uses one provider at a time. The provider is chosen automatically based on configuration (see [Provider resolution](#provider-resolution)).
+A blog uses one provider at a time. Articulate picks the provider from the
+blog root values and appsettings (see [Provider resolution](#provider-resolution)).
 
 ## Disqus
 
@@ -15,8 +16,8 @@ Set the `disqusShortname` property on the Articulate blog root node. Once set, D
 
 Giscus has two configuration surfaces:
 
-1. **App-wide defaults** in `appsettings.json` under `Articulate:Comments:Giscus` — all 12 fields (4 required, 8 optional).
-2. **Per-blog overrides** on the Articulate doc type — only the four required fields (`giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId`), live on the existing `blog` tab alongside `disqusShortname`. Added by the `AddGiscusPerBlogProperties` migration on first boot after upgrade.
+1. **App-wide defaults** in `appsettings.json` under `Articulate:Comments:Giscus` - all 12 fields (4 required, 8 optional).
+2. **Per-blog overrides** on the Articulate doc type - only the four required fields (`giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId`), on the existing `blog` tab alongside `disqusShortname`. Added by the `AddGiscusPerBlogProperties` migration on first boot after upgrade.
 
 ### Required fields
 
@@ -35,14 +36,16 @@ Get these values from <https://giscus.app>.
 
 ### Matching Giscus to your theme
 
-Leave `DataTheme` empty for the normal setup. Articulate then points Giscus at the active theme's `assets/giscus.css` through `/articulate/giscus-theme/{theme}`. The built-in themes include this file, and copied or package themes can add their own `assets/giscus.css` to use the same flow.
+Leave `DataTheme` empty for the normal setup. Articulate then points Giscus at the active theme's `assets/giscus.css` through `/articulate/giscus-theme/{theme}`. Built-in themes include this file, and copied or package themes can add their own `assets/giscus.css` to use the same flow.
+
+That endpoint is served by `GiscusThemeController`, which reads the theme asset from disk and returns it with the CORS headers Giscus needs in its iframe.
 
 Set `DataTheme` only when you want to force one of Giscus's built-in themes, such as `light`, `dark`, or `preferred_color_scheme`, or when you want to use an absolute CSS URL that you host yourself.
 
 ## Provider resolution
 
-1. If `disqusShortname` is set on the blog, **Disqus wins** (regardless of any Giscus config).
-2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. **All-or-nothing**: any empty value discards the override and the blog uses pure appsettings.
+1. If `disqusShortname` is set on the blog, **Disqus wins** regardless of any Giscus config.
+2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. Any empty value discards the override and the blog uses appsettings instead.
 3. Otherwise, the appsettings are used.
 4. Otherwise, comments are off.
 

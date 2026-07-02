@@ -54,9 +54,47 @@ In older Articulate versions, `redirectArchive` also redirected the `/authors/` 
 
 ### Rich text editor migration
 
-Articulate migrates the built-in `Articulate Rich Text` data type to `TipTap` during package upgrade, but only if the TinyMCE editor UI is not registered at startup.
+Articulate keeps the `Umbraco.RichText` schema stable and only migrates the
+`EditorUiAlias` to `Umb.PropertyEditorUi.Tiptap` when TinyMCE is not available
+at startup.
 
-If you need to preserve TinyMCE compatibility, install the [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) package before starting your site. When TinyMCE is registered, Articulate detects it and skips the migration automatically. Once Umbraco records the migration step as complete it will not re-run, so the package must be present before the first upgrade run.
+That means the new content-block/RTE work stays compatible with the existing
+`ArticulateRichText` content type, while the UI only moves to TipTap when the
+TinyMCE package is absent.
+
+If you want to keep TinyMCE compatibility, install the
+[TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco)
+package before starting your site. When TinyMCE is registered, Articulate skips
+the UI migration and keeps that installation's TinyMCE configuration in place. Once
+Umbraco records the migration step as complete it will not re-run, so the
+package needs to be present before the first upgrade run.
+
+Articulate also normalizes rich-text values for excerpts, BlogML export,
+MetaWeblog reads, Disqus export, and search snippets so raw JSON stays out of
+public output. Where the content is published, Articulate asks Umbraco to
+render the rich-text property first, so configured blocks and theme partials
+come through the normal pipeline instead of a hand-rolled parser.
+
+### BlogML and rich text
+
+BlogML is a portability format, so Articulate does not round-trip the full
+Tiptap document model through it. Exports keep the public HTML that Umbraco
+would render, including configured rich-text blocks where the published
+pipeline can resolve them. When importing BlogML, Articulate writes sanitized
+HTML back into `richText` and does not attempt to reconstruct content blocks
+or editor JSON.
+
+That means:
+
+- BlogML export is rendered HTML, not Tiptap JSON.
+- BlogML import is HTML/text content, not structured block data.
+- Tiptap blocks stay in Umbraco editor storage, not in BlogML transport.
+
+### Search and snippet output
+
+Search result snippets and list-view excerpts follow the same pattern: normalize
+the saved value first, then derive the public snippet from markup. Raw JSON is
+editor storage, not user-facing content.
 
 ## Quick upgrade checklist
 
@@ -66,7 +104,7 @@ If you need to preserve TinyMCE compatibility, install the [TinyMCE.Umbraco](htt
 4. Set `UmbracoApplicationUrl`.
 5. Configure markdown editor auth if you use `/a-new/`.
 6. Review custom themes for path, helper, and layout changes. If a theme still uses the legacy `Master.cshtml` convention, migrate it to `_Layout.cshtml` + `_ViewStart.cshtml`.
-7. If you need to keep TinyMCE compatibility, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before starting. Articulate skips the TipTap migration automatically when TinyMCE is registered.
+7. If you need to keep TinyMCE compatibility, install [TinyMCE.Umbraco](https://github.com/ProWorksCorporation/TinyMCE-Umbraco) before starting. Articulate skips the TipTap UI migration automatically when TinyMCE is registered.
 8. Decide whether to upgrade in place or use BlogML export/import.
 9. Plan a separate migration for `media/articulate` and any inline images not handled by BlogML import.
 

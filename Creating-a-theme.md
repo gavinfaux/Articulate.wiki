@@ -1,18 +1,18 @@
-The easiest way to create a theme is to choose an existing theme with the feature set that you require and copy/paste its folder. Then to name your theme, just name the copied folder with the theme name of your choice.
+The easiest way to create a theme is to start from an existing theme that already has the features you need and copy its folder. Rename the copied folder to your theme name.
 
 A reusable theme can also be packaged as a Razor Class Library — see [Package themes](#package-themes) below.
 
 ## Working with models
 
-All of Articulate theme parts are strongly typed. The underlying model that controls all of the main views is:
+All of Articulate theme parts are strongly typed. The main model for the views is:
 
 `Articulate.Models.IMasterModel`
 
-which inherits from `IPublishedContent` so you still get all of those features as well.
+It inherits from `IPublishedContent`, so you still get the standard Umbraco helpers too.
 
-There are quite a few Articulate helper methods that rely on `Articulate.Models.IMasterModel` so it's very easy to just pass the current model for pages into these helper methods.
+Many Articulate helper methods rely on `Articulate.Models.IMasterModel`, so you can usually pass the current page model straight into them.
 
-Here are the models for each main view, each of which implements `Articulate.Models.IMasterModel` and also inherits from `IPublishedContent`
+These are the models for the main views. Each implements `Articulate.Models.IMasterModel` and inherits from `IPublishedContent`:
 
 * Post.cshtml = `Articulate.Models.PostModel`
 * List.cshtml = `Articulate.Models.ListModel`
@@ -91,13 +91,13 @@ Themes generally use partial views quite a lot. When rendering a partial from a 
 
 	@await Html.PartialAsync("CommentsDisqus", Model)
 
-The `CommentsDisqus.cshtml` partial name is kept for backward compatibility, but the partial is now polymorphic — it dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes that override this partial can branch on the same enum.
+The `CommentsDisqus.cshtml` partial name is kept for backward compatibility, but the partial dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes can branch on the same enum.
 
 For Giscus colours, add `assets/giscus.css` to your theme. Leave `DataTheme` empty and Articulate will serve the active theme's file through `/articulate/giscus-theme/{theme}`. Set `DataTheme` only when you want to force a built-in Giscus theme or a separately hosted absolute CSS URL.
 
 ## Helper methods
 
-Articulate comes bundled with all sorts of handy helper methods. Most are now exposed as model extension methods (async where appropriate) rather than `HtmlHelper` extensions.
+Articulate includes helper methods for assets, partials, RSS, and tags. Most are exposed as model extension methods (async where appropriate) rather than `HtmlHelper` extensions.
 
 ### Model extension methods (assets, partials, tags)
 

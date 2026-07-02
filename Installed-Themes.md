@@ -1,6 +1,6 @@
-Articulate is installed with several themes, each of which has a different level of functionality. It is easy to add functionality to a theme as most of the functionality is exposed by simple markup methods. Most themes were imported into Articulate from various MIT licensed [Ghost](http://ghost.org) themes (it is very easy to migrate a Ghost theme to Articulate). 
+Articulate ships with several themes, each with a slightly different feature set. Most theme behavior is exposed through simple markup methods, so adding functionality is usually straightforward. Many themes were imported from MIT licensed [Ghost](http://ghost.org) themes, and Ghost-to-Articulate migration is usually simple.
 
-If your Disqus short name is entered into the CMS then Disqus comments will be enabled on all themes. The comment provider (Disqus or Giscus) is configuration-driven — see [Comments](Comments) — and the included `CommentsDisqus.cshtml` partial dispatches to either provider automatically. Custom themes can override this partial to customize the markup.
+If your Disqus short name is entered into the CMS, Disqus comments are enabled on all themes. The comment provider (Disqus or Giscus) is configuration-driven — see [Comments](Comments) — and the included `CommentsDisqus.cshtml` partial dispatches to either provider automatically. Custom themes can override this partial to customize the markup.
 
 All themes are responsive.
 
@@ -15,13 +15,13 @@ All themes are responsive.
 
 ### VAPOR
 
-This is the default theme installed, it is a very clean & simple theme. Originally created by [Seth Lilly](http://www.sethlilly.com/open-source/vapor/)
+This is the default installed theme. It is a clean, simple theme originally created by [Seth Lilly](http://www.sethlilly.com/open-source/vapor/)
 
 ![VAPOR theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-vapor.png)
 
 ### Material
 
-This is based of of Google's [material design lite](https://getmdl.io/) and is based off their their [blog template](https://getmdl.io/templates/blog/index.html). 
+This is based on Google's [Material Design Lite](https://getmdl.io/) and their [blog template](https://getmdl.io/templates/blog/index.html).
 
 ![Material theme](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/theme-material.png)
 

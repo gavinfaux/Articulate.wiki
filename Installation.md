@@ -11,7 +11,7 @@ Match the Articulate package line to your Umbraco installation:
 
 ## Umbraco back office
 
-You can install Articulate as an Umbraco package from [marketplace.umbraco.com](https://marketplace.umbraco.com) and install a local package, or by finding Articulate in the package repository in the Umbraco back office.
+You can install Articulate as an Umbraco package from [marketplace.umbraco.com](https://marketplace.umbraco.com), from a local package, or by finding Articulate in the package repository in the Umbraco back office.
 
 Once installed, Articulate will create all of the required documents and also a sample blog post.
 
@@ -31,4 +31,4 @@ dotnet add package Articulate             # Umbraco 17 / Articulate 6.1, or Umbr
 
 NuGet cannot install Umbraco data, so you'll need to either use the Articulate dashboard to create the default Articulate document types, data types and content structure, or boot the site once and let the package migrations run. Either way, after the data types and document types are in place, publish the nodes to activate the blog.
 
-In fact the Articulate dashboard can be used to upgrade installations too and will put all the schema elements in sync like data types, document types, etc… with the latest release.
+The Articulate dashboard can also upgrade an existing installation and keep the schema elements in sync with the latest release.

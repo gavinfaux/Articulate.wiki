@@ -32,3 +32,4 @@ Put CSS, JavaScript, images, and Giscus theme CSS under the theme's public asset
 If your theme supports Giscus comments, add `assets/giscus.css` to customize the comment iframe palette. Leave `DataTheme` empty in appsettings and Articulate will serve that file through the built-in Giscus theme endpoint.
 
 Repository contributors can find the built-in theme source in the Articulate repo.
+The easiest way to create a theme is to start from an existing theme that already has the features you need and copy its folder. Then rename the copied folder to your theme name of choice.

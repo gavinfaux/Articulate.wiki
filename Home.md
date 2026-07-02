@@ -6,24 +6,24 @@ Lists the features of Articulate
 
 ### [Installation](Installation)
 
-Describes how to install Articulate in Umbraco, either as an Umbraco package or a NuGet package.
+How to install Articulate in Umbraco, whether from the back office, a local package, or NuGet.
 
 ### [Configuration](Configuration)
 
-Describes the appsettings.json options for Articulate.
+The main `appsettings.json` options for Articulate.
 
 ### [Themes](Themes)
 
-Describes how to use, modify and create Articulate themes.
+How to use, tweak, and build Articulate themes.
 
 ### [Creating a blog post](Creating-a-blog-post)
 
-Describes the various ways of creating a blog post.
+Ways to create a blog post.
 
 ### [Comments](Comments)
 
-Describes how to enable Disqus or Giscus comments for your blog posts.
+How to enable Disqus or Giscus comments.
 
 ### [Importing](Importing)
 
-Describes how to import blog posts from another BlogML source.
+How to import blog posts from another BlogML source.
