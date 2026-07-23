@@ -100,6 +100,25 @@ Current behavior:
 - forgetting to configure `UmbracoApplicationUrl`
 - adding a logout destination that is not listed in `PostLogoutRedirectUris`
 
+## Advanced OpenIddict options
+
+Most installations only need the settings above. The following optional keys
+override the default Umbraco endpoints used by the Markdown editor:
+
+| Setting          | Purpose                                       |
+|------------------|-----------------------------------------------|
+| `ClientType`     | `Public` (default) or `Confidential`.         |
+| `ClientSecret`   | Required when `ClientType` is `Confidential`. |
+| `AuthorizeUrl`   | Override the authorization endpoint.          |
+| `TokenUrl`       | Override the token endpoint.                  |
+| `EndSessionUrl`  | Override the end-session (sign-out) endpoint. |
+| `RevocationUrl`  | Override the token-revocation endpoint.       |
+| `CurrentUserUrl` | Override the current-user endpoint.           |
+| `LoginLogoUrl`   | Override the login logo shown by the editor.  |
+
+When `Enabled=true`, `ClientId` and at least one absolute `RedirectUris` entry
+are required.
+
 ## Related pages
 
 - [Configuration](Configuration)

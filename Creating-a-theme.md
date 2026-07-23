@@ -22,7 +22,7 @@ These are the models for the main views. Each implements `Articulate.Models.IMas
 
 ### IMasterModel
 
-These are the properties of IMasterModel:
+These are the properties on the `IMasterModel` interface (the type your views declare with `@model IMasterModel`):
 
     string Theme { get; }
     IPublishedContent RootBlogNode { get; }
@@ -36,10 +36,24 @@ These are the properties of IMasterModel:
     string BlogBanner { get; }
     string? BlogBannerCss { get; }
     int PageSize { get; }
+    string CustomRssFeed { get; }
+    string PageTitle { get; }
+    string PageDescription { get; }
+    string PageTags { get; }
+
+### MasterModel concrete extensions
+
+The concrete `MasterModel` (the actual instance passed to `List.cshtml`, `Post.cshtml`, etc.) adds the comment-provider members on top of `IMasterModel`. These are not on the interface, so a custom `@model IMasterModel` view cannot reference them directly — cast to `MasterModel` or use the `Model.CommentsProvider` accessor exposed through the helpers below:
+
+    // Disqus
     string DisqusShortName { get; }
     bool IsDisqusEnabled { get; }
+
+    // Comment gating
     bool IsCommentsEnabled { get; }
     ArticulateConstants.Comments.Provider CommentsProvider { get; }
+
+    // Giscus
     string GiscusScriptSrc { get; }
     string GiscusRepo { get; }
     string GiscusRepoId { get; }
@@ -54,10 +68,6 @@ These are the properties of IMasterModel:
     string GiscusLang { get; }
     string GiscusLoading { get; }
     bool IsGiscusEnabled { get; }
-    string CustomRssFeed { get; }
-    string PageTitle { get; }
-    string PageDescription { get; }
-    string PageTags { get; }
 
 The `CommentsProvider` enum selects the active comment engine — `None`, `Disqus`, or `Giscus`. See [Comments](Comments) for how it is resolved.
 
@@ -118,7 +128,7 @@ Articulate includes helper methods for assets, partials, RSS, and tags. Most are
 
 ### URL helpers
 
-These methods can be used to generate URLs for use in your views:
+These methods generate URLs for use in your views. The list is illustrative — see `PublishedContentExtensions.cs` for the full set:
 
 	string ThemedAsset(this IMasterModel model, string relativeAssetPath)
 	string ArticulateRssUrl(this IMasterModel model)
@@ -129,6 +139,17 @@ These methods can be used to generate URLs for use in your views:
 	string ArticulateTagsUrl(this IMasterModel model)
 	string ArticulateTagUrl(this IMasterModel model, string tag)
 	string ArticulateCategoryUrl(this IMasterModel model, string category)
+	string ArticulateAuthorsUrl(this IMasterModel model)
+	string ArticulateCreateBlogEntryUrl(this IMasterModel model)
+
+### Route predicates
+
+Helpers that test whether the active lane has a given optional route configured (empty `categoriesUrlName`, `tagsUrlName`, or `searchUrlName` disable that route):
+
+	bool HasCategoriesRoute(this IMasterModel model)
+	bool HasTagsRoute(this IMasterModel model)
+	bool HasSearchRoute(this IMasterModel model)
+	bool IsSearchRoute(this IPublishedContent content)
 
 Older themes may still call the legacy `Html.ThemedPartial(...)` and `Url.ThemedAsset(...)` helpers — these are still resolved for compatibility, but new themes should prefer the model extension methods above.
 

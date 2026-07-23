@@ -4,31 +4,29 @@ After installation a new dashboard will be available in the Developer section:
 
 ## Options
 
-Most of the options are straightforward. The regex match expressions are used to replace certain text in each imported blog post. A common case is importing from BlogEngine.Net and rewriting image paths to valid Umbraco media paths.
+Most options are straightforward. The regex match expressions rewrite text in each imported blog post. A common case is importing from BlogEngine.Net and rewriting image paths to valid Umbraco media paths.
 
-In this example, you'd want to upload your exported media/image files from BlogEngine.Net and add them to your Umbraco site's media library. Suppose the uploaded files are available under:
+To use the regex, upload the exported media/image files from BlogEngine.Net to your Umbraco site's media library. Suppose they live under `/media/articulate-import/`.
 
-> /media/articulate-import/
+This example assumes you import from the shazwazza.com blog, where image paths are prefixed with `http://shazwazza.com`. In the regex match expression, use:
 
-This example will assume we are importing from the shazwazza.com blog which have images/media paths prefixed with http://shazwazza.com. Then in the regex match expression we would use the expression:
+> `http://shazwazza\.com/image\.axd\?picture=(.*?)("|')`
 
-> http://shazwazza\.com/image\.axd\?picture=(.*?)("|')
+In regex replace, use:
 
-In the regex replace you'd use:
+> `/media/articulate-import/$1$2`
 
-> /media/articulate-import/$1$2
+This rewrites the image paths.
 
-And this will ensure that the image paths are now correct.
-
-The **Export Disqus Xml** option is for preserving comments when you want to import BlogML into Disqus. If you select it, Articulate shows a download link for XML with the correct new blog post IDs.
+The **Export Disqus Xml** option preserves comments when you want to import BlogML into Disqus. Articulate shows a download link for XML with the correct new blog post IDs.
 
 ## External image import safety
 
-The BlogML importer can download the first external image attachment per post when **Import First Image from Post Attachments** is enabled. To keep this safe:
+The BlogML importer can download the first external image attachment per post when **Import First Image from Post Attachments** is on. To stay safe:
 
 - Set `Articulate:AllowedMediaHosts` to the list of hosts you trust. Empty = no external image downloads (posts still import).
 - `Articulate:MaxImportImageBytes` (default 10 MB) caps each image after the request is received.
-- Use the **Verify file** button in the backoffice importer to see which external hosts a BlogML file references and which are currently allowed or blocked.
+- Use the **Verify file** button in the importer to see which external hosts a BlogML file references and whether each is allowed.
 - Redirects are limited and revalidated on every hop. Targets must still be allowlisted, pass IP safety checks, and cannot downgrade from HTTPS to HTTP.
 - Production environments ignore the local/private-host override (`AllowUnsafeLocalExternalImageHostsInDevelopment`).
 
@@ -36,18 +34,77 @@ For related appsettings, see [Configuration](Configuration) and [Settings Refere
 
 ## Giscus caveat
 
-Giscus comments live in GitHub Discussions — there is no Giscus-side export. If you import a BlogML file that contains comments and your blog is configured for Giscus, choose **Export Disqus Xml** if you need to preserve those comments; the resulting XML can be re-imported into a Disqus account.
+Giscus comments live in GitHub Discussions — there is no Giscus-side export. To preserve them when importing a BlogML file, choose **Export Disqus Xml**. The resulting XML can be re-imported into a Disqus account.
 
-The BlogML importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
+The importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
 
-BlogML import and export are HTML-oriented compatibility paths. If the source
-post body is rich text, Articulate normalizes stored raw HTML and JSON values
-with `markup` before they feed excerpts, exports, or legacy XML-RPC reads.
+BlogML import and export are HTML-oriented compatibility paths. For rich-text sources, Articulate normalizes stored raw HTML and JSON with `markup` before excerpts, exports, or XML-RPC reads.
 
 BlogML does not carry Tiptap block structure. Imported content lands as
-sanitized HTML in `richText`; the editor may later display it through the
-active rich-text UI, but the import itself does not rebuild blocks or preserve
-the editor JSON envelope.
+sanitized HTML in `richText`. The editor may later display the post through
+the active rich-text UI. The import itself does not rebuild blocks and does
+not preserve the editor JSON envelope.
+
+## BlogML export
+
+The BlogML exporter (Articulate dashboard) only includes **published** posts.
+Drafts and unpublished content are skipped. `BlogMlExporter.AddBlogPosts`
+filters on `child.Published` with no toggle. There is no "export all" option
+today. A flag to include unpublished content is a possible future enhancement.
+
+## Upload and request limits
+
+`Articulate:MaxImportImageBytes` limits each image after Articulate receives a
+request. Large BlogML, WXR, Markdown, or MetaWeblog requests can be rejected
+earlier by the hosting stack.
+
+Keep these limits aligned across the stack:
+
+- `Umbraco:CMS:Runtime:MaxRequestLength` (KB)
+- ASP.NET Core `FormOptions.MultipartBodyLengthLimit` (bytes)
+- Kestrel `Limits.MaxRequestBodySize` (bytes)
+- IIS request limits (bytes), when IIS is used
+
+If any layer has a lower limit than the others, uploads fail with `413 Payload Too Large`. The limit must cover the import file plus multipart overhead.
+
+Example for a 100 MB request limit:
+
+```csharp
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Server.IIS;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 104857600;
+});
+
+builder.Services.Configure<KestrelServerOptions>(options =>
+{
+    options.Limits.MaxRequestBodySize = 104857600;
+});
+
+builder.Services.Configure<IISServerOptions>(options =>
+{
+    options.MaxRequestBodySize = 104857600;
+});
+```
+
+```json
+{
+  "Umbraco": {
+    "CMS": {
+      "Runtime": {
+        "MaxRequestLength": 102400
+      }
+    }
+  }
+}
+```
+
+`MaxRequestLength` is in KB. The ASP.NET Core server limits above are in
+bytes. IIS-hosted deployments may also need the corresponding `web.config`
+request-filtering limit.
 
 ## Sample BlogMl files
 

@@ -12,7 +12,7 @@ Default: `true`. When true, Articulate generates an excerpt from the post body i
 
 ### `GenerateExcerpt`
 
-A function used when `AutoGenerateExcerpt` is true to build the excerpt. Default: strip HTML, decode markup, remove blank lines, truncate at ~200 chars. Override in an `ArticulateOptions` subclass if you need different behavior.
+A function used when `AutoGenerateExcerpt` is true to build the excerpt. Default: strip HTML, decode markup, replace newlines with spaces, truncate at ~200 chars. Override in an `ArticulateOptions` subclass if you need different behavior.
 
 ### `RssFeedGenerator`
 

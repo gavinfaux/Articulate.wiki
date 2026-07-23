@@ -16,8 +16,8 @@ Set the `disqusShortname` property on the Articulate blog root node. Once set, D
 
 Giscus has two configuration surfaces:
 
-1. **App-wide defaults** in `appsettings.json` under `Articulate:Comments:Giscus` - all 12 fields (4 required, 8 optional).
-2. **Per-blog overrides** on the Articulate doc type - only the four required fields (`giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId`), on the existing `blog` tab alongside `disqusShortname`. Added by the `AddGiscusPerBlogProperties` migration on first boot after upgrade.
+1. **App-wide defaults** in `appsettings.json` under `Articulate:Comments:Giscus` — all 14 fields (4 required, 10 optional).
+2. **Per-blog overrides** on the Articulate doc type — the four required fields on the `blog` tab alongside `disqusShortname`. Added by the `AddGiscusPerBlogProperties` migration on first boot.
 
 ### Required fields
 
@@ -32,20 +32,24 @@ Get these values from <https://giscus.app>.
 
 ### Optional fields
 
-`ScriptSrc` (self-hosted giscus URL), `DataMapping`, `DataStrict`, `DataReactionsEnabled`, `DataEmitMetadata`, `DataInputPosition`, `DataTheme`, `DataLang`, `DataLoading`. Appsettings-only — no per-blog override.
+`ScriptSrc` (self-hosted giscus URL), `DataMapping`, `DataStrict`, `DataReactionsEnabled`, `DataEmitMetadata`, `DataInputPosition`, `DataTheme`, `DataLang`, `DataLoading`, `AllowedCorsOrigins`. Appsettings-only — no per-blog override.
+
+`AllowedCorsOrigins` lists origins that can fetch the proxied `giscus.css` cross-origin (defaults to `["https://giscus.app"]`). Add a self-hosted giscus origin here.
 
 ### Matching Giscus to your theme
 
 Leave `DataTheme` empty for the normal setup. Articulate then points Giscus at the active theme's `assets/giscus.css` through `/articulate/giscus-theme/{theme}`. Built-in themes include this file, and copied or package themes can add their own `assets/giscus.css` to use the same flow.
 
-That endpoint is served by `GiscusThemeController`, which reads the theme asset from disk and returns it with the CORS headers Giscus needs in its iframe.
+That endpoint is served by `GiscusThemeController`. It reads the theme asset from disk and returns it with the CORS headers Giscus needs.
 
-Set `DataTheme` only when you want to force one of Giscus's built-in themes, such as `light`, `dark`, or `preferred_color_scheme`, or when you want to use an absolute CSS URL that you host yourself.
+Themes without an `assets/giscus.css` fall back to Giscus's built-in palette.
+
+Set `DataTheme` only when you need to force a built-in Giscus theme (`light`, `dark`, `preferred_color_scheme`) or an absolute CSS URL you host.
 
 ## Provider resolution
 
 1. If `disqusShortname` is set on the blog, **Disqus wins** regardless of any Giscus config.
-2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. Any empty value discards the override and the blog uses appsettings instead.
+2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. Any empty value discards the override.
 3. Otherwise, the appsettings are used.
 4. Otherwise, comments are off.
 
@@ -62,4 +66,4 @@ For related appsettings, see [Configuration](Configuration) and [Settings Refere
 
 ## Importing comments
 
-When importing via BlogML, the **Export Disqus Xml** option provides a Disqus XML export of comments in the BlogML file, which can then be imported into your Disqus account. Giscus has no equivalent import/export path. If a BlogML file contains comments, Giscus is configured, and Disqus XML export is not requested, Articulate imports the posts and logs a warning that those comments were not migrated.
+When importing via BlogML, the **Export Disqus Xml** option produces a Disqus XML export of the comments. Giscus has no equivalent. If the BlogML file has comments and Giscus is on, Articulate imports the posts and logs a warning when Disqus export was skipped.
