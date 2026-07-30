@@ -27,7 +27,6 @@ These are the properties on the `IMasterModel` interface (the type your views de
     string Theme { get; }
     IPublishedContent RootBlogNode { get; }
     IPublishedContent BlogArchiveNode { get; }
-    IPublishedContent BlogAuthorsNode { get; }
     string Name { get; }
     string BlogTitle { get; }
     string BlogDescription { get; }
@@ -40,6 +39,9 @@ These are the properties on the `IMasterModel` interface (the type your views de
     string PageTitle { get; }
     string PageDescription { get; }
     string PageTags { get; }
+    ArticulateCommentsOptions CommentsOptions { get; }
+
+`CommentsOptions` exposes the bound `Articulate:Comments` appsettings section. Use it to read Giscus defaults when the per-blog override fields are empty.
 
 ### MasterModel concrete extensions
 
@@ -70,6 +72,8 @@ The concrete `MasterModel` (the actual instance passed to `List.cshtml`, `Post.c
     bool IsGiscusEnabled { get; }
 
 The `CommentsProvider` enum selects the active comment engine — `None`, `Disqus`, or `Giscus`. See [Comments](Comments) for how it is resolved.
+
+`BlogAuthorsNode` is on `MasterModel` only. Cast to `MasterModel` to use it in `@model IMasterModel` views.
 
 ### PostModel
 

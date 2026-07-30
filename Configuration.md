@@ -14,10 +14,6 @@ Default: `true`. When true, Articulate generates an excerpt from the post body i
 
 A function used when `AutoGenerateExcerpt` is true to build the excerpt. Default: strip HTML, decode markup, replace newlines with spaces, truncate at ~200 chars. Override in an `ArticulateOptions` subclass if you need different behavior.
 
-### `RssFeedGenerator`
-
-Customizes RSS feed output. Create a class that inherits `Articulate.Syndication.RssFeedGenerator` (or implement `Articulate.Syndication.IRssFeedGenerator`), then subclass `ArticulateOptions` and override `GetRssFeedGenerator()` to return your implementation.
-
 ### `MaxImportImageBytes`
 
 Default: `10485760` (10 MB). Maximum size of each image after Articulate receives a request. Combine with the matching ASP.NET Core / Kestrel / IIS request limits when running into 413 errors on large uploads.

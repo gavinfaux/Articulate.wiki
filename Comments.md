@@ -48,7 +48,7 @@ Set `DataTheme` only when you need to force a built-in Giscus theme (`light`, `d
 
 ## Provider resolution
 
-1. If `disqusShortname` is set on the blog, **Disqus wins** regardless of any Giscus config.
+1. If `disqusShortname` is set and valid, **Disqus wins** regardless of any Giscus config. A shortname is valid when it uses only letters, digits, and hyphens.
 2. Otherwise, the per-blog Giscus fields are checked: if **all four** are populated, those override appsettings for that blog. Any empty value discards the override.
 3. Otherwise, the appsettings are used.
 4. Otherwise, comments are off.

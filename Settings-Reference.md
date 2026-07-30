@@ -43,18 +43,19 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - `categoriesUrlName` = `categories`
 - `tagsUrlName` = `tags`
 - `searchUrlName` = `search`
-- `categoriesPageName` = `Categories`
-- `tagsPageName` = `Tags`
-- `searchPageName` = `Search results`
 
 ### Other important settings
 
 - `theme`, `pageSize` — selected theme and per-page post count
 - `categoriesUrlName`, `tagsUrlName`, `searchUrlName` — URL segments; clear to disable that route surface
-- `categoriesPageName`, `tagsPageName`, `searchPageName` — page titles for the route surfaces
 - `redirectArchive` — controls archive/list duplicate page redirect (not the authors directory)
 - `extractFirstImage` — auto-extract first image as post image
+- `blogTitle`, `blogDescription` — blog title and description (header and meta tags)
+- `blogLogo`, `blogBanner` — blog logo and banner images
+- `customRssFeedUrl` — override URL for the blog RSS feed
+- `googleAnalyticsId` — Google Analytics tracking ID
 - `disqusShortname` — Disqus short name for comment integration
+- `giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId` — per-blog Giscus overrides for the four required appsettings fields
 
 ## What belongs where
 
@@ -72,8 +73,11 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - paging and URL naming
 - archive redirect behaviour
 - first-image extraction behaviour
+- blog title, description, logo, and banner
+- custom RSS feed URL
+- Google Analytics tracking ID
 - Disqus short name
-- optional per-blog Giscus repo/category override fields
+- per-blog Giscus repo and category override fields
 
 ## Related pages
 
