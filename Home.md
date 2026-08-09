@@ -1,8 +1,16 @@
 ## Welcome to the Articulate wiki!
 
-### [Features](../#features)
+### Features
 
-Lists the features of Articulate
+- Categories and tags
+- Themes and custom theme packages
+- Multiple archives and author profiles
+- Live Writer and MetaWeblog support
+- Markdown editor support
+- Disqus and Giscus comments
+- Search and customizable URLs
+- BlogML import and export
+- Customizable RSS feeds
 
 ### [Installation](Installation)
 
