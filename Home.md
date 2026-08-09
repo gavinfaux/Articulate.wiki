@@ -1,6 +1,6 @@
 ## Welcome to the Articulate wiki!
 
-### [Features](https://github.com/Shazwazza/Articulate#features)
+### [Features](../#features)
 
 Lists the features of Articulate
 

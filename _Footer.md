@@ -2,7 +2,7 @@
 
 Current project links:
 
-- [Repository](https://github.com/Shazwazza/Articulate)
-- [Releases](https://github.com/Shazwazza/Articulate/releases)
-- [Issues](https://github.com/Shazwazza/Articulate/issues)
-- [README](https://github.com/Shazwazza/Articulate/blob/develop/README.md)
+- [Repository](../)
+- [Releases](../releases)
+- [Issues](../issues)
+- [README](../blob/develop/README.md)

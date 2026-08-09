@@ -1,6 +1,6 @@
 After installation, the BlogML tools are available in the Settings section:
 
-![BlogMl Dashboard](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/BlogMlImportDashboard.png)
+![BlogMl Dashboard](../raw/develop/assets/BlogMlImportDashboard.png)
 
 ## Options
 

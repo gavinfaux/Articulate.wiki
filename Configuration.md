@@ -35,7 +35,7 @@ Default: `false`. Permit explicitly allowed local/private hosts outside Producti
 
 The `customRssFeedUrl` blog property only changes the URL advertised by the
 theme. To replace the generated feed, implement and register an
-`IRssFeedGenerator`. See the [developer guide](https://github.com/Shazwazza/Articulate/blob/develop/DEVELOP.md#custom-rss-feeds).
+`IRssFeedGenerator`. See the [developer guide](../blob/develop/DEVELOP.md#custom-rss-feeds).
 
 ## Reading options
 
