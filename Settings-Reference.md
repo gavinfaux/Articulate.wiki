@@ -1,6 +1,6 @@
 # Settings Reference
 
-Settings for Articulate split between two locations:
+Articulate settings are split between two locations:
 
 - `appsettings.json` for package-wide behaviour
 - properties on the Articulate blog root node in Umbraco content
@@ -15,7 +15,7 @@ The most common:
 
 - `AutoGenerateExcerpt` — generate excerpt when post excerpt is empty (default `true`)
 - `MaxImportImageBytes` — max image size after request received (default `10485760` = 10 MB)
-- `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000`)
+- `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000` = 10 million)
 - `AllowedMediaHosts` — hosts allowed for external image downloads (default empty = disabled)
 - `AllowUnsafeLocalExternalImageHostsInDevelopment` — allow local/private hosts outside Production (default `false`)
 
@@ -38,7 +38,7 @@ These live as properties on the Articulate content node in the backoffice. Defau
 
 ### Common defaults
 
-- `theme` = `Material`
+- `theme` = `VAPOR` in the bundled starter content
 - `pageSize` = `10`
 - `categoriesUrlName` = `categories`
 - `tagsUrlName` = `tags`

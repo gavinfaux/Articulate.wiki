@@ -9,7 +9,12 @@ Copied themes live under your site's view and public asset folders:
 
 Older themes that put views directly under the theme root still resolve for compatibility, but the nested views folder is preferred for new themes.
 
-If these conventions are not followed, Articulate's view helper methods will not find the theme files.
+Themes using the legacy `Master.cshtml` layout convention remain supported. The
+`_Layout.cshtml` and `_ViewStart.cshtml` pattern is an optional modernization.
+
+Use either the preferred nested structure or the legacy flat structure. Files
+outside these supported locations are not included in Articulate's automatic
+theme view lookup.
 
 ## Standard views
 
@@ -29,7 +34,6 @@ Some themes omit views for features they don't support — for example the Mini 
 
 Put CSS, JavaScript, images, and Giscus theme CSS under the theme's public assets folder.
 
-If your theme supports Giscus comments, add `assets/giscus.css` to customize the comment iframe palette. Leave `DataTheme` empty in appsettings and Articulate will serve that file through the built-in Giscus theme endpoint.
+If your theme supports Giscus comments, add `assets/giscus.css` to customize the comment iframe palette. Leave `DataTheme` empty in appsettings and Articulate will serve that file through the built-in Giscus theme endpoint; if the file is absent, Giscus uses `preferred_color_scheme`.
 
-Repository contributors can find the built-in theme source in the Articulate repo.
 The easiest way to create a theme is to start from an existing theme that already has the features you need and copy its folder. Then rename the copied folder to your theme name of choice.

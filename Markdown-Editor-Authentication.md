@@ -102,8 +102,8 @@ Current behavior:
 
 ## Advanced OpenIddict options
 
-Most installations only need the settings above. The following optional keys
-override the default Umbraco endpoints used by the Markdown editor:
+Most installations only need the settings above. These optional settings change
+the editor client or override one of its default Umbraco endpoints:
 
 | Setting          | Purpose                                       |
 |------------------|-----------------------------------------------|

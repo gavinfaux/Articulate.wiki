@@ -45,15 +45,14 @@ These are the properties on the `IMasterModel` interface (the type your views de
 
 ### MasterModel concrete extensions
 
-The concrete `MasterModel` (the actual instance passed to `List.cshtml`, `Post.cshtml`, etc.) adds the comment-provider members on top of `IMasterModel`. These are not on the interface, so a custom `@model IMasterModel` view cannot reference them directly — cast to `MasterModel` or use the `Model.CommentsProvider` accessor exposed through the helpers below:
+The concrete `MasterModel` (the actual instance passed to `List.cshtml`, `Post.cshtml`, and other views) adds comment properties that are not on `IMasterModel`. A custom `@model IMasterModel` view cannot reference them directly. Cast to `MasterModel` when you need them.
 
     // Disqus
     string DisqusShortName { get; }
     bool IsDisqusEnabled { get; }
 
-    // Comment gating
+    // Comment state
     bool IsCommentsEnabled { get; }
-    ArticulateConstants.Comments.Provider CommentsProvider { get; }
 
     // Giscus
     string GiscusScriptSrc { get; }
@@ -71,7 +70,7 @@ The concrete `MasterModel` (the actual instance passed to `List.cshtml`, `Post.c
     string GiscusLoading { get; }
     bool IsGiscusEnabled { get; }
 
-The `CommentsProvider` enum selects the active comment engine — `None`, `Disqus`, or `Giscus`. See [Comments](Comments) for how it is resolved.
+Use `IsCommentsEnabled`, `IsDisqusEnabled`, and `IsGiscusEnabled` to select the comment markup. See [Comments](Comments) for configuration details.
 
 `BlogAuthorsNode` is on `MasterModel` only. Cast to `MasterModel` to use it in `@model IMasterModel` views.
 
@@ -82,10 +81,10 @@ These are the properties of PostModel:
 	IEnumerable<string> Tags {get;}
 	IEnumerable<string> Categories {get;}
 	bool EnableComments {get;}
-	AuthorModel Author {get;}
+	PostAuthorModel Author {get;}
 	string Excerpt {get;}
 	DateTime PublishedDate {get;}
-	IHtmlString Body {get;}
+	IHtmlContent Body {get;}
 
 ### ListModel
 
@@ -105,36 +104,29 @@ Themes generally use partial views quite a lot. When rendering a partial from a 
 
 	@await Html.PartialAsync("CommentsDisqus", Model)
 
-The `CommentsDisqus.cshtml` partial name is kept for backward compatibility, but the partial dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes can branch on the same enum.
+The `CommentsDisqus.cshtml` partial name is kept for backward compatibility. The built-in partial renders Disqus or Giscus by checking `IsDisqusEnabled` and `IsGiscusEnabled`. Custom themes can use the same properties.
 
-For Giscus colours, add `assets/giscus.css` to your theme. Leave `DataTheme` empty and Articulate will serve the active theme's file through `/articulate/giscus-theme/{theme}`. Set `DataTheme` only when you want to force a built-in Giscus theme or a separately hosted absolute CSS URL.
+For Giscus colours, add `assets/giscus.css` to your theme. Leave `DataTheme` empty and Articulate will serve the active theme's file through `/articulate/giscus-theme/{theme}`. If the file is absent, Giscus uses `preferred_color_scheme`. Set `DataTheme` only when you want to force a built-in Giscus theme or a separately hosted absolute CSS URL.
 
 ## Helper methods
 
 Articulate includes helper methods for assets, partials, RSS, and tags. Most are exposed as model extension methods (async where appropriate) rather than `HtmlHelper` extensions.
 
-### Model extension methods (assets, partials, tags)
-
-	// Asset loading on the current model
-	IMasterModel RequiresThemedCss(this IMasterModel model, string filePath)
-	IMasterModel RequiresThemedJs(this IMasterModel model, string filePath)
-	IMasterModel RequiresThemedCssFolder(this IMasterModel model)
-	IMasterModel RequiresThemedJsFolder(this IMasterModel model)
+### Model extension methods (RSS and tags)
 
 	// RSS / Weblog discovery
-	IHtmlString RssFeed(this IMasterModel model)
-	IHtmlString AdvertiseWeblogApi(this IMasterModel model)
-	IHtmlString GoogleAnalyticsTracking(this IMasterModel model)
+	IHtmlContent RssFeed(this IMasterModel model)
+	IHtmlContent AdvertiseWeblogApi(this IMasterModel model)
+	IHtmlContent GoogleAnalyticsTracking(this IMasterModel model)
 
 	// Tags / categories
-	HelperResult ListTags(this PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
-	HelperResult ListCategories(this PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
+	IHtmlContent ListTags(this PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
+	IHtmlContent ListCategories(this PostModel model, Func<string, HelperResult> tagLink, string delimiter = ", ")
 
 ### URL helpers
 
 These methods generate URLs for use in your views. The list is illustrative — see `PublishedContentExtensions.cs` for the full set:
 
-	string ThemedAsset(this IMasterModel model, string relativeAssetPath)
 	string ArticulateRssUrl(this IMasterModel model)
 	string ArticulateTagRssUrl(this PostsByTagModel model)
 	string ArticulateSearchUrl(this IMasterModel model)
@@ -148,14 +140,12 @@ These methods generate URLs for use in your views. The list is illustrative — 
 
 ### Route predicates
 
-Helpers that test whether the active lane has a given optional route configured (empty `categoriesUrlName`, `tagsUrlName`, or `searchUrlName` disable that route):
+These helpers test whether the current blog has an optional route configured. Empty `categoriesUrlName`, `tagsUrlName`, or `searchUrlName` values disable that route:
 
 	bool HasCategoriesRoute(this IMasterModel model)
 	bool HasTagsRoute(this IMasterModel model)
 	bool HasSearchRoute(this IMasterModel model)
-	bool IsSearchRoute(this IPublishedContent content)
-
-Older themes may still call the legacy `Html.ThemedPartial(...)` and `Url.ThemedAsset(...)` helpers — these are still resolved for compatibility, but new themes should prefer the model extension methods above.
+	bool IsSearchRoute(this IMasterModel model, HttpContext httpContext)
 
 ## Package themes
 

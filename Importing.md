@@ -1,4 +1,4 @@
-After installation a new dashboard will be available in the Developer section:
+After installation, the BlogML tools are available in the Settings section:
 
 ![BlogMl Dashboard](https://raw.githubusercontent.com/Shazwazza/Articulate/master/assets/BlogMlImportDashboard.png)
 
@@ -34,23 +34,14 @@ For related appsettings, see [Configuration](Configuration) and [Settings Refere
 
 ## Giscus caveat
 
-Giscus comments live in GitHub Discussions — there is no Giscus-side export. To preserve them when importing a BlogML file, choose **Export Disqus Xml**. The resulting XML can be re-imported into a Disqus account.
+Giscus comments live in GitHub Discussions. Giscus has no export tool. To preserve comments when importing a BlogML file, choose **Export Disqus Xml**. Import the resulting XML into a Disqus account.
 
 The importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
 
-BlogML import and export are HTML-oriented compatibility paths. For rich-text sources, Articulate normalizes stored raw HTML and JSON with `markup` before excerpts, exports, or XML-RPC reads.
-
-BlogML does not carry Tiptap block structure. Imported content lands as
-sanitized HTML in `richText`. The editor may later display the post through
-the active rich-text UI. The import itself does not rebuild blocks and does
-not preserve the editor JSON envelope.
-
 ## BlogML export
 
-The BlogML exporter (Articulate dashboard) only includes **published** posts.
-Drafts and unpublished content are skipped. `BlogMlExporter.AddBlogPosts`
-filters on `child.Published` with no toggle. There is no "export all" option
-today. A flag to include unpublished content is a possible future enhancement.
+The BlogML exporter only includes **published** posts. Drafts and unpublished
+content are skipped; there is no option to export them.
 
 ## Upload and request limits
 

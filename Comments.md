@@ -40,9 +40,10 @@ Get these values from <https://giscus.app>.
 
 Leave `DataTheme` empty for the normal setup. Articulate then points Giscus at the active theme's `assets/giscus.css` through `/articulate/giscus-theme/{theme}`. Built-in themes include this file, and copied or package themes can add their own `assets/giscus.css` to use the same flow.
 
-That endpoint is served by `GiscusThemeController`. It reads the theme asset from disk and returns it with the CORS headers Giscus needs.
+Articulate serves the file with the cross-origin headers Giscus needs.
 
-Themes without an `assets/giscus.css` fall back to Giscus's built-in palette.
+Themes without an `assets/giscus.css` fall back to Giscus's
+`preferred_color_scheme` theme, which follows the visitor's light/dark preference.
 
 Set `DataTheme` only when you need to force a built-in Giscus theme (`light`, `dark`, `preferred_color_scheme`) or an absolute CSS URL you host.
 
@@ -57,10 +58,6 @@ Set `DataTheme` only when you need to force a built-in Giscus theme (`light`, `d
 
 - **Switching from Disqus to Giscus orphans historical Disqus thread identifiers**. Giscus has no import path for Disqus thread IDs.
 - **Giscus comments live in GitHub Discussions**, not the Articulate database. There is no Giscus-side exporter.
-
-## Theme implementation
-
-Built-in themes render comments via `CommentsDisqus.cshtml` (the partial name is kept for backward compatibility). The partial dispatches Disqus or Giscus based on `Model.CommentsProvider`. Custom themes that override this partial can branch on the same enum and can add `assets/giscus.css` to control Giscus colours.
 
 For related appsettings, see [Configuration](Configuration) and [Settings Reference](Settings-Reference).
 
