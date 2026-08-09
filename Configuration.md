@@ -1,6 +1,6 @@
 # Configuration
 
-Articulate 6 and later reads configuration from the `Articulate` section in `appsettings.json`. For a curated settings reference, see [Settings Reference](Settings-Reference). For specialized setup, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
+Articulate reads configuration from the `Articulate` section in `appsettings.json`. For a curated settings reference, see [Settings Reference](Settings-Reference). For specialized setup, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
 
 This page covers the options most often customised by operators.
 

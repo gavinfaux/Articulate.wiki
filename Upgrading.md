@@ -14,7 +14,7 @@ the theme value already stored on the blog root.
 
 ### Package layout
 
-Articulate 6 ships as the main `Articulate` package with the backoffice extension and static assets included.
+Articulate 6, 7, and 8 ship as the main `Articulate` package with the backoffice extension and static assets included.
 
 ### Theme structure
 
@@ -65,7 +65,7 @@ to Articulate 6, 7, or 8:
 
 ### Authors directory
 
-In older Articulate versions, `redirectArchive` also redirected the `/authors/` path. Articulate 6 narrows its scope: `redirectArchive` controls only archive/list duplicate pages. If the active theme provides `Authors.cshtml`, `/authors/` renders the authors directory. Otherwise `/authors/` redirects to the blog root.
+In older Articulate versions, `redirectArchive` also redirected the `/authors/` path. Current Articulate versions narrow its scope: `redirectArchive` controls only archive/list duplicate pages. If the active theme provides `Authors.cshtml`, `/authors/` renders the authors directory. Otherwise `/authors/` redirects to the blog root.
 
 ### Rich text editor migration
 

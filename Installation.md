@@ -5,10 +5,10 @@ Use the Articulate package line that matches your Umbraco installation.
 | Articulate | Umbraco | Runtime | Status |
 |------------|---------|---------|--------|
 | 5.2.2 | 13 LTS | .NET 8 | Maintenance |
-| 6.0.0 | 16.5.1+ | .NET 9 | Latest stable |
-| 6.0.0 | 17.4.0+ | .NET 10 | Latest stable |
-| 7.0.0-rc1 | 17.5.3+ | .NET 10 | PR in progress |
-| 8.0.0-rc1 | 18.0.2+ | .NET 10 | PR in progress |
+| 6.0.0 | 16.5.1+ | .NET 9 | Compatibility line |
+| 6.0.0 | 17.4.0+ | .NET 10 | Compatibility line |
+| 7.0.0 | 17.5.3+ | .NET 10 | Current |
+| 8.0.0 | 18.0.2+ | .NET 10 | Current |
 
 ## Umbraco back office
 
@@ -33,8 +33,8 @@ Install Articulate with the command for your target Umbraco version:
 ```shell
 dotnet add package Articulate --version 5.2.2       # Umbraco 13 LTS
 dotnet add package Articulate --version 6.0.0       # Umbraco 16.5.1+ or 17.4.0+
-dotnet add package Articulate --version 7.0.0-rc1    # Umbraco 17.5.3+ (PR in progress)
-dotnet add package Articulate --version 8.0.0-rc1    # Umbraco 18.0.2+ (PR in progress)
+dotnet add package Articulate --version 7.0.0        # Umbraco 17.5.3+
+dotnet add package Articulate --version 8.0.0        # Umbraco 18.0.2+
 ```
 
 NuGet installs the package but not Umbraco content. Start the site once so the package migrations can run. Then create or publish the blog structure as needed.
