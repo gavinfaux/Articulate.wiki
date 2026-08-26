@@ -1,6 +1,6 @@
 ## Welcome to Articulate
 
-Articulate is a blog engine for Umbraco. These pages will help you install it, set up your blog, choose a theme, and publish content.
+Articulate is a wonderful blog engine built on Umbraco. These pages will help you install it, set up your blog, choose a theme, and publish content.
 
 ### Features
 

@@ -24,7 +24,7 @@ If you prefer to set up the blog yourself:
 2. Create an `Articulate` node in the Umbraco content tree.
 3. Publish the blog root and its child nodes.
 
-Set the `Articulate Authors` and `Articulate Archive` document types to **List view**.
+Articulate configures the `Articulate Authors` and `Articulate Archive` document types as **List view** automatically. On a site upgraded from a legacy Articulate installation, check the document type settings if either node does not appear as a list.
 
 ## NuGet
 
