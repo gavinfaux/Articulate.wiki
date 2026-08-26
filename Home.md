@@ -1,4 +1,6 @@
-## Welcome to the Articulate wiki!
+## Welcome to Articulate
+
+Articulate is a blog engine for Umbraco. These pages will help you install it, set up your blog, choose a theme, and publish content.
 
 ### Features
 
@@ -7,7 +9,7 @@
 - Multiple archives and author profiles
 - Live Writer and MetaWeblog support
 - Markdown editor support
-- Disqus and Giscus comments
+- Disqus comments
 - Search and customizable URLs
 - BlogML import and export
 - Customizable RSS feeds
@@ -30,8 +32,28 @@ Ways to create a blog post.
 
 ### [Comments](Comments)
 
-How to enable Disqus or Giscus comments.
+How to enable Disqus comments.
 
 ### [Importing](Importing)
 
 How to import blog posts from another BlogML source.
+
+### [Upgrading](Upgrading)
+
+How to upgrade Articulate and preserve existing content.
+
+### [Settings Reference](Settings-Reference)
+
+The available Articulate blog and application settings.
+
+### [Markdown Editor Authentication](Markdown-Editor-Authentication)
+
+How to configure sign-in for the standalone Markdown editor.
+
+### [Multi-blog and routing](Multi-blog-and-routing)
+
+How to run multiple blogs and configure their routes.
+
+### [Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog)
+
+How to connect external publishing clients.

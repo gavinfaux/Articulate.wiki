@@ -43,7 +43,7 @@ Articulate reserves these route segments for built-in endpoints:
 - `rsd`
 - `wlwmanifest`
 
-Do not reuse those values for `categoriesUrlName`, `tagsUrlName`, or `searchUrlName`.
+The `categoriesUrlName`, `tagsUrlName`, and `searchUrlName` settings need different values.
 
 ## Validation on publish
 

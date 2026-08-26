@@ -4,8 +4,8 @@ Built-in themes are shipped with Articulate. When you customize a theme, copy it
 
 Copied themes live under your site's view and public asset folders:
 
-* Copied theme views: the site's Articulate theme views folder, with one folder per theme.
-* Copied theme static assets: the site's public Articulate theme assets folder, with one folder per theme.
+* Copied theme views: `Views/ArticulateThemes/{Theme}`, with one folder per theme.
+* Copied theme static assets: `wwwroot/App_Plugins/Articulate/Themes/{Theme}/assets`, with one folder per theme.
 
 Older themes that put views directly under the theme root still resolve for compatibility, but the nested views folder is preferred for new themes.
 
@@ -32,8 +32,8 @@ Some themes omit views for features they don't support — for example the Mini 
 
 ## Theme assets
 
-Put CSS, JavaScript, images, and Giscus theme CSS under the theme's public assets folder.
+Put CSS, JavaScript, images, and comment-related assets under the theme's public assets folder.
 
-If your theme supports Giscus comments, add `assets/giscus.css` to customize the comment iframe palette. Leave `DataTheme` empty in appsettings and Articulate will serve that file through the built-in Giscus theme endpoint; if the file is absent, Giscus uses `preferred_color_scheme`.
+
 
 The easiest way to create a theme is to start from an existing theme that already has the features you need and copy its folder. Then rename the copied folder to your theme name of choice.

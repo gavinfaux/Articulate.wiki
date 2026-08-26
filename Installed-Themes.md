@@ -1,6 +1,6 @@
 Articulate ships with several themes, each with a slightly different feature set.
 
-The comment provider (Disqus or Giscus) is configuration-driven — see
+The comment provider (Disqus) is configuration-driven — see
 [Comments](Comments).
 
 The bundled starter content uses the theme listed in [Settings Reference](Settings-Reference).
@@ -9,12 +9,12 @@ All themes are responsive.
 
 ### Feature comparison
 
-| Theme         | Archive page | Tag Cloud | Search      | Author pages |
+| Theme         | List page | Tag Cloud | Search      | Author pages |
 | ------------- |:------------:|:---------:|:-----------:|:------------:|
 | VAPOR         | &#9745;      | &#9745;   | &#9745;     | &#9745;       |
 | Material      | &#9745;      | &#9745;   | &#9745;     | &#9745;       |
-| Phantom       | &#9744;      | &#9744;   | &#9745;     | &#9745;       |
-| Mini          | &#9744;      | &#9744;   | &#9744;     | &#9744;       |
+| Phantom       | &#9745;      | &#9744;   | &#9745;     | &#9745;       |
+| Mini          | &#9745;      | &#9744;   | &#9744;     | &#9745;       |
 
 ### VAPOR
 
