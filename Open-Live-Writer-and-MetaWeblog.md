@@ -12,9 +12,7 @@ The [Open Live Writer](https://openlivewriter.com/) desktop client is in
 maintenance mode:
 
 - Last official release: **0.6.2** on **23 May 2017** (Windows .NET Framework 4.6.1).
-- The [`dev` branch](https://github.com/OpenLiveWriter/OpenLiveWriter/tree/dev)
-  is an in-progress **.NET 10** port. No release is available. If you need it,
-  you must build from source.
+- See [Open Live Writer Releases](https://github.com/OpenLiveWriter/OpenLiveWriter/releases) for latest beta Windows or macOS builds.
 
 The 2017 release still works against Articulate's MetaWeblog endpoint for most
 authoring flows.

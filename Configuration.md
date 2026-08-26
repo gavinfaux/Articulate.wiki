@@ -1,8 +1,8 @@
 # Configuration
 
-Articulate reads configuration from the `Articulate` section in `appsettings.json`. For a curated settings reference, see [Settings Reference](Settings-Reference). For specialized setup, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
+Articulate reads its site-wide settings from the `Articulate` section in `appsettings.json`. For a full list of settings and where to change them, see [Settings Reference](Settings-Reference). For specific tasks, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
 
-This page covers the options most often customised by operators.
+This page covers the options most people change.
 
 ## Core options
 
@@ -34,8 +34,8 @@ Default: `false`. Permit explicitly allowed local/private hosts outside Producti
 ## Custom RSS output
 
 The `customRssFeedUrl` blog property only changes the URL advertised by the
-theme. To replace the generated feed, implement and register an
-`IRssFeedGenerator`. See the [developer guide](../blob/develop/DEVELOP.md#custom-rss-feeds).
+theme. Most site owners can leave this alone. To replace the generated feed, implement and register an
+`IRssFeedGenerator`. See the [`IRssFeedGenerator` interface](../blob/develop/src/Articulate/Syndication/IRssFeedGenerator.cs).
 
 ## Reading options
 
@@ -48,4 +48,4 @@ var auto = options.Value.AutoGenerateExcerpt;
 
 ## Themes and comments
 
-Theme partials and the comment provider (Disqus or Giscus) have their own pages — see [Themes](Themes) and [Comments](Comments).
+Theme partials and the Disqus comment provider have their own pages — see [Themes](Themes) and [Comments](Comments).

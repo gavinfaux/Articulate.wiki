@@ -1,24 +1,24 @@
 # Installation
 
-Use the Articulate package line that matches your Umbraco installation.
+Choose the Articulate package that matches your Umbraco installation.
 
 | Articulate | Umbraco | Runtime | Status |
 |------------|---------|---------|--------|
 | 5.2.2 | 13 LTS | .NET 8 | Maintenance |
 | 6.0.0 | 16.5.1+ | .NET 9 | Compatibility line |
 | 6.0.0 | 17.4.0+ | .NET 10 | Compatibility line |
-| 7.0.0 | 17.5.3+ | .NET 10 | Current |
-| 8.0.0 | 18.0.2+ | .NET 10 | Current |
+| 7.0.0 | 17.6.2–17.x | .NET 10 | Current |
+| 8.0.0 | 18.1.1–18.x | .NET 10 | Current |
 
 ## Umbraco back office
 
-You can install Articulate as an Umbraco package from [marketplace.umbraco.com](https://marketplace.umbraco.com), from a local package, or by finding Articulate in the package repository in the Umbraco back office.
+You can install Articulate from [marketplace.umbraco.com](https://marketplace.umbraco.com), from a local package, or from the Umbraco back office package repository.
 
 Once installed, Articulate will create all of the required documents and also a sample blog post.
 
 ## Manually
 
-To install a blog manually:
+If you prefer to set up the blog yourself:
 
 1. Install the Articulate package.
 2. Create an `Articulate` node in the Umbraco content tree.
@@ -32,9 +32,8 @@ Install Articulate with the command for your target Umbraco version:
 
 ```shell
 dotnet add package Articulate --version 5.2.2       # Umbraco 13 LTS
-dotnet add package Articulate --version 6.0.0       # Umbraco 16.5.1+ or 17.4.0+
-dotnet add package Articulate --version 7.0.0        # Umbraco 17.5.3+
-dotnet add package Articulate --version 8.0.0        # Umbraco 18.0.2+
+dotnet add package Articulate --version 7.0.0        # Umbraco 17.6.2–17.x
+dotnet add package Articulate --version 8.0.0        # Umbraco 18.1.1–18.x
 ```
 
-NuGet installs the package but not Umbraco content. Start the site once so the package migrations can run. Then create or publish the blog structure as needed.
+NuGet installs the package. Start the site once so package migrations can create the starter blog content. You can then adjust or publish the blog structure.

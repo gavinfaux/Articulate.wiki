@@ -1,13 +1,13 @@
 # Settings Reference
 
-Articulate settings are split between two locations:
+Articulate settings live in two places:
 
-- `appsettings.json` for package-wide behaviour
-- properties on the Articulate blog root node in Umbraco content
+- `appsettings.json` for settings that affect the whole site
+- properties on the Articulate blog root node in Umbraco
 
-This page lists the settings most operators need when configuring a site.
+This page lists the settings you are most likely to change.
 
-## Appsettings keys (curated)
+## Appsettings keys
 
 The most common:
 
@@ -18,14 +18,11 @@ The most common:
 - `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000` = 10 million)
 - `AllowedMediaHosts` — hosts allowed for external image downloads (default empty = disabled)
 - `AllowUnsafeLocalExternalImageHostsInDevelopment` — allow local/private hosts outside Production (default `false`)
+- MetaWeblog and Open Live Writer routes are available through the legacy compatibility surface. See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog).
 
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
 Required for the standalone Markdown editor. See [Markdown Editor Authentication](Markdown-Editor-Authentication).
-
-### `Articulate:Comments:Giscus`
-
-App-wide defaults for Giscus comments. Required fields are `DataRepo`, `DataRepoId`, `DataCategory`, and `DataCategoryId`; optional fields control script source, mapping, reactions, language, loading, and theme. See [Comments](Comments).
 
 ### Related Umbraco keys
 
@@ -55,9 +52,9 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - `customRssFeedUrl` — override URL for the blog RSS feed
 - `googleAnalyticsId` — Google Analytics tracking ID
 - `disqusShortname` — Disqus short name for comment integration
-- `giscusRepo`, `giscusRepoId`, `giscusCategory`, `giscusCategoryId` — per-blog Giscus overrides for the four required appsettings fields
 
-## What belongs where
+
+## Which place should I use?
 
 ### Configure in `appsettings.json`
 
@@ -77,7 +74,7 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - custom RSS feed URL
 - Google Analytics tracking ID
 - Disqus short name
-- per-blog Giscus repo and category override fields
+
 
 ## Related pages
 

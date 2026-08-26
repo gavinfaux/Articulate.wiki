@@ -1,9 +1,9 @@
 # Upgrading Articulate
 
-This page summarizes the changes that matter when moving from Articulate 5
+Planning an upgrade? This page highlights the changes that matter when moving from Articulate 5
 on Umbraco 13 to Articulate 6.0, 7.0, or 8.0.
 
-For the concise upgrade checklist, see the last section.
+For a short upgrade checklist, see the last section. The detailed sections are mainly for sites with custom themes or editor settings.
 
 For the current package-to-Umbraco compatibility matrix and install commands, see [Installation](Installation). This page covers upgrade-specific changes.
 
@@ -59,8 +59,7 @@ to Articulate 6, 7, or 8:
 - replace legacy `Html` and `Url` helpers with the current model extension methods
 - partial rendering switched to `Html.PartialAsync`
 - URL-bearing CSS values passed through the current safe CSS helpers
-- `CommentsDisqus.cshtml` updated for Giscus markup customization (the partial
-  name is kept, but it now dispatches Disqus or Giscus)
+- `CommentsDisqus.cshtml` remains the Disqus comment partial
 - an `Authors.cshtml` view added if the authors directory should be displayed
 
 ### Authors directory
@@ -93,11 +92,11 @@ blocks and theme partials.
 The migration writes a default Tiptap configuration to the `ArticulateRichText`
 data type. Body rendering and excerpts handle blocks differently:
 
-- **Post body and exports** use Umbraco's published-content rendering. Inline
-  Block RTE (`<umb-rte-block>` elements) works in both Tiptap and TinyMCE.Umbraco
-  once you enable the block extension on the data type. Block support is opt-in;
-  enable it in `Settings → Data Types → ArticulateRichText`. Block List and Block
-  Grid are separate Umbraco property editors and work with any editor.
+- **Post body** uses Umbraco's published-content rendering. Inline Block RTE
+  (`<umb-rte-block>` elements) works in both Tiptap and TinyMCE.Umbraco once you
+  enable the block extension on the data type. Block support is opt-in; enable it
+  in `Settings → Data Types → ArticulateRichText`. Block List and Block Grid are
+  separate Umbraco property editors and work with any editor.
 - **Auto-generated excerpts** use the text markup and exclude block content, so
   they remain short summaries.
 
@@ -108,21 +107,26 @@ property-editor configuration in Umbraco.
 
 ### BlogML and rich text
 
-BlogML is a portability format, so Articulate does not round-trip the full
-Tiptap document model through it. Exports keep the public HTML that Umbraco
-would render. They include configured rich-text blocks where the published
-pipeline can resolve them. When importing BlogML, Articulate writes sanitized
-HTML back into `richText`. It does not attempt to reconstruct content blocks
-or editor JSON.
+BlogML carries HTML content. It does not preserve the full Tiptap document model
+or structured block data.
 
-In practice:
+Articulate handles each post format like this:
 
-- BlogML export is rendered HTML, not Tiptap JSON.
-- BlogML import is HTML or text content, not structured block data.
-- Tiptap blocks stay in Umbraco editor storage, not in BlogML transport.
-- During BlogML import, `postImage` usually maps to the first imported
-  attachment via the `extractFirstImage` flag on the blog root. Other inline
-  media needs separate copy and URL update.
+- **Markdown posts**: Articulate reads the stored Markdown and converts it to
+  HTML for the BlogML export.
+- **Rich-text posts**: Articulate reads the stored `richText` HTML as-is. It
+  does not run published-content rendering or expand Block RTE, Block List, or
+  Block Grid data during export.
+- **BlogML imports**: Articulate reads HTML or text and writes sanitised HTML
+  into `richText`. It does not reconstruct Tiptap JSON or structured blocks.
+- **Post images**: with **Import First Image from Post Attachments** enabled,
+  Articulate selects the first `image/*` attachment, validates it, saves it to
+  the media library, and sets `postImage`. An external image also needs an
+  allowed host and a successful download.
+
+Inline media that is not selected as the post image needs a separate copy and
+URL update.
+
 
 ### Search and snippet output
 

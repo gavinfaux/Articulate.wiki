@@ -32,11 +32,11 @@ The BlogML importer can download the first external image attachment per post wh
 
 For related appsettings, see [Configuration](Configuration) and [Settings Reference](Settings-Reference).
 
-## Giscus caveat
+## Comment export caveat
 
-Giscus comments live in GitHub Discussions. Giscus has no export tool. To preserve comments when importing a BlogML file, choose **Export Disqus Xml**. Import the resulting XML into a Disqus account.
+Comments are not part of the BlogML post data. To preserve Disqus comments when importing, choose **Export Disqus Xml** and import the resulting XML into Disqus.
 
-The importer logs a warning when this combination is detected (BlogML has comments, Giscus is configured, Disqus export was not requested).
+The importer does not migrate comments automatically.
 
 ## BlogML export
 
@@ -46,7 +46,7 @@ content are skipped; there is no option to export them.
 ## Upload and request limits
 
 `Articulate:MaxImportImageBytes` limits each image after Articulate receives a
-request. Large BlogML, WXR, Markdown, or MetaWeblog requests can be rejected
+request. Large BlogML, Markdown, or MetaWeblog requests can be rejected
 earlier by the hosting stack.
 
 Keep these limits aligned across the stack:

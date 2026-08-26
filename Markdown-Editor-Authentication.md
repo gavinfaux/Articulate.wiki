@@ -1,9 +1,9 @@
 # Markdown Editor Authentication
 
-The standalone markdown editor at `/a-new/` relies on Umbraco's built-in
+If you use the standalone markdown editor at `/a-new/`, this page explains the one-time sign-in setup. It relies on Umbraco's built-in
 Backoffice OpenIddict endpoints in current Articulate releases.
 
-That is why older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
+Most sites only need the configuration shown below. Older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
 
 ## Why this is required
 
@@ -63,7 +63,7 @@ Important:
 
 ## `UmbracoApplicationUrl`
 
-Set:
+Recommended: set this when the public site URL differs from the request URL or when the site runs behind a proxy:
 
 ```json
 "Umbraco": {
