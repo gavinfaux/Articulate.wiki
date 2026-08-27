@@ -43,8 +43,8 @@ Configure the OpenIddict client in `appsettings.json`:
 Notes:
 
 - set `Enabled` to `true`
-- `ClientType` defaults to `public`
-- only set `ClientSecret` when you are intentionally registering a confidential client
+- the editor client is always `Public` and uses PKCE
+- do not set `ClientSecret`; confidential clients are not supported by the browser editor
 
 ## Required redirect concepts
 
@@ -98,7 +98,7 @@ Current behavior:
 
 - missing `ClientId`
 - enabling the client without any absolute `RedirectUris`
-- omitting `ClientSecret` for a confidential client
+- setting `ClientType` to `Confidential` or configuring `ClientSecret`; the browser editor requires a public client
 - forgetting to configure `UmbracoApplicationUrl`
 - adding a logout destination that is not listed in `PostLogoutRedirectUris`
 
@@ -109,8 +109,6 @@ the editor client or override one of its default Umbraco endpoints:
 
 | Setting          | Purpose                                       |
 |------------------|-----------------------------------------------|
-| `ClientType`     | `Public` (default) or `Confidential`.         |
-| `ClientSecret`   | Required when `ClientType` is `Confidential`. |
 | `AuthorizeUrl`   | Override the authorization endpoint.          |
 | `TokenUrl`       | Override the token endpoint.                  |
 | `EndSessionUrl`  | Override the end-session (sign-out) endpoint. |

@@ -38,7 +38,7 @@ the standard ASP.NET Core Razor layout pattern instead:
 - remove the per-page `Layout = "Master.cshtml"` lines — Razor applies
   `_Layout.cshtml` automatically through `_ViewStart.cshtml`
 
-The bundled **Sample** RCL theme demonstrates the recommended setup.
+The repository includes an optional **Sample** theme for developers. It is not included in the main Articulate package.
 
 ### Theme copying
 
@@ -82,33 +82,32 @@ the UI migration and keeps that installation's TinyMCE configuration in place.
 Once Umbraco records the migration step as complete, it does not re-run. So
 the package needs to be present before the first upgrade run.
 
-Articulate normalizes rich-text values for excerpts, BlogML export, MetaWeblog
-reads, Disqus export, and search snippets. When content is published, Umbraco
-renders the rich-text property through its normal pipeline, including configured
-blocks and theme partials.
+Articulate creates excerpts from saved post content. It removes HTML,
+shortens the text, and keeps it to about 200 characters.
+
+BlogML, MetaWeblog, and Disqus exports use the saved rich-text HTML. When a post
+is published, Umbraco renders its configured rich-text blocks.
 
 ### Rich-text behavior after the migration
 
-The migration writes a default Tiptap configuration to the `ArticulateRichText`
-data type. Body rendering and excerpts handle blocks differently:
+The migration changes the `ArticulateRichText` editor to TipTap. Block support
+is optional:
 
-- **Post body** uses Umbraco's published-content rendering. Inline Block RTE
-  (`<umb-rte-block>` elements) works in both Tiptap and TinyMCE.Umbraco once you
-  enable the block extension on the data type. Block support is opt-in; enable it
-  in `Settings → Data Types → ArticulateRichText`. Block List and Block Grid are
-  separate Umbraco property editors and work with any editor.
-- **Auto-generated excerpts** use the text markup and exclude block content, so
-  they remain short summaries.
+- **Post body** renders configured rich-text blocks. Enable the block extension
+  in `Settings → Data Types → ArticulateRichText`.
+- **Auto-generated excerpts** use text and skip block content.
 
-The migration runs once at first boot; it does not overwrite a Tiptap-using data type. To add or remove extensions after install, edit the data type in `Settings → Data Types → ArticulateRichText → Editor settings`. Changes persist across upgrades.
+If TinyMCE.Umbraco is not installed before the upgrade, Articulate converts
+TinyMCE to TipTap using its default settings. Existing custom TipTap
+configuration is preserved.
 
-The same behavior applies if you keep TinyMCE. Block rendering follows the
-property-editor configuration in Umbraco.
+The same applies if you keep TinyMCE. Umbraco uses the settings saved for that
+editor.
 
 ### BlogML and rich text
 
-BlogML carries HTML content. It does not preserve the full Tiptap document model
-or structured block data.
+BlogML carries HTML content. It does not preserve the TipTap document structure
+or blocks.
 
 Articulate handles each post format like this:
 
@@ -118,7 +117,7 @@ Articulate handles each post format like this:
   does not run published-content rendering or expand Block RTE, Block List, or
   Block Grid data during export.
 - **BlogML imports**: Articulate reads HTML or text and writes sanitised HTML
-  into `richText`. It does not reconstruct Tiptap JSON or structured blocks.
+  into `richText`. It does not restore TipTap blocks or editor structure.
 - **Post images**: with **Import First Image from Post Attachments** enabled,
   Articulate selects the first `image/*` attachment, validates it, saves it to
   the media library, and sets `postImage`. An external image also needs an

@@ -1,6 +1,6 @@
 After installation, the BlogML tools are available in the Settings section:
 
-![BlogMl Dashboard](Images/blogml-importer-dashboard.webp)
+![BlogML dashboard](Images/blogml-importer-dashboard.webp)
 
 ## Options
 
