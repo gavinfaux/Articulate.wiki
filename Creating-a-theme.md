@@ -7,6 +7,21 @@ name.
 A reusable theme can also be packaged as a Razor Class Library. See [Package
 themes](#package-themes) below.
 
+## Copy a theme from the back office
+
+In the Umbraco back office, open **Settings → Articulate Dashboard → Theme
+Options**. Select a built-in theme, enter a new name, and choose **Create Theme**.
+Articulate copies the theme views and assets into the site and creates a README
+with the next steps. It does not modify the built-in theme.
+
+After copying, select the new theme on the Articulate blog root and publish it.
+You need access to the Umbraco Settings section to use Theme Options. The new
+theme name must not match a built-in theme or an existing user theme.
+
+![Copying a built-in theme from Theme Options](Images/theme-copy.webp)
+
+![Selecting the copied theme on the Articulate blog root](Images/blog-theme.webp)
+
 ## Theme files
 
 Theme views and public assets use separate folders. See [Theme File

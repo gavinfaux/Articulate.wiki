@@ -61,7 +61,7 @@ If validation fails, Articulate cancels the publish operation and shows the erro
 
 Each Articulate root expects these child nodes:
 
-- one `ArticulateArchive` node
+- at least one `ArticulateArchive` node
 - one `ArticulateAuthors` node
 
 Articulate ensures those nodes exist when a root is created, and publishes them with the root when needed.

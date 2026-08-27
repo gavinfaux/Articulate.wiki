@@ -8,14 +8,11 @@ have an established desktop publishing setup.
 
 ## Project status
 
-The [Open Live Writer](https://openlivewriter.com/) desktop client is in
-maintenance mode:
+The last stable Windows release, **0.6.2.0** on **23 May 2017** (Windows .NET Framework 4.6.1), is sunset by the Open Live Writer project. It remains fully usable with Articulate's MetaWeblog endpoint. “Sunset” means that the client is no longer maintained; it does not mean that the existing client stops working.
 
-- Last official release: **0.6.2** on **23 May 2017** (Windows .NET Framework 4.6.1).
-- See [Open Live Writer Releases](https://github.com/OpenLiveWriter/OpenLiveWriter/releases) for latest beta Windows or macOS builds.
+Use the [Open Live Writer Releases](https://github.com/OpenLiveWriter/OpenLiveWriter/releases) page to choose the newest Windows or macOS build. Builds marked beta, alpha, or pre-release are previews rather than supported stable releases; test them before using them for production publishing.
 
-The 2017 release still works against Articulate's MetaWeblog endpoint for most
-authoring flows.
+Articulate's MetaWeblog endpoint is a legacy integration path. Test newer client builds and the publishing flow before relying on them.
 
 ## Summary
 

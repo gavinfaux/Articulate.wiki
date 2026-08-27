@@ -11,4 +11,17 @@ There are a few ways to create a blog post:
   * Sign in with your Umbraco backoffice account. The editor keeps your sign-in while the page is open, so refreshing the page means signing in again. If the editor is not set up yet, see [Markdown Editor Authentication](Markdown-Editor-Authentication).
   * Add the post title, content, tags, categories, and images, then publish when you are ready.
   * The page title is the post H1. Start Markdown body headings at H2.
-  * ![Markdown editor](../raw/develop/assets/markdown-editor.png)
+  * ![Markdown editor](Images/markdown-editor.webp)
+
+<details>
+<summary>Markdown editor workflow screenshots</summary>
+
+![New post form](Images/markdown-editor-create-post-form.webp)
+
+![Post details form](Images/markdown-editor-create-post-submit-form.webp)
+
+![Markdown editor image upload flow](Images/markdown-editor-image-upload-flow.webp)
+
+![Post published successfully](Images/markdown-editor-create-post-success.webp)
+
+</details>

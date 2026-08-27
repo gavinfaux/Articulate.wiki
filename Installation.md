@@ -16,6 +16,14 @@ You can install Articulate from [marketplace.umbraco.com](https://marketplace.um
 
 Once installed, Articulate will create all of the required documents and also a sample blog post.
 
+### Back office verification
+
+![Articulate installed in Umbraco Packages](Images/installation-articulate-package-installed.webp)
+
+![Articulate Dashboard in the Umbraco Settings section](Images/installation-settings-articulate-dashboard.webp)
+
+![Articulate extensions in Umbraco Extension Insights](Images/installation-articulate-settings-extension-insights.webp)
+
 ## Manually
 
 If you prefer to set up the blog yourself:

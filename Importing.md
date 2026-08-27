@@ -1,6 +1,6 @@
 After installation, the BlogML tools are available in the Settings section:
 
-![BlogMl Dashboard](../raw/develop/assets/BlogMlImportDashboard.png)
+![BlogMl Dashboard](Images/blogml-importer-dashboard.webp)
 
 ## Options
 
@@ -30,6 +30,8 @@ The BlogML importer can download the first external image attachment per post wh
 - Redirects are limited and revalidated on every hop. Targets must still be allowlisted, pass IP safety checks, and cannot downgrade from HTTPS to HTTP.
 - Production environments ignore the local/private-host override (`AllowUnsafeLocalExternalImageHostsInDevelopment`).
 
+![BlogML file verification and external-host analysis](Images/blogml-verify-file-analysis.png)
+
 For related appsettings, see [Configuration](Configuration) and [Settings Reference](Settings-Reference).
 
 ## Comment export caveat
@@ -37,6 +39,8 @@ For related appsettings, see [Configuration](Configuration) and [Settings Refere
 Comments are not part of the BlogML post data. To preserve Disqus comments when importing, choose **Export Disqus Xml** and import the resulting XML into Disqus.
 
 The importer does not migrate comments automatically.
+
+![BlogML Disqus export success](Images/blogml-disqus-export-success.webp)
 
 ## BlogML export
 

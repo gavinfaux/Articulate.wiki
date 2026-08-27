@@ -15,6 +15,29 @@ Default: `true`. When true, Articulate generates an excerpt from the post body i
 When `AutoGenerateExcerpt` is true, Articulate strips HTML, decodes markup,
 replaces newlines with spaces, and truncates the result at about 200 characters.
 
+`GenerateExcerpt` is also a code-level extension point. A site composer can
+replace the default generator:
+
+```csharp
+using Articulate;
+using Articulate.Options;
+using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.DependencyInjection;
+
+public sealed class ArticulateComposer : IComposer
+{
+    public void Compose(IUmbracoBuilder builder)
+    {
+        builder.Services.PostConfigure<ArticulateOptions>(options =>
+            options.GenerateExcerpt = html =>
+                html.StripHtml().DecodeHtml().TruncateAtWord(160, string.Empty));
+    }
+}
+```
+
+The function receives the post body as HTML. It runs when the excerpt is blank
+and `AutoGenerateExcerpt` is enabled.
+
 ### `MaxImportImageBytes`
 
 Default: `10485760` (10 MB). Maximum size of each image after Articulate receives a request. Combine with the matching ASP.NET Core / Kestrel / IIS request limits when running into 413 errors on large uploads.

@@ -85,6 +85,8 @@ Current behavior:
 - refreshing the page clears that token
 - after refresh, the user must sign in again
 
+![Standalone Markdown editor sign-in screen](Images/markdown-editor-signed-out.png)
+
 ## Security notes
 
 - use HTTPS
