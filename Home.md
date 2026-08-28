@@ -18,6 +18,10 @@ Articulate is a wonderful blog engine built on Umbraco. These pages will help yo
 
 How to install Articulate in Umbraco, whether from the back office, a local package, or NuGet.
 
+### [Articulate 5.x on Umbraco 13](Articulate-5-Umbraco-13-Back-Office)
+
+How to use the legacy Articulate 5.x back office on Umbraco 13.
+
 ### [Configuration](Configuration)
 
 The main `appsettings.json` options for Articulate.

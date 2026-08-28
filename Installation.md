@@ -10,6 +10,8 @@ Choose the Articulate package that matches your Umbraco installation.
 | 7.0.0 | 17.6.2–17.x | .NET 10 | Current |
 | 8.0.0 | 18.1.1–18.x | .NET 10 | Current |
 
+For the legacy 5.x workflow, see [Articulate 5.x on Umbraco 13](Articulate-5-Umbraco-13-Back-Office).
+
 ## Umbraco back office
 
 You can install Articulate from [marketplace.umbraco.com](https://marketplace.umbraco.com), from a local package, or from the Umbraco back office package repository.
