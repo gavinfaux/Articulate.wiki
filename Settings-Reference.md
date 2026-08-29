@@ -5,11 +5,11 @@ Articulate settings live in two places:
 - `appsettings.json` for settings that affect the whole site
 - properties on the Articulate blog root node in Umbraco
 
-This page lists the settings you are most likely to change.
+This page lists the settings most sites change.
 
 ## Appsettings keys
 
-The most common:
+Common keys:
 
 ### `Articulate`
 
@@ -18,7 +18,9 @@ The most common:
 - `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000` = 10 million)
 - `AllowedMediaHosts` — hosts allowed for external image downloads (default empty = disabled)
 - `AllowUnsafeLocalExternalImageHostsInDevelopment` — allow local/private hosts outside Production (default `false`)
-- MetaWeblog and Open Live Writer routes are available through the legacy compatibility surface. See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog).
+- `EnableMetaWeblog` — enable the legacy MetaWeblog and Open Live Writer routes (default `false`; restart after changing it)
+
+See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for setup and authentication details.
 
 ### `Articulate:ManagementApi:OpenIddict:Client`
 
@@ -43,7 +45,6 @@ These live as properties on the Articulate content node in the backoffice. Defau
 
 ### Other important settings
 
-- `theme`, `pageSize` — selected theme and per-page post count
 - `categoriesUrlName`, `tagsUrlName`, `searchUrlName` — URL segments; clear to disable that route surface
 - `redirectArchive` — controls archive/list duplicate page redirect (not the authors directory)
 - `extractFirstImage` — auto-extract first image as post image
@@ -53,8 +54,7 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - `googleAnalyticsId` — Google Analytics tracking ID
 - `disqusShortname` — Disqus short name for comment integration
 
-
-## Which place should I use?
+## Where should I configure a setting?
 
 ### Configure in `appsettings.json`
 
@@ -74,7 +74,6 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - custom RSS feed URL
 - Google Analytics tracking ID
 - Disqus short name
-
 
 ## Related pages
 

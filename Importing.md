@@ -4,9 +4,9 @@ After installation, the BlogML tools are available in the Settings section:
 
 ## Options
 
-Most options are straightforward. The regex match expressions rewrite text in each imported blog post. A common case is importing from BlogEngine.Net and rewriting image paths to valid Umbraco media paths.
+Use regex match and replace expressions to rewrite text in imported blog posts. A common case is importing from BlogEngine.Net and rewriting image paths to valid Umbraco media paths.
 
-To use the regex, upload the exported media/image files from BlogEngine.Net to your Umbraco site's media library. Suppose they live under `/media/articulate-import/`.
+Upload the exported media/image files from BlogEngine.Net to your Umbraco site's media library. This example assumes they live under `/media/articulate-import/`.
 
 This example assumes you import from the shazwazza.com blog, where image paths are prefixed with `http://shazwazza.com`. In the regex match expression, use:
 
@@ -24,7 +24,7 @@ The **Export Disqus Xml** option preserves comments when you want to import Blog
 
 The BlogML importer can download the first external image attachment per post when **Import First Image from Post Attachments** is on. To stay safe:
 
-- Set `Articulate:AllowedMediaHosts` to the list of hosts you trust. Empty = no external image downloads (posts still import).
+- Set `Articulate:AllowedMediaHosts` to the list of hosts you trust. An empty value disables external image downloads; posts still import.
 - `Articulate:MaxImportImageBytes` (default 10 MB) caps each image after the request is received.
 - Use the **Verify file** button in the importer to see which external hosts a BlogML file references and whether each is allowed.
 - Redirects are limited and revalidated on every hop. Targets must still be allowlisted, pass IP safety checks, and cannot downgrade from HTTPS to HTTP.
@@ -44,14 +44,11 @@ The importer does not migrate comments automatically.
 
 ## BlogML export
 
-The BlogML exporter only includes **published** posts. Drafts and unpublished
-content are skipped; there is no option to export them.
+The BlogML exporter only includes **published** posts. It skips drafts and unpublished content; it cannot export them.
 
 ## Upload and request limits
 
-`Articulate:MaxImportImageBytes` limits each image after Articulate receives a
-request. Large BlogML, Markdown, or MetaWeblog requests can be rejected
-earlier by the hosting stack.
+`Articulate:MaxImportImageBytes` limits each image after Articulate receives a request. Large BlogML, Markdown, or MetaWeblog requests can be rejected earlier by the hosting stack.
 
 Keep these limits aligned across the stack:
 
@@ -97,13 +94,11 @@ builder.Services.Configure<IISServerOptions>(options =>
 }
 ```
 
-`MaxRequestLength` is in KB. The ASP.NET Core server limits above are in
-bytes. IIS-hosted deployments may also need the corresponding `web.config`
-request-filtering limit.
+`MaxRequestLength` is in KB. The ASP.NET Core server limits above are in bytes. IIS-hosted deployments may also need the corresponding `web.config` request-filtering limit.
 
-## Sample BlogMl files
+## Sample BlogML files
 
-Here are two sample BlogML files for reference:
+The following sample BlogML files are available for reference:
 
 * [Sample1](BlogMLSample1.xml)
 * [Sample2](BlogMLSample2.xml)

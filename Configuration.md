@@ -2,21 +2,27 @@
 
 Articulate reads its site-wide settings from the `Articulate` section in `appsettings.json`. For a full list of settings and where to change them, see [Settings Reference](Settings-Reference). For specific tasks, see [Markdown Editor Authentication](Markdown-Editor-Authentication), [Comments](Comments), and [Importing](Importing).
 
-This page covers the options most people change.
+This page lists the options most sites change.
+
+## Legacy publishing
+
+### `EnableMetaWeblog`
+
+Default: `false`. Enables the legacy MetaWeblog XML-RPC endpoint and Open Live Writer discovery routes. Set it to `true` when an existing desktop publishing workflow needs it, then restart the application.
+
+This option is disabled by default because the integration uses legacy username/password authentication.
 
 ## Core options
 
 ### `AutoGenerateExcerpt`
 
-Default: `true`. When true, Articulate generates an excerpt from the post body if the excerpt field is empty.
+Default: `true`. When set to `true`, Articulate generates an excerpt from the post body if the excerpt field is empty.
 
 ### `GenerateExcerpt`
 
-When `AutoGenerateExcerpt` is true, Articulate strips HTML, decodes markup,
-replaces newlines with spaces, and truncates the result at about 200 characters.
+When `AutoGenerateExcerpt` is true, Articulate strips HTML, decodes markup, replaces newlines with spaces, and truncates the result at about 200 characters.
 
-`GenerateExcerpt` is also a code-level extension point. A site composer can
-replace the default generator:
+`GenerateExcerpt` is also a code-level extension point. A site composer can replace the default generator:
 
 ```csharp
 using Articulate;
@@ -35,8 +41,7 @@ public sealed class ArticulateComposer : IComposer
 }
 ```
 
-The function receives the post body as HTML. It runs when the excerpt is blank
-and `AutoGenerateExcerpt` is enabled.
+The function receives the post body as HTML. It runs when the excerpt is blank and `AutoGenerateExcerpt` is enabled.
 
 ### `MaxImportImageBytes`
 
@@ -48,7 +53,7 @@ Default: `10000000` (10 million characters). Maximum characters allowed in a Blo
 
 ### `AllowedMediaHosts`
 
-Default: empty. Hosts Articulate may use for external image downloads during BlogML import. If empty, posts still import but external images are not downloaded.
+Default: empty. Hosts Articulate may use for external image downloads during BlogML import. An empty value allows posts to import while skipping external image downloads.
 
 ### `AllowUnsafeLocalExternalImageHostsInDevelopment`
 
@@ -56,9 +61,7 @@ Default: `false`. Permit explicitly allowed local/private hosts outside Producti
 
 ## Custom RSS output
 
-The `customRssFeedUrl` blog property only changes the URL advertised by the
-theme. Most site owners can leave this alone. To replace the generated feed, implement and register an
-`IRssFeedGenerator`. See the [`IRssFeedGenerator` interface](../blob/develop/src/Articulate/Syndication/IRssFeedGenerator.cs).
+The `customRssFeedUrl` blog property only changes the URL advertised by the theme. Most sites can leave it unchanged. To replace the generated feed, implement and register an `IRssFeedGenerator`. See the [`IRssFeedGenerator` interface](../blob/develop/src/Articulate/Syndication/IRssFeedGenerator.cs).
 
 ## Reading options
 

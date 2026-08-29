@@ -1,14 +1,12 @@
 # Markdown Editor Authentication
 
-If you use the standalone markdown editor at `/a-new/`, this page explains the one-time sign-in setup. It relies on Umbraco's built-in
-Backoffice OpenIddict endpoints in current Articulate releases.
+If you use the standalone markdown editor at `/a-new/`, this page explains the one-time sign-in setup. It relies on Umbraco's built-in Backoffice OpenIddict endpoints in current Articulate releases.
 
 Most sites only need the configuration shown below. Older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
 
 ## Why this is required
 
-The standalone editor creates posts through the Articulate management API
-using:
+The standalone editor creates posts through the Articulate management API using:
 
 - authorization code flow
 - PKCE
@@ -58,8 +56,8 @@ Allowed final destinations after sign-out completes.
 
 Important:
 
-- the sign-out endpoint itself is not the same thing as a post-logout redirect URI
-- if the editor requests a specific post-logout redirect URI, Umbraco only honors it when it appears in `PostLogoutRedirectUris`
+- the sign-out endpoint is not a post-logout redirect URI
+- if the editor requests a specific post-logout redirect URI, Umbraco honors it only when it appears in `PostLogoutRedirectUris`
 
 ## `UmbracoApplicationUrl`
 
@@ -104,8 +102,7 @@ Current behavior:
 
 ## Advanced OpenIddict options
 
-Most installations only need the settings above. These optional settings change
-the editor client or override one of its default Umbraco endpoints:
+Most installations only need the settings above. These optional settings change the editor client or override one of its default Umbraco endpoints:
 
 | Setting          | Purpose                                       |
 |------------------|-----------------------------------------------|
@@ -116,8 +113,7 @@ the editor client or override one of its default Umbraco endpoints:
 | `CurrentUserUrl` | Override the current-user endpoint.           |
 | `LoginLogoUrl`   | Override the login logo shown by the editor.  |
 
-When `Enabled=true`, `ClientId` and at least one absolute `RedirectUris` entry
-are required.
+When `Enabled=true`, `ClientId` and at least one absolute `RedirectUris` entry are required.
 
 ## Related pages
 
