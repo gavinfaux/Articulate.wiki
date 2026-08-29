@@ -4,13 +4,13 @@ Articulate reads its site-wide settings from the `Articulate` section in `appset
 
 This page lists the options most sites change.
 
-## Legacy publishing
+## Desktop publishing
 
 ### `EnableMetaWeblog`
 
-Default: `false`. Enables the legacy MetaWeblog XML-RPC endpoint and Open Live Writer discovery routes. Set it to `true` when an existing desktop publishing workflow needs it, then restart the application.
+Default: `false`. Enables the MetaWeblog XML-RPC endpoint and Open Live Writer discovery routes for desktop publishing. The integration remains supported for this workflow, but it uses direct username/password validation rather than the current Back Office OAuth/2FA flow. Set it to `true` when a desktop publishing workflow needs it, then restart the application.
 
-This option is disabled by default because the integration uses legacy username/password authentication.
+Keep this option disabled when desktop publishing is not required. See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for client status, setup, and authentication details.
 
 ## Core options
 

@@ -7,8 +7,8 @@ Articulate is a wonderful Blog engine built on Umbraco. These pages will help yo
 - Categories and tags
 - Themes and custom theme packages
 - Multiple archives and author profiles
-- Live Writer and MetaWeblog support
-- Markdown editor support
+- Open Live Writer desktop publishing through MetaWeblog (supported, opt-in)
+- Responsive Markdown editor for browser, phone, and tablet publishing
 - Disqus comments
 - Search and customizable URLs
 - BlogML import and export

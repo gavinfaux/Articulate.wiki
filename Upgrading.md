@@ -7,7 +7,7 @@ For a short upgrade checklist, see the last section. For the current package-to-
 Articulate 5 and later starter content uses the `VAPOR` theme. Upgrades keep the theme value already stored on the blog root.
 
 > [!WARNING]
-> MetaWeblog and Open Live Writer routes are disabled by default in current versions. If an existing site uses desktop publishing, set `Articulate:EnableMetaWeblog` to `true` and restart the application after upgrading.
+> MetaWeblog and Open Live Writer routes are disabled by default in current versions. The desktop integration uses direct username/password validation rather than the current Back Office OAuth/2FA flow. If an existing site uses desktop publishing, set `Articulate:EnableMetaWeblog` to `true` and restart the application after upgrading.
 
 ## Big changes in v6, v7, and v8
 

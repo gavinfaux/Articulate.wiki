@@ -1,13 +1,16 @@
 # Markdown Editor Authentication
 
-If you use the standalone markdown editor at `/a-new/`, this page explains the one-time sign-in setup. It relies on Umbraco's built-in Backoffice OpenIddict endpoints in current Articulate releases.
+The standalone Markdown editor at `/a-new/` is Articulate's responsive browser client for quick posts from a desktop, phone, or tablet. It serves the editor from the blog route, then uses Articulate's Management API to create the post.
 
-Most sites only need the configuration shown below. Older “browse to `/a-new/` and start posting” guidance is incomplete for current installations.
+This page explains the one-time sign-in setup. The editor uses Umbraco's built-in Back Office OpenIddict endpoints and current sign-in flow rather than accepting a username and password itself. The site's Back Office authentication policy, including 2FA where configured, can therefore handle sign-in.
+
+Current installations require the client registration shown below before the editor can sign in.
 
 ## Why this is required
 
-The standalone editor creates posts through the Articulate management API using:
+The browser editor creates posts through the Articulate Management API using:
 
+- Umbraco Back Office sign-in
 - authorization code flow
 - PKCE
 - backoffice-authenticated API access

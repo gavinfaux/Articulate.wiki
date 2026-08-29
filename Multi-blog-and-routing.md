@@ -43,7 +43,7 @@ Articulate reserves these route segments for built-in endpoints:
 - `rsd`
 - `wlwmanifest`
 
-The `categoriesUrlName`, `tagsUrlName`, and `searchUrlName` settings need different values.
+Reserved segments prevent custom route names from shadowing Articulate's built-in endpoints. The `categoriesUrlName`, `tagsUrlName`, and `searchUrlName` settings need different values.
 
 ## Validation on publish
 

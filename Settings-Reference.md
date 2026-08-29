@@ -18,7 +18,7 @@ Common keys:
 - `BlogMlImportMaxXmlCharacters` — max BlogML XML document characters (default `10000000` = 10 million)
 - `AllowedMediaHosts` — hosts allowed for external image downloads (default empty = disabled)
 - `AllowUnsafeLocalExternalImageHostsInDevelopment` — allow local/private hosts outside Production (default `false`)
-- `EnableMetaWeblog` — enable the legacy MetaWeblog and Open Live Writer routes (default `false`; restart after changing it)
+- `EnableMetaWeblog` — enable the supported, opt-in MetaWeblog and Open Live Writer desktop routes (default `false`; restart after changing it)
 
 See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for setup and authentication details.
 

@@ -1,22 +1,18 @@
 # Open Live Writer and MetaWeblog
 
-Articulate still ships the legacy MetaWeblog publishing surface. Desktop clients such as [Open Live Writer](https://openlivewriter.com/) use it.
+Articulate supports [Open Live Writer](https://openlivewriter.com/) as a desktop publishing client through the older MetaWeblog XML-RPC protocol. It remains useful when authors prefer a desktop editor or an existing desktop publishing workflow needs to continue.
 
-This is a legacy workflow for established desktop publishing setups, not the primary authoring path.
-
-The integration is disabled by default. Set `Articulate:EnableMetaWeblog` to `true` and restart the application before connecting a client. When disabled, the MetaWeblog, RSD, and Open Live Writer discovery routes return `404` and the built-in themes do not advertise them in their HTML metadata.
+The integration is supported but disabled by default. MetaWeblog requests provide username and password credentials for direct validation; the endpoint does not use the browser-based Back Office OAuth/2FA flow. Keep it disabled unless a desktop workflow needs it. Set `Articulate:EnableMetaWeblog` to `true` and restart the application before connecting a client. When disabled, the MetaWeblog, RSD, and Open Live Writer discovery routes return `404` and the built-in themes do not advertise them in their HTML metadata.
 
 ## Project status
 
-The last stable Windows release, **0.6.2.0** on **23 May 2017** (Windows .NET Framework 4.6.1), is sunset by the Open Live Writer project. It remains fully usable with Articulate's MetaWeblog endpoint. “Sunset” means that the client is no longer maintained; it does not mean that the existing client stops working.
+The established stable Windows release, **0.6.2.0** on **23 May 2017** (Windows .NET Framework 4.6.1), is no longer maintained. It remains fully usable with Articulate's MetaWeblog endpoint. The [Open Live Writer releases](https://github.com/OpenLiveWriter/OpenLiveWriter/releases) page lists the stable Windows client and newer Windows and macOS ports. The newer ports are pre-releases, so test the client and publishing flow before using one for production publishing.
 
-The legacy Open Live Writer project is Windows-only. Modern .NET 10+ ports for Windows and macOS are available as pre-releases; test them before using them for production publishing.
-
-Articulate's MetaWeblog endpoint is a legacy integration path. Test newer client builds and the publishing flow before relying on them.
+“Older” describes the MetaWeblog protocol and integration style here, not an unsupported Articulate feature. Articulate keeps the integration available for desktop workflows, but its direct credential model is separate from modern Back Office authentication.
 
 ## Summary
 
-Open Live Writer connects to Articulate through the blog root URL and the MetaWeblog API exposed under that blog.
+Open Live Writer is Articulate's desktop authoring path. It connects through the blog root URL and the MetaWeblog API exposed under that blog. Use the Markdown editor instead when you need a responsive browser client or the modern Back Office authentication flow.
 
 Articulate exposes these discovery routes:
 
@@ -72,7 +68,9 @@ The RSD document advertises the MetaWeblog endpoint for the current Articulate r
 
 ## Authentication
 
-MetaWeblog authentication uses Umbraco backoffice credentials. Use the same username and password you use to sign in to Umbraco. The account must have permission to create or edit the target blog content.
+MetaWeblog requests carry an Umbraco username and password. Articulate validates those credentials directly and checks the user's permission to create or edit the target blog content. This endpoint does not use the browser-based Back Office OAuth flow or perform an interactive 2FA challenge.
+
+Use the Markdown editor when the site requires modern Back Office authentication or when authors need to publish from a phone or tablet. Keep MetaWeblog traffic on HTTPS.
 
 ## Content safety and request limits
 
@@ -94,8 +92,8 @@ MetaWeblog XML-RPC request body size is controlled by the host's ASP.NET Core, K
 
 ## Notes for current Articulate sites
 
-- Use this legacy-compatible integration for existing desktop publishing setups.
-- The standalone Markdown editor is available at `/a-new/`.
+- Use this supported, opt-in integration for desktop publishing setups.
+- Use the responsive Markdown editor at `/a-new/` for quick posts from a browser, phone, or tablet, or when the site uses modern Back Office authentication.
 - Keep the weblog discovery metadata in a custom theme when Open Live Writer needs to discover it.
 
 See also:
