@@ -12,6 +12,10 @@ Default: `false`. Enables the MetaWeblog XML-RPC endpoint and Open Live Writer d
 
 Keep this option disabled when desktop publishing is not required. See [Open Live Writer and MetaWeblog](Open-Live-Writer-and-MetaWeblog) for client status, setup, and authentication details.
 
+## Comments (Giscus)
+
+The `Articulate:Comments:Giscus` section configures the Giscus comment provider. The four required values (`dataRepo`, `dataRepoId`, `dataCategory`, `dataCategoryId`) come from [giscus.app](https://giscus.app). See [Comments](Comments) for the full option list, the per-blog override, and theme stylesheet behaviour.
+
 ## Core options
 
 ### `AutoGenerateExcerpt`

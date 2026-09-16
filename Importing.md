@@ -38,7 +38,7 @@ For related appsettings, see [Configuration](Configuration) and [Settings Refere
 
 Comments are not part of the BlogML post data. To preserve Disqus comments when importing, choose **Export Disqus Xml** and import the resulting XML into Disqus.
 
-The importer does not migrate comments automatically.
+The importer does not migrate comments automatically. When Giscus is the configured provider and the BlogML contains comments, the importer logs a warning; Giscus has no import endpoint, so export the Disqus XML and convert it to GitHub Discussions separately. The migration utility in `build/giscus-migrate.cs` helps; see [Comments](Comments#caveats).
 
 ![BlogML Disqus export success](Images/blogml-disqus-export-success.webp)
 

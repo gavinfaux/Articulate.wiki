@@ -53,6 +53,7 @@ These live as properties on the Articulate content node in the backoffice. Defau
 - `customRssFeedUrl` — override URL for the blog RSS feed
 - `googleAnalyticsId` — Google Analytics tracking ID
 - `disqusShortname` — Disqus short name for comment integration
+  - giscusRepo / giscusRepoId / giscusCategory / giscusCategoryId — Giscus per-blog override; all four or none (see [Comments](Comments))
 
 ## Where should I configure a setting?
 
