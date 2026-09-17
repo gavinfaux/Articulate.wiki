@@ -32,4 +32,24 @@ When importing via BlogML, the **Export Disqus Xml** option produces a Disqus XM
 
 Giscus has no import endpoint. If Giscus is configured and a BlogML import contains comments without a Disqus XML export, the importer logs a warning and those comments are not migrated. Articulate ships a migration utility for this: `dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --title-suffix " - Blog Name" --go`. It creates one discussion per post and one reply per comment.
 
-Mapping note: set `dataMapping` to `title` in the Giscus configuration when migrating — the default (`pathname`) will not match the migrated discussions, and giscus would create fresh empty ones on first visit.
+### Migrate Disqus comments to Giscus
+
+The utility supports both Giscus mappings. Choose one and use the same value in the Giscus configuration.
+
+**Title mapping** (default):
+
+```text
+dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --mapping title --title-suffix " - Blog Name" --go
+```
+
+Use this when the page title is the easiest stable match. `--title-suffix` must make each Discussion title exactly match the page title.
+
+**Pathname mapping:**
+
+```text
+dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --site https://example.com --mapping pathname --go
+```
+
+Use this when you want to keep Giscus's default `pathname` mapping. `--site` fetches each post's published route and creates the Discussion with that route as its title. Do not use `--title-suffix` with pathname mapping.
+
+For either mode, the Giscus `dataMapping` value must match the command's `--mapping` value. If they differ, Giscus will not find the imported discussions and will create empty ones instead.
