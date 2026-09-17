@@ -50,6 +50,6 @@ Use this when the page title is the easiest stable match. `--title-suffix` must 
 dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --site https://example.com --mapping pathname --go
 ```
 
-Use this when you want to keep Giscus's default `pathname` mapping. `--site` fetches each post's published route and creates the Discussion with that route as its title. Do not use `--title-suffix` with pathname mapping.
+Use this when you want to keep Giscus's default `pathname` mapping. `--site` fetches each post's published route and creates the Discussion with that route as its title.
 
 For either mode, the Giscus `dataMapping` value must match the command's `--mapping` value. If they differ, Giscus will not find the imported discussions and will create empty ones instead.
