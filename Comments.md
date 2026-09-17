@@ -30,11 +30,11 @@ When importing via BlogML, the **Export Disqus Xml** option produces a Disqus XM
 
 ## Caveats
 
-Giscus has no import endpoint. If Giscus is configured and a BlogML import contains comments without a Disqus XML export, the importer logs a warning and those comments are not migrated. Articulate ships a migration utility for this: `dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --title-suffix " - Blog Name" --go`. It creates one discussion per post and one reply per comment.
+Giscus has no import endpoint. If Giscus is configured and a BlogML import contains comments without a Disqus XML export, the importer logs a warning and those comments are not migrated. The Articulate repo includes an example migration script at `build/giscus-migrate.cs` you can run with `dotnet run --file build/giscus-migrate.cs -- <DisqusXmlExport.xml> --repo <owner/name> --repo-id <id> --category-id <id> --title-suffix " - Blog Name" --go`. It creates one discussion per post and one reply per comment.
 
-### Migrate Disqus comments to Giscus
+### Example: migrate Disqus comments to Giscus
 
-The utility supports both Giscus mappings. Choose one and use the same value in the Giscus configuration.
+The example script supports both Giscus mappings. Choose one and use the same value in the Giscus configuration.
 
 **Title mapping** (default):
 
